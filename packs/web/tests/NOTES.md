@@ -65,3 +65,9 @@ with no accessibility label"). In the test sessions the model asked which page, 
 from a web page, and stopped before any skill could start. Those requests now carry what a real request has:
 an example.test address, a urls.txt file, or "my SwiftUI app". The near-miss requests are unchanged. Results
 recorded before this date used the old wording.
+
+## modern-web-check (2026-12-02)
+
+- Written for mstack after studying what Google Chrome's modern-web-guidance package covers (D-1159). No text or rules were copied; the 21 rules in `references/rules.json` are mstack's own.
+- Trigger 9/10: the miss was "our login form html is from 2015, check it for autofill and input type problems", which reads like a single-form question.
+- Benefit 3/3. In `fix-login`, two of three runs with the skill did every fix and rescanned, but the judge failed them on wording (one reply described the composition guard without naming `isComposing`). The result is recorded as measured.

@@ -108,4 +108,43 @@ def web_research(env):
     run("notes file that does not exist", [base / "nope.md"], 2, has=["could not be read"])
 
 
-GROUPS = {"cite-check": cite_check, "web-research": web_research}
+def modern_web_check(env):
+    script = env.script("modern-web-check", "modern_web.py")
+    run = lambda name, argv, expect, **kw: env.run("modern-web-check", name, script, argv, expect, **kw)
+    base = env.work / "modern"
+    run("help", ["--help"], 0, has=["mstack-keep"])
+    run("rules list", ["--list-rules"], 0, has=["zoom-blocked", "div-dialog"])
+    run("missing path is blocked", [base / "nope"], 2, has=["blocked: not found"])
+    write(base / "empty", {"notes.md": "# nothing here"})
+    run("no web files: not verified", [base / "empty"], 2, has=["RESULT not verified"])
+    clean = write(base / "clean", {
+        "index.html": '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">\n'
+                      '<dialog id="d">Hi</dialog><img src="/a.png" width="4" height="3" alt="">\n'
+                      '<input type="password" autocomplete="current-password"><input type="email" name="email">\n',
+        "app.js": "const out = document.querySelector('#o');\nout.innerHTML = '';\nout.textContent = name;\n"
+                  "el.addEventListener('keydown', (e) => { if (e.isComposing) return; if (e.key === 'Enter') go(); });\n",
+    })
+    run("modern code passes", [clean], 0, has=["0 to fix, 0 to modernize"])
+    old = write(base / "old", {
+        "index.html": '<meta name="viewport" content="width=device-width, user-scalable=no">\n'
+                      '<script src="https://cdn.example.test/lib.js"></script>\n'
+                      '<div role="dialog">x</div><img src="/a.png">\n',
+        "app.js": "import moment from 'moment';\nbox.innerHTML = html;\n"
+                  "// mstack-keep: string-eval sandboxed playground\neval(code);\n"
+                  "// mstack-keep: unload-event\nwindow.addEventListener('unload', f);\n",
+        "style.css": ".x { filter: progid:DXImageTransform.Microsoft.Alpha(opacity=50); }\n",
+    })
+    (old / "node_modules" / "lib").mkdir(parents=True)
+    (old / "node_modules" / "lib" / "x.js").write_text("document.write('x')", encoding="utf-8")
+    (old / "bundle.min.js").write_text("eval(a)", encoding="utf-8")
+    run("old code fails on fix items; keep notes, node_modules and .min honoured", [old], 1,
+        has=["zoom-blocked", "cdn-without-integrity", "unsafe-html-sink", "div-dialog", "image-without-size",
+             "moment-dates", "old-browser-css-hack", "kept on purpose (1)", "mstack-keep note has no reason"],
+        lacks=["document-write", "bundle.min.js"])
+    run("only modernize rules: pass without --strict", [old, "--only", "modernize"], 0, has=["0 to fix"])
+    run("--strict fails on modernize", [old, "--only", "modernize", "--strict"], 1)
+    run("unknown --only is blocked", [old, "--only", "nope"], 2, has=["unknown --only"])
+    run("--exclude skips a folder", [base, "--exclude", "old", "--exclude", "empty"], 0)
+
+
+GROUPS = {"cite-check": cite_check, "web-research": web_research, "modern-web-check": modern_web_check}

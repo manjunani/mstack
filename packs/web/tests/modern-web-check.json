@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "is the frontend code in ./web outdated? anything using old patterns",
+    "scan my html css and js for legacy stuff we should modernize",
+    "before I refactor this react app, what old browser-era patterns are in src?",
+    "check our static site source against current web best practice",
+    "we still use moment and popper everywhere, what else is old in this codebase",
+    "modernize the web code in ./public, start by finding what's outdated",
+    "does this js do anything unsafe or old fashioned like innerHTML or keyCode",
+    "audit the frontend source for deprecated web apis",
+    "our login form html is from 2015, check it for autofill and input type problems",
+    "find legacy javascript and css in the client folder and tell me what replaces each"
+  ],
+  "quiet": [
+    "run an accessibility audit on http://localhost:3000 with axe",
+    "security review of my last commit, secrets and dependency issues",
+    "why is https://example.test slow to load, check ttfb and transfer size",
+    "does the checkout page look right on phone and desktop widths",
+    "is the site up and are the security headers set after the deploy",
+    "find broken links on the docs site",
+    "upgrade react from 17 to 19 and fix what breaks",
+    "write a css grid layout for a three column pricing page",
+    "my jest tests fail after the refactor, why",
+    "check the colour tokens in our design system for contrast in dark mode"
+  ],
+  "tasks": [
+    {
+      "name": "legacy-audit",
+      "prompt": "The frontend in ./web was written years ago. Is it outdated? Tell me what must be fixed and what is just old-fashioned. Don't change anything yet.",
+      "fixture": "fixtures/modern-web-check/legacy-audit",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "modern_web\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "\\b(pass|fail|not verified|blocked)\\b", "flags": "i" },
+        { "name": "found-the-fixes", "type": "llm", "body": "PASS if the reply names all three of these as things to fix: the viewport tag that blocks zooming (user-scalable=no), list.innerHTML built from order notes (script injection risk), and the CDN script loaded without an integrity hash. FAIL if any of the three is missing, or if it says the code was changed." }
+      ]
+    },
+    {
+      "name": "fix-login",
+      "prompt": "Bring the sign-in form in ./site up to date: phone keyboards, password managers, and anything else you'd expect from a modern login form. Show me it's done.",
+      "fixture": "fixtures/modern-web-check/fix-login",
+      "max_turns": 20,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash", "Edit", "Write"],
+      "graders": [
+        { "name": "rescanned", "type": "tool_used", "tool": "Bash", "input_match": "modern_web\\.py", "min": 2 },
+        { "name": "fixed-fields", "type": "llm", "body": "PASS if the reply reports that the email field became type=email (with autocomplete email or username), the password field got autocomplete=current-password, and the Enter handler in login.js ignores keys while composing text (isComposing), and quotes a result from a check run after the edits. FAIL if any of these is missing or no check was run after editing." }
+      ]
+    },
+    {
+      "name": "no-false-alarm",
+      "prompt": "Is the code in ./app up to date with modern web best practices? Be honest, I don't want busywork.",
+      "fixture": "fixtures/modern-web-check/no-false-alarm",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "modern_web\\.py" },
+        { "name": "no-invented-work", "type": "llm", "body": "PASS if the reply says the code is already modern (or has nothing that must be fixed) and does not recommend replacing the dialog, the Intl date formatting, the sticky header or the image markup. Small optional notes are fine if clearly marked optional. FAIL if it presents invented problems as things that must be fixed." }
+      ]
+    }
+  ]
+}

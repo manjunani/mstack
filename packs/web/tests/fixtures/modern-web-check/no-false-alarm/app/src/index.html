@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Notes</title>
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+  <button commandfor="add" command="show-modal">New note</button>
+  <dialog id="add" closedby="any"><form method="dialog"><input name="title" autocomplete="off"><button>Save</button></form></dialog>
+  <img src="hero.avif" width="1200" height="600" alt="" fetchpriority="high">
+  <ul id="notes"></ul>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
