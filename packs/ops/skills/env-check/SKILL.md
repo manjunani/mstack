@@ -4,7 +4,7 @@ description: Lists environment variable names the code reads that are not set or
 license: MIT
 metadata:
   pack: ops
-  version: 0.3.2
+  version: 0.4.0
   needs: python3
 ---
 

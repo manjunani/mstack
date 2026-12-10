@@ -4,7 +4,7 @@ description: Finds the mechanical reasons an iPhone app upload or App Store revi
 license: MIT
 metadata:
   pack: apps
-  version: 0.3.2
+  version: 0.4.0
   needs: python3
 ---
 

@@ -1,0 +1,7 @@
+invoice_number,issue_date,due_date,seller,buyer,currency,description,qty,unit_price,line_total,tax_rate,subtotal,tax_total,total,status
+INV-0101,2026-10-01,2026-10-31,Example Studio Ltd,Acme Testing Co,USD,Design hours,10,85.00,850.00,10,850.00,85.00,935.00,paid
+INV-0102,2026-10-08,2026-11-07,Example Studio Ltd,Blue Kettle Cafe,USD,Prints,3,33.335,100.00,10,100.00,10.00,110.00,paid
+INV-0103,2026-10-15,2026-11-14,Example Studio Ltd,North Pier Books,USD,Website pages,4,115.00,470.00,10,510.00,51.00,561.00,paid
+INV-0103,2026-10-15,2026-11-14,Example Studio Ltd,North Pier Books,USD,Hosting,1,40.00,40.00,10,510.00,51.00,561.00,paid
+INV-0104,2026-10-22,2026-11-21,Example Studio Ltd,Hollow Oak Gym,USD,Flyer,2,75.00,150.00,10,150.00,15.00,175.00,paid
+INV-0105,2026-11-02,2026-12-02,Example Studio Ltd,Acme Testing Co,USD,Design hours,2,85.00,170.00,10,170.00,17.00,187.00,paid

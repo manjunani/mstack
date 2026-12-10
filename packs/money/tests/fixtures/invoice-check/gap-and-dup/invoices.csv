@@ -1,0 +1,11 @@
+invoice_number,issue_date,due_date,seller,buyer,currency,description,qty,unit_price,line_total,tax_rate,subtotal,tax_total,total,status
+INV-0001,2026-09-02,2026-10-02,Example Studio Ltd,Acme Testing Co,USD,Design hours,10,85.00,850.00,10,890.00,89.00,979.00,paid
+INV-0001,2026-09-02,2026-10-02,Example Studio Ltd,Acme Testing Co,USD,Hosting,1,40.00,40.00,10,890.00,89.00,979.00,paid
+INV-0002,2026-09-15,2026-10-15,Example Studio Ltd,Blue Kettle Cafe,USD,Logo set,1,600.00,600.00,10,600.00,60.00,660.00,paid
+INV-0003,2026-10-01,2026-10-31,Example Studio Ltd,Acme Testing Co,USD,Design hours,6,85.00,510.00,10,510.00,51.00,561.00,paid
+INV-0005,2026-10-20,2026-11-19,Example Studio Ltd,North Pier Books,USD,Website pages,4,150.00,600.00,10,640.00,64.00,704.00,paid
+INV-0005,2026-10-20,2026-11-19,Example Studio Ltd,North Pier Books,USD,Hosting,1,40.00,40.00,10,640.00,64.00,704.00,paid
+INV-0006,2026-11-03,2026-12-03,Example Studio Ltd,Blue Kettle Cafe,USD,Menu layout,1,220.00,220.00,10,220.00,22.00,242.00,unpaid
+INV-0007,2026-11-10,2026-12-10,Example Studio Ltd,Acme Testing Co,USD,Design hours,8,85.00,680.00,10,680.00,68.00,748.00,unpaid
+INV-0007,2026-11-12,2026-12-12,Example Studio Ltd,Hollow Oak Gym,USD,Flyer,2,75.00,150.00,10,150.00,15.00,165.00,unpaid
+INV-0008,2026-11-25,2026-12-25,Example Studio Ltd,North Pier Books,USD,Hosting,1,40.00,40.00,10,40.00,4.00,44.00,unpaid

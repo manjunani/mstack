@@ -4,7 +4,7 @@ description: Finds which VR or AR platform and stack a repository targets (three
 license: MIT
 metadata:
   pack: xr
-  version: 0.3.2
+  version: 0.4.0
   needs: python3
 ---
 

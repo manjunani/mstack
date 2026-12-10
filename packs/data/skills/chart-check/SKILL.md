@@ -4,7 +4,7 @@ description: Checks a chart from its JSON spec for a truncated bar axis, missing
 license: MIT
 metadata:
   pack: data
-  version: 0.3.2
+  version: 0.4.0
   needs: python3
 ---
 

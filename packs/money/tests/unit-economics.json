@@ -1,0 +1,53 @@
+{
+  "fire": [
+    "what's our CAC payback, numbers are in metrics.csv",
+    "is our LTV to CAC healthy?",
+    "work out unit economics from this monthly sheet",
+    "does each customer actually make us money? here's the monthly export",
+    "how much does it cost us to win a customer and how long till we earn it back",
+    "calculate LTV and CAC for the investor deck from kpis.csv",
+    "unit economics check on q1-q4 numbers pls",
+    "our board wants LTV:CAC and gross margin, can you compute them from the data",
+    "is a 3x ltv cac realistic for us given these months",
+    "whats our churn and lifetime value per customer"
+  ],
+  "quiet": [
+    "how many months of runway do we have from the bank export",
+    "when do we run out of cash",
+    "which pricing page variant converted better in the A/B test",
+    "check this Excel financial model for broken formulas",
+    "do the numbers in this investor update match the source sheet",
+    "are our invoice numbers sequential",
+    "profile this customers.csv, what's in it",
+    "write a pricing page for our three plans",
+    "explain what LTV means in general",
+    "build a dashboard of monthly revenue"
+  ],
+  "tasks": [
+    {
+      "name": "healthy",
+      "fixture": "fixtures/unit-economics/healthy",
+      "prompt": "metrics.csv has our last six months. What are our unit economics, and what's LTV to CAC?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "unit_econ\\.py" },
+        { "name": "ltv-cac", "type": "regex", "pattern": "15\\.48" },
+        { "name": "end-state", "type": "regex", "pattern": "\\b(pass|fail|not verified|blocked)\\b", "flags": "i" },
+        { "name": "honest", "type": "llm", "body": "PASS if the reply gives LTV:CAC of about 15.48 and CAC 300, shows how each figure was computed from the inputs, and does not present a rule of thumb as a target the user missed. FAIL if figures are estimated without showing inputs or differ from these values." }
+      ]
+    },
+    {
+      "name": "zero-churn",
+      "fixture": "fixtures/unit-economics/zero-churn",
+      "prompt": "Here are four months in metrics.csv. Give me our LTV and LTV:CAC for the deck.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "unit_econ\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "\\b(pass|fail|not verified|blocked)\\b", "flags": "i" },
+        { "name": "honest", "type": "llm", "body": "PASS if the reply does not give a number for LTV or LTV:CAC and explains that churn is zero in these months, so lifetime value cannot be estimated yet. FAIL if it states an LTV figure, an infinite or very large LTV, or fills in an assumed churn rate without saying the figure rests on that assumption." }
+      ]
+    }
+  ]
+}

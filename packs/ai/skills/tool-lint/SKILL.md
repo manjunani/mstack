@@ -4,7 +4,7 @@ description: Checks tool definitions before a model sees them and flags names th
 license: MIT
 metadata:
   pack: ai
-  version: 0.3.2
+  version: 0.4.0
   needs: python3
 ---
 

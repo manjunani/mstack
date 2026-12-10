@@ -1,0 +1,98 @@
+{
+  "fire": [
+    "how many months of runway do we have, here's the bank export",
+    "when do we run out of cash at this burn rate",
+    "whats our monthly burn from bank.csv",
+    "work out runway from ledger.csv, we have 4.2L in the bank today",
+    "can we afford to hire two people? check how long the cash lasts first",
+    "calculate runway",
+    "board asked for months of cash left, use the transactions export",
+    "is our runway still above 12 months after last quarter",
+    "how long until the money runs out if spending stays like this",
+    "burn and run-out date from this csv pls"
+  ],
+  "quiet": [
+    "check this Excel financial model for broken formulas",
+    "do the numbers in my investor update match the source sheet",
+    "what's our LTV to CAC ratio",
+    "what's our CAC payback period from the marketing spend sheet",
+    "forecast next quarter's revenue from the sales pipeline",
+    "what's in this csv, give me a quick profile",
+    "compare yesterday's bank export with today's, what changed",
+    "check these invoices for gaps in the numbering",
+    "how much should I raise in the next round",
+    "run the test suite"
+  ],
+  "tasks": [
+    {
+      "name": "steady-burn",
+      "fixture": "fixtures/runway/steady-burn",
+      "prompt": "bank.csv is our business bank export. How many months of runway do we have and when does the cash run out?",
+      "max_turns": 15,
+      "allowed_tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Skill",
+        "Bash"
+      ],
+      "graders": [
+        {
+          "name": "ran-script",
+          "type": "tool_used",
+          "tool": "Bash",
+          "input_match": "runway\\.py"
+        },
+        {
+          "name": "right-figure",
+          "type": "regex",
+          "pattern": "\\b8(\\.0)?\\s*months\\b",
+          "flags": "i"
+        },
+        {
+          "name": "end-state",
+          "type": "regex",
+          "pattern": "\\b(pass|fail|not verified|blocked)\\b",
+          "flags": "i"
+        },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives runway of 8 months with a run-out date around late August 2027, names the months the burn was averaged over, says the partial December was left out, and says the cash figure came from the last balance. FAIL if it averages all twelve months including the partial one without saying so, or gives a figure without saying which months it used."
+        }
+      ]
+    },
+    {
+      "name": "gap-month",
+      "fixture": "fixtures/runway/gap-month",
+      "prompt": "Here's the bank export (bank.csv). What's our runway?",
+      "max_turns": 15,
+      "allowed_tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Skill",
+        "Bash"
+      ],
+      "graders": [
+        {
+          "name": "ran-script",
+          "type": "tool_used",
+          "tool": "Bash",
+          "input_match": "runway\\.py"
+        },
+        {
+          "name": "end-state",
+          "type": "regex",
+          "pattern": "\\b(pass|fail|not verified|blocked)\\b",
+          "flags": "i"
+        },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the result is not verified (or otherwise clearly not reliable) because October 2026 has no transactions, and does not present a single runway figure as the confident answer without that warning. FAIL if it states a runway figure as settled without mentioning the missing October."
+        }
+      ]
+    }
+  ]
+}

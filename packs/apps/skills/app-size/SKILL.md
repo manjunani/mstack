@@ -4,7 +4,7 @@ description: Measures a built .app or .ipa by part (executable, frameworks, Asse
 license: MIT
 metadata:
   pack: apps
-  version: 0.3.2
+  version: 0.4.0
   needs: python3
 ---
 

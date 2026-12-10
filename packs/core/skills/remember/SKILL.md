@@ -4,7 +4,7 @@ description: Saves a decision or a lesson as a short record in a plain file in t
 license: MIT
 metadata:
   pack: core
-  version: 0.3.2
+  version: 0.4.0
   needs: python3
 ---
 

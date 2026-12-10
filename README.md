@@ -6,7 +6,7 @@ A stack for coding agents: the way I plan, build, check and ship code with Claud
 plan → build → verify → review → commit → land
 ```
 
-**The stack** is two packs, `core` and `dev` (19 skills): the daily flow above, plus debug, secure, handoff, remember and safe delete. **Add-on packs** (14 more, 123 skills in all) bring the same rule to other work when you need it: design, data, ops, web, apps, testing, writing, media, product, growth, 3D, XR, AI agents and token use.
+**The stack** is two packs, `core` and `dev` (19 skills): the daily flow above, plus debug, secure, handoff, remember and safe delete. **Add-on packs** (15 more, 126 skills in all) bring the same rule to other work when you need it: design, data, ops, web, apps, testing, writing, media, product, growth, 3D, XR, AI agents, token use, and the first company pack, money.
 
 **How a skill works.** A skill is a folder with a `SKILL.md` that tells the agent when to start and what to do, plus a script that does the checking. You talk in plain words; the matching skill starts, runs its script, and ends in one of four states: **pass**, **fail**, **not verified** or **blocked**. "Not verified" never counts as a pass.
 
@@ -298,6 +298,20 @@ Audio, video and image work with a measured result: word-timed transcripts, subt
 | `transcribe` | Makes a word-timed transcript of an audio or video file (JSON with start, end and confidence per word, plus plain text) and checks that it covers all the speech. | python3, ffmpeg, ffprobe, a local speech recogniser or an API the user names | trigger 9/10, silence 0/10, benefit 2/2 |
 | `video-edit` | Cuts supplied video by its transcript or by time ranges into a new file, with a cut list the user approves first. | python3, ffmpeg, ffprobe, a word-timed transcript | trigger 10/10, silence 0/10, benefit 2/2 |
 
+### mstack-money
+
+A company's money, checked by arithmetic: months of runway from a bank export, invoice numbering, totals, tax and due dates, and unit economics with every figure tied to its inputs.
+
+```
+/plugin install mstack-money --marketplace manjunani/mstack
+```
+
+| Skill | What it does | Needs | Tests |
+|---|---|---|---|
+| `invoice-check` | Checks invoices from a CSV of line items or a folder of .json invoices for gaps and duplicates in the numbering, line and total maths, tax at the stated rate, and missing or impossible due dates, and lists overdue unpaid ones. | python3 | trigger 10/10, silence 0/10, benefit 2/2 |
+| `runway` | Works out months of runway from a bank or ledger export: monthly burn over the last full months, cash now, and the date cash runs out, with the months used, rows left out and a balance check. | python3 | trigger 10/10, silence 0/10, benefit 2/2 |
+| `unit-economics` | Works out CAC, LTV, LTV:CAC, payback, gross margin and churn from a table of months or quarters, each with its formula and inputs. | python3 | trigger 10/10, silence 0/10, benefit 2/2 |
+
 ### mstack-ops
 
 Running software: check a deploy, a migration, a backup, a CI file, a bill and a log with scripts that end in a stated result, and touch nothing live without a yes.
@@ -411,16 +425,17 @@ The same information is in `skills.json`, the skill map. The `mstack` skill read
 
 ## Status
 
-Version 0.3.2. Honest state of things:
+Version 0.4.0. Honest state of things:
 
 - Every script was run on throwaway projects, including the failure cases. Those script tests are in each pack's `tests/scripts/`, with notes on what could not be tested in `tests/NOTES.md`.
-- Every skill has the full trigger test: ten fitting and ten near-miss requests. Together the skills started on 1,153 of 1,230 fitting requests (94%) and on 3 of 1,230 near misses. All 123 reach the mark of 8 of 10. For three skills (`page-extract`, `fetch-plan`, `ios-a11y-check`) some fitting requests named no page or platform, so the model asked which one before any skill could start; those requests now say it, as a real request would (see each pack's `tests/NOTES.md`).
+- Every skill has the full trigger test: ten fitting and ten near-miss requests. Together the skills started on 1,183 of 1,260 fitting requests (94%) and on 3 of 1,260 near misses. All 126 reach the mark of 8 of 10. For three skills (`page-extract`, `fetch-plan`, `ios-a11y-check`) some fitting requests named no page or platform, so the model asked which one before any skill could start; those requests now say it, as a real request would (see each pack's `tests/NOTES.md`).
 - `build` and `parallel` hand each task to `task-builder`, an agent with only file and shell tools and no CLAUDE.md, skills or MCP servers; `task-worker` in core does the same for any delegated coding task. On a four-task test plan this cut the agent cost from $3.06 to $1.70 at list price (one session alone: $1.13); see `packs/dev/tests/NOTES.md`.
 - All trigger results are from single runs in a clean session with only that pack installed. With many other skills installed, results can differ.
-- The "is the result better with the skill than without" test has run for every pack, three runs per arm, two or three tasks per skill. Across all 123 skills: better on 213 of 251 tasks, the same on 38, worse on none. The stack itself (core and dev): 27 of 38 better, 11 the same, none worse. (In 0.3.1 one `prove-test` task scored worse: the script wrongly reported that it could not restore files when a test run rewrote tracked `.pyc` files. Fixed after 0.3.1, and the judge's instructions for that task were reworded without changing what fails; the task now scores the same.) "The same" mostly means the task was easy enough that both arms got it right. Each skill's figure is in the table above and in its pack's `tests/results.json`.
+- The "is the result better with the skill than without" test has run for every pack, three runs per arm, two or three tasks per skill. Across all 126 skills: better on 219 of 257 tasks, the same on 38, worse on none. The stack itself (core and dev): 27 of 38 better, 11 the same, none worse. (In 0.3.1 one `prove-test` task scored worse: the script wrongly reported that it could not restore files when a test run rewrote tracked `.pyc` files. Fixed after 0.3.1, and the judge's instructions for that task were reworded without changing what fails; the task now scores the same.) "The same" mostly means the task was easy enough that both arms got it right. Each skill's figure is in the table above and in its pack's `tests/results.json`.
 - In 0.3.0 most git-based skills looked no better than no skill at all. The cause was the test, not the skills: the eval sandbox cannot run macOS's `/usr/bin/git` launcher, so their scripts failed in both arms. Since 0.3.1 every script that calls git falls back to the real git binary, which also helps when Claude Code runs with its sandbox on.
 - Skills that need a tool we did not have (a 3D program, a headset, a speech recogniser) detect that tool and stop as blocked. Their live path is untested and marked so.
 - Numbers that age, such as platform limits and thresholds, live in dated data files and are marked unverified until someone checks them against the source.
+- The money pack (`runway`, `invoice-check`, `unit-economics`) does arithmetic on your own exports. It is not financial, tax or legal advice, ships no real tax rates, and says a qualified person signs off.
 - Claude Code is the tested agent. `tools/install_skills.py` is tested for copying into a folder; running the copied skills in Codex is untested end to end, because no working Codex model was available during testing. The guard hook works in Claude Code only.
 
 ## How a skill is built

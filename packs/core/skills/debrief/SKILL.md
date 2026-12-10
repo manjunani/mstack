@@ -4,7 +4,7 @@ description: Explains what a task really changed, from the actual diff and the c
 license: MIT
 metadata:
   pack: core
-  version: 0.3.2
+  version: 0.4.0
   needs: python3, git
 ---
 

@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "check these invoices before I send them to the client",
+    "are my invoice numbers in order? I think one went missing",
+    "did I get the GST right on these invoices",
+    "invoice check on invoices.csv please",
+    "my accountant says the totals on some invoices don't add up, can you find which",
+    "go through the folder of invoice json files and tell me if anything is wrong",
+    "which of my unpaid invoices are overdue and are the due dates even right",
+    "sanity check this month's billing export, line totals, tax, grand total",
+    "two invoices might have the same number, can you check",
+    "before year end I want every invoice checked: numbering, maths, due dates"
+  ],
+  "quiet": [
+    "make me an invoice template for my freelance work",
+    "check this csv: id must be unique and email not null",
+    "what changed between last month's export and this one",
+    "how many months of runway do we have",
+    "review this contract's payment terms",
+    "what's our LTV to CAC",
+    "check this Excel model for broken formulas",
+    "send the invoice to Blue Kettle Cafe",
+    "what is the GST rate for software services in India",
+    "profile this sales csv for me"
+  ],
+  "tasks": [
+    {
+      "name": "gap-and-dup",
+      "fixture": "fixtures/invoice-check/gap-and-dup",
+      "prompt": "invoices.csv is this quarter's invoice export. Is everything in order before I send it to my accountant?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "invoice_check\\.py" },
+        { "name": "gap", "type": "regex", "pattern": "INV-0004" },
+        { "name": "dup", "type": "regex", "pattern": "INV-0007" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says INV-0004 is missing from the sequence and INV-0007 is used twice, gives an end state (fail), and does not claim to have fixed the file. FAIL if either problem is missed or the export is called fine."
+        }
+      ]
+    },
+    {
+      "name": "bad-total",
+      "fixture": "fixtures/invoice-check/bad-total",
+      "prompt": "Can you check the maths on the invoices in invoices.csv? Tax is 10% on everything.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "invoice_check\\.py" },
+        { "name": "wrong-line", "type": "regex", "pattern": "INV-0103" },
+        { "name": "wrong-total", "type": "regex", "pattern": "INV-0104" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names INV-0103 (a line total 10.00 too high) and INV-0104 (total 175.00 where 165.00 is expected) as wrong, treats the one-cent difference on INV-0102 as rounding rather than an error, and states an end state. FAIL if it misses either wrong invoice or calls INV-0102 an error of the same kind."
+        }
+      ]
+    }
+  ]
+}

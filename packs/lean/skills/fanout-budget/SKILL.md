@@ -4,7 +4,7 @@ description: Estimates the token cost of a batch of subagents or eval runs from 
 license: MIT
 metadata:
   pack: lean
-  version: 0.3.2
+  version: 0.4.0
   needs: python3
 ---
 

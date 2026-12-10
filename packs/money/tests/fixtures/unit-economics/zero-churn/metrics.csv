@@ -1,0 +1,5 @@
+period,revenue,cost_of_revenue,sm_spend,new_customers,churned_customers,active_customers
+2026-07,5000,1500,4000,10,0,50
+2026-08,6000,1800,4000,10,0,60
+2026-09,7000,2100,4000,10,0,70
+2026-10,8000,2400,4000,10,0,80

@@ -4,7 +4,7 @@ description: Reads pending SQL migration files and flags statements that lock a 
 license: MIT
 metadata:
   pack: ops
-  version: 0.3.2
+  version: 0.4.0
   needs: python3
 ---
 
