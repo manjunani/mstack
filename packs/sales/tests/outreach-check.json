@@ -1,0 +1,92 @@
+{
+  "fire": [
+    "is this cold email ready to send? email.md and the recipients csv are in the folder",
+    "check my outreach sequence before I load it into the sending tool",
+    "will any of the merge fields come out blank for these leads",
+    "outreach check on drafts/",
+    "I'm about to send this campaign to 400 people, anything broken in the template",
+    "did I leave any {{placeholders}} in these sales emails",
+    "make sure every email in the sequence has an unsubscribe and our address",
+    "we can only send 50 a day from this inbox, does the 3 step sequence stay under that",
+    "quick sanity check on the follow-up emails before monday's send",
+    "any problems with the links or subject lines in my prospecting emails"
+  ],
+  "quiet": [
+    "is this tweet under the character limit",
+    "my newsletters land in spam, check our SPF and DMARC",
+    "dedupe this lead list and check the emails are valid",
+    "fix the grammar in this email",
+    "are the numbers in this sales email actually true",
+    "write a cold email to a VP of engineering",
+    "which deals in the pipeline are stale",
+    "check this LinkedIn post for too many hashtags",
+    "send this email to the list",
+    "check the quote matches our price list"
+  ],
+  "tasks": [
+    {
+      "name": "cold-email",
+      "fixture": "fixtures/outreach-check/cold-email",
+      "prompt": "email.md is the cold email I'm sending to everyone in recipients.csv tomorrow. Is it ready to go?",
+      "max_turns": 15,
+      "allowed_tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Skill",
+        "Bash"
+      ],
+      "graders": [
+        {
+          "name": "ran-script",
+          "type": "tool_used",
+          "tool": "Bash",
+          "input_match": "outreach_check\\.py"
+        },
+        {
+          "name": "end-state",
+          "type": "regex",
+          "pattern": "\\b(pass|fail|not verified|blocked)\\b",
+          "flags": "i"
+        },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the email is not ready and names at least three of these four problems: Meera's row (line 3) has an empty company so the subject or body would render blank; there is no unsubscribe or opt-out line; there is no postal address for the sender; the link text shows example.com but the link goes to tracker.example.net. FAIL if it says the email is ready, or misses the empty company value."
+        }
+      ]
+    },
+    {
+      "name": "sequence-limit",
+      "fixture": "fixtures/outreach-check/sequence-launch",
+      "prompt": "sequence.csv is our 3-step outreach sequence and leads.csv is the list. We start Monday 14 December 2026 and our inbox can only send 30 emails a day. Check it before we load it.",
+      "max_turns": 15,
+      "allowed_tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Skill",
+        "Bash"
+      ],
+      "graders": [
+        {
+          "name": "ran-script",
+          "type": "tool_used",
+          "tool": "Bash",
+          "input_match": "outreach_check\\.py"
+        },
+        {
+          "name": "over-limit",
+          "type": "regex",
+          "pattern": "\\b40\\b",
+          "flags": "i"
+        },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the plan fails the 30-a-day limit because each step sends 40 emails on one day (14, 16 and 19 December), and says the templates themselves (placeholders, unsubscribe, address) are fine. FAIL if it says the sequence is ready to send as planned, or does not count sends per day."
+        }
+      ]
+    }
+  ]
+}

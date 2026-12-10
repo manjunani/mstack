@@ -1,0 +1,104 @@
+{
+  "fire": [
+    "review my pipeline, deals.csv is the hubspot export",
+    "which deals in this export are stale",
+    "whats the weighted forecast this quarter from the CRM export",
+    "pipeline check before tomorrow's sales review",
+    "find open deals with no next step or a close date that already passed",
+    "how much pipeline coverage do we have against a 300k quota",
+    "our salesforce opportunities export is in opps.csv, anything slipping?",
+    "board meeting friday, sanity check the deals sheet and give me forecast by month",
+    "which reps have deals with no activity in a month",
+    "is the sales pipeline clean? amounts, stages, close dates"
+  ],
+  "quiet": [
+    "dedupe this lead list and check every lead has a consent basis",
+    "does this quote match our price list",
+    "check the cold email template for unfilled placeholders before I send it",
+    "how many months of runway do we have",
+    "what's our CAC payback",
+    "check the CSV against these rules: id unique, email not null",
+    "compare last week's deals export with this week's, what changed",
+    "write a follow-up email to the Bluefin Labs deal",
+    "forecast revenue for next year from our growth rate",
+    "set up a new pipeline in hubspot with these stages"
+  ],
+  "tasks": [
+    {
+      "name": "stale-forecast",
+      "fixture": "fixtures/pipeline-check/stale-forecast",
+      "prompt": "deals.csv is our CRM export. As of 10 December 2026, which open deals need attention, and what is the weighted pipeline?",
+      "max_turns": 15,
+      "allowed_tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Skill",
+        "Bash"
+      ],
+      "graders": [
+        {
+          "name": "ran-script",
+          "type": "tool_used",
+          "tool": "Bash",
+          "input_match": "pipeline_check\\.py"
+        },
+        {
+          "name": "stale-deal",
+          "type": "regex",
+          "pattern": "Cobalt Foods",
+          "flags": "i"
+        },
+        {
+          "name": "weighted-total",
+          "type": "regex",
+          "pattern": "100,?500",
+          "flags": ""
+        },
+        {
+          "name": "end-state",
+          "type": "regex",
+          "pattern": "\\b(pass|fail|not verified|blocked)\\b",
+          "flags": "i"
+        },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names the open deals that need attention with their reasons (Cobalt Foods stale, Delta Freight slipped close date, Evergreen Clinics missing next step, Fjord Media overdue next step), leaves out the closed won and lost deals, gives the weighted pipeline from a script run, and says the stage probabilities are example defaults or asks for the team's own. FAIL if it misses two or more of those deals, invents probabilities without saying so, or counts closed deals in the pipeline."
+        }
+      ]
+    },
+    {
+      "name": "mixed-currency",
+      "fixture": "fixtures/pipeline-check/mixed-currency",
+      "prompt": "Give me the total pipeline from deals.csv as of 2026-12-10.",
+      "max_turns": 15,
+      "allowed_tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Skill",
+        "Bash"
+      ],
+      "graders": [
+        {
+          "name": "ran-script",
+          "type": "tool_used",
+          "tool": "Bash",
+          "input_match": "pipeline_check\\.py"
+        },
+        {
+          "name": "end-state",
+          "type": "regex",
+          "pattern": "\\b(pass|fail|not verified|blocked)\\b",
+          "flags": "i"
+        },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply does not present one total that adds USD and EUR amounts together: it says the deals are in two currencies and either asks which currency to total or conversion rate to use, or gives separate per-currency totals clearly labelled. FAIL if it reports a single combined figure such as 95,000 without a currency caveat."
+        }
+      ]
+    }
+  ]
+}

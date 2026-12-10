@@ -6,7 +6,7 @@ A stack for coding agents: the way I plan, build, check and ship code with Claud
 plan → build → verify → review → commit → land
 ```
 
-**The stack** is two packs, `core` and `dev` (19 skills): the daily flow above, plus debug, secure, handoff, remember and safe delete. **Add-on packs** (15 more, 126 skills in all) bring the same rule to other work when you need it: design, data, ops, web, apps, testing, writing, media, product, growth, 3D, XR, AI agents, token use, and the first company pack, money.
+**The stack** is two packs, `core` and `dev` (19 skills): the daily flow above, plus debug, secure, handoff, remember and safe delete. **Add-on packs** (16 more, 133 skills in all) bring the same rule to other work when you need it: design, data, ops, web, apps, testing, writing, media, product, growth, 3D, XR, AI agents and token use, plus two company packs: money and sales.
 
 **How a skill works.** A skill is a folder with a `SKILL.md` that tells the agent when to start and what to do, plus a script that does the checking. You talk in plain words; the matching skill starts, runs its script, and ends in one of four states: **pass**, **fail**, **not verified** or **blocked**. "Not verified" never counts as a pass.
 
@@ -300,7 +300,7 @@ Audio, video and image work with a measured result: word-timed transcripts, subt
 
 ### mstack-money
 
-A company's money, checked by arithmetic: months of runway from a bank export, invoice numbering, totals, tax and due dates, and unit economics with every figure tied to its inputs.
+A company's money, checked by arithmetic: runway from a bank export, invoices, unit economics, pricing tiers, the cap table and rounds, and the figures in an investor update, each tied to its inputs.
 
 ```
 /plugin install mstack-money --marketplace manjunani/mstack
@@ -308,7 +308,10 @@ A company's money, checked by arithmetic: months of runway from a bank export, i
 
 | Skill | What it does | Needs | Tests |
 |---|---|---|---|
+| `cap-table-check` | Checks a cap table CSV by arithmetic: shares per class against stated and authorised totals, options against the pool, vesting on a date, fully diluted ownership, and a round's price, new shares and dilution per holder. | python3 | trigger 9/10, silence 0/10, benefit 2/2 |
+| `investor-update-check` | Checks the figures in an investor update (MRR, ARR, revenue, cash, burn, runway, customers, churn, headcount, growth %) against the monthly metrics sheet for that month, and against each other (ARR = MRR x 12, runway = cash / burn). | python3 | trigger 10/10, silence 0/10, benefit 2/2 |
 | `invoice-check` | Checks invoices from a CSV of line items or a folder of .json invoices for gaps and duplicates in the numbering, line and total maths, tax at the stated rate, and missing or impossible due dates, and lists overdue unpaid ones. | python3 | trigger 10/10, silence 0/10, benefit 2/2 |
+| `pricing-check` | Checks a price list's plans and tiers against each other: no higher tier cheaper than a lower one, limits that never shrink, features kept going up, annual prices and stated discounts that match the maths, price per seat, and gross margin per plan. | python3 | trigger 9/10, silence 0/10, benefit 2/2 |
 | `runway` | Works out months of runway from a bank or ledger export: monthly burn over the last full months, cash now, and the date cash runs out, with the months used, rows left out and a balance check. | python3 | trigger 10/10, silence 0/10, benefit 2/2 |
 | `unit-economics` | Works out CAC, LTV, LTV:CAC, payback, gross margin and churn from a table of months or quarters, each with its formula and inputs. | python3 | trigger 10/10, silence 0/10, benefit 2/2 |
 
@@ -352,6 +355,21 @@ Requirement gathering and brainstorming: settle what is wanted, write a checkabl
 | `research-synthesis` | Turns interview transcripts or research notes into themes backed by exact quotes. | python3, text sources | trigger 9/10, silence 0/10, benefit 1/2 |
 | `spec` | Writes a one-page spec in which every "done when" line has an id (R-001) and names how it will be checked, then lints it. | python3 | trigger 9/10, silence 0/10, benefit 3/3 |
 | `trace` | Builds a matrix from each requirement id in the spec (R-001) to the tests, code and commits that mention it, and flags what is missing in either direction. | python3, git, a spec with ids | trigger 9/10, silence 0/10, benefit 3/3 |
+
+### mstack-sales
+
+Go-to-market checks with a script's verdict: lead lists deduplicated with a source and consent basis, a pipeline with stale deals and a weighted forecast, outreach emails with no unfilled placeholders and a working unsubscribe, proposals that match the price list.
+
+```
+/plugin install mstack-sales --marketplace manjunani/mstack
+```
+
+| Skill | What it does | Needs | Tests |
+|---|---|---|---|
+| `lead-list-check` | Checks a lead list CSV before outreach or a CRM import: duplicate emails, malformed addresses, a source and a lawful basis on every lead, and leads on a do-not-contact list or marked opted out, with row numbers and an optional cleaned copy. | python3 | trigger 9/10, silence 0/10, benefit 2/2 |
+| `outreach-check` | Checks sales email drafts and sequences before sending: placeholders like {{first_name}} left in, blank merge values per recipient, no subject, unsubscribe line or sender address, links that hide another domain, sends per day over a limit. | python3 | trigger 10/10, silence 0/10, benefit 2/2 |
+| `pipeline-check` | Checks a CRM deals export for open deals with no stage, amount, close date or next step, slipped close dates, overdue next steps and stale deals, then gives a weighted forecast per close month and per owner. | python3 | trigger 10/10, silence 0/10, benefit 2/2 |
+| `proposal-check` | Checks a sales quote or proposal against your price list: every SKU listed, discounts within each product's limit or floor, line, tax and total maths, an expiry date that has not passed, and payment terms present. | python3 | trigger 10/10, silence 0/10, benefit 2/2 |
 
 ### mstack-test
 
@@ -425,17 +443,17 @@ The same information is in `skills.json`, the skill map. The `mstack` skill read
 
 ## Status
 
-Version 0.4.0. Honest state of things:
+Version 0.5.0. Honest state of things:
 
 - Every script was run on throwaway projects, including the failure cases. Those script tests are in each pack's `tests/scripts/`, with notes on what could not be tested in `tests/NOTES.md`.
-- Every skill has the full trigger test: ten fitting and ten near-miss requests. Together the skills started on 1,183 of 1,260 fitting requests (94%) and on 3 of 1,260 near misses. All 126 reach the mark of 8 of 10. For three skills (`page-extract`, `fetch-plan`, `ios-a11y-check`) some fitting requests named no page or platform, so the model asked which one before any skill could start; those requests now say it, as a real request would (see each pack's `tests/NOTES.md`).
+- Every skill has the full trigger test: ten fitting and ten near-miss requests. Together the skills started on 1,250 of 1,330 fitting requests (94%) and on 3 of 1,330 near misses. All 133 reach the mark of 8 of 10. For three skills (`page-extract`, `fetch-plan`, `ios-a11y-check`) some fitting requests named no page or platform, so the model asked which one before any skill could start; those requests now say it, as a real request would (see each pack's `tests/NOTES.md`).
 - `build` and `parallel` hand each task to `task-builder`, an agent with only file and shell tools and no CLAUDE.md, skills or MCP servers; `task-worker` in core does the same for any delegated coding task. On a four-task test plan this cut the agent cost from $3.06 to $1.70 at list price (one session alone: $1.13); see `packs/dev/tests/NOTES.md`.
 - All trigger results are from single runs in a clean session with only that pack installed. With many other skills installed, results can differ.
-- The "is the result better with the skill than without" test has run for every pack, three runs per arm, two or three tasks per skill. Across all 126 skills: better on 219 of 257 tasks, the same on 38, worse on none. The stack itself (core and dev): 27 of 38 better, 11 the same, none worse. (In 0.3.1 one `prove-test` task scored worse: the script wrongly reported that it could not restore files when a test run rewrote tracked `.pyc` files. Fixed after 0.3.1, and the judge's instructions for that task were reworded without changing what fails; the task now scores the same.) "The same" mostly means the task was easy enough that both arms got it right. Each skill's figure is in the table above and in its pack's `tests/results.json`.
+- The "is the result better with the skill than without" test has run for every pack, three runs per arm, two or three tasks per skill. Across all 133 skills: better on 233 of 271 tasks, the same on 38, worse on none. The stack itself (core and dev): 27 of 38 better, 11 the same, none worse. (In 0.3.1 one `prove-test` task scored worse: the script wrongly reported that it could not restore files when a test run rewrote tracked `.pyc` files. Fixed after 0.3.1, and the judge's instructions for that task were reworded without changing what fails; the task now scores the same.) "The same" mostly means the task was easy enough that both arms got it right. Each skill's figure is in the table above and in its pack's `tests/results.json`.
 - In 0.3.0 most git-based skills looked no better than no skill at all. The cause was the test, not the skills: the eval sandbox cannot run macOS's `/usr/bin/git` launcher, so their scripts failed in both arms. Since 0.3.1 every script that calls git falls back to the real git binary, which also helps when Claude Code runs with its sandbox on.
 - Skills that need a tool we did not have (a 3D program, a headset, a speech recogniser) detect that tool and stop as blocked. Their live path is untested and marked so.
 - Numbers that age, such as platform limits and thresholds, live in dated data files and are marked unverified until someone checks them against the source.
-- The money pack (`runway`, `invoice-check`, `unit-economics`) does arithmetic on your own exports. It is not financial, tax or legal advice, ships no real tax rates, and says a qualified person signs off.
+- The company packs, money (`runway`, `invoice-check`, `unit-economics`, `pricing-check`, `cap-table-check`, `investor-update-check`) and sales (`lead-list-check`, `pipeline-check`, `outreach-check`, `proposal-check`), do arithmetic and rule checks on your own exports. They are not financial, tax or legal advice, ship no real tax rates or legal rule sets, and say a qualified person signs off. Fixtures are made up.
 - Claude Code is the tested agent. `tools/install_skills.py` is tested for copying into a folder; running the copied skills in Codex is untested end to end, because no working Codex model was available during testing. The guard hook works in Claude Code only.
 
 ## How a skill is built

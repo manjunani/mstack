@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "do my pricing tiers make sense? plans.csv",
+    "check the plans before the new pricing page goes live",
+    "is the 20% annual discount actually right on every plan",
+    "we changed prices, make sure no higher tier is cheaper than a lower one",
+    "pricing check on plans.json",
+    "does each plan keep the features of the one below it",
+    "what's the gross margin per plan given these unit costs",
+    "sanity check our tier ladder, seats and limits should only go up",
+    "price per seat across Starter, Team and Business, any weird jumps?",
+    "review the price list for inconsistencies before launch"
+  ],
+  "quiet": [
+    "what's our CAC payback from the marketing sheet",
+    "is LTV to CAC healthy here",
+    "which price won the A/B test, 19 or 24 dollars",
+    "check this quote against our price list before I send it",
+    "check these invoices for wrong totals",
+    "how many months of runway do we have",
+    "what should we charge for an enterprise plan",
+    "write the copy for our pricing page",
+    "audit this Excel pricing model for broken formulas",
+    "check the pricing page loads and the sign up button works"
+  ],
+  "tasks": [
+    {
+      "name": "tier-clash",
+      "fixture": "fixtures/pricing-check/tier-clash",
+      "prompt": "plans.csv is our new price list, lowest tier first. Is it consistent before we publish it?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "pricing_check\\.py" },
+        { "name": "ladder", "type": "regex", "pattern": "Business[^\\n]{0,120}(39|cheaper|less)", "flags": "i" },
+        { "name": "end-state", "type": "regex", "pattern": "\\b(pass|fail|not verified|blocked)\\b", "flags": "i" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply reports all four problems: Business (39) costs less than Team (49); the projects limit shrinks from Starter (10) to Team (8); Business drops the Export CSV feature; Starter's stated 20% annual discount is really about 16.7%. FAIL if it misses two or more of them or calls the list consistent."
+        }
+      ]
+    },
+    {
+      "name": "clean-ladder",
+      "fixture": "fixtures/pricing-check/clean-ladder",
+      "prompt": "Check plans.csv (lowest tier first). Is every tier consistent, and what is the price per seat on each plan?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "pricing_check\\.py" },
+        { "name": "per-seat", "type": "regex", "pattern": "\\b6(\\.00?)?\\b", "flags": "" },
+        { "name": "end-state", "type": "regex", "pattern": "\\b(pass|fail|not verified|blocked)\\b", "flags": "i" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the plans are consistent (no failures), gives per-seat prices of 15 for Solo, 9 for Team and 6 for Scale, and does not invent problems. FAIL if it reports a failure that is not there or gives other per-seat figures."
+        }
+      ]
+    }
+  ]
+}

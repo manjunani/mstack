@@ -4,7 +4,7 @@ description: Works out months of runway from a bank or ledger export: monthly bu
 license: MIT
 metadata:
   pack: money
-  version: 0.4.0
+  version: 0.5.0
   needs: python3
 ---
 

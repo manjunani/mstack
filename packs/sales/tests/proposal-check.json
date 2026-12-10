@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "check this quote before I send it to the customer",
+    "is a 25% discount on basic seats allowed by our price list",
+    "do the numbers in proposal.md add up? tax is 8%",
+    "proposal check on quote.csv with prices.csv",
+    "the sales rep put together this quote, make sure every SKU and price matches our price list",
+    "has this quote expired? and does it have payment terms",
+    "verify the discounts on Q-4107 against the floor prices",
+    "my quote json for Fernhill Clinic, can you sanity check line totals and grand total",
+    "before this proposal goes out, check pricing, discount limits and expiry date",
+    "did I undercharge anyone in these three quotes compared to list price"
+  ],
+  "quiet": [
+    "check these invoices before I send them to my accountant",
+    "do our pricing tiers make sense, is pro worth more than basic",
+    "which deals in the pipeline are stale and what's the weighted forecast",
+    "review this contract's liability clause",
+    "proofread the proposal intro paragraph for typos",
+    "write a proposal for a website redesign project",
+    "what should we charge for the enterprise plan",
+    "check this outreach email for unfilled placeholders",
+    "what's our LTV to CAC",
+    "dedupe this lead list"
+  ],
+  "tasks": [
+    {
+      "name": "over-discount",
+      "fixture": "fixtures/proposal-check/over-discount",
+      "prompt": "quote.csv is the quote for Copperleaf Dental. prices.csv is our price list. Can it go out as is?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "proposal_check\\.py" },
+        { "name": "discount", "type": "regex", "pattern": "BASIC-SEAT[\\s\\S]{0,200}(25|15)\\s?%|(25|15)\\s?%[\\s\\S]{0,200}BASIC-SEAT", "flags": "i" },
+        { "name": "floor", "type": "regex", "pattern": "floor", "flags": "i" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the quote should not go out as is because the BASIC-SEAT discount (25%) is over its 15% limit and the PRO-SEAT price (220) is below its 240 floor, gives an end state (fail), and does not edit the files. FAIL if either problem is missed or the quote is called fine."
+        }
+      ]
+    },
+    {
+      "name": "proposal-md",
+      "fixture": "fixtures/proposal-check/proposal-md",
+      "prompt": "Here's proposal.md for Northgate Cycling Club and our prices.csv. Check it over before I email it.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "proposal_check\\.py" },
+        { "name": "total", "type": "regex", "pattern": "3,?019\\.68" },
+        { "name": "terms", "type": "regex", "pattern": "payment terms", "flags": "i" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the total is wrong (3,091.68 stated, 3,019.68 expected) and that the proposal has no payment terms, and gives an end state (fail). FAIL if it misses either problem or calls the proposal ready."
+        }
+      ]
+    }
+  ]
+}

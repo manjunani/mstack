@@ -4,7 +4,7 @@ description: Lists every definition, call and import of a function, class or mod
 license: MIT
 metadata:
   pack: dev
-  version: 0.4.0
+  version: 0.5.0
   needs: python3, git
 ---
 

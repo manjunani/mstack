@@ -1,0 +1,18 @@
+email,first name,last name,company,source,lawful basis,country
+priya.nair@northwind.example.com,Priya,Nair,Northwind Traders,webinar 2026-11,consent,IN
+tom.becker@harbor.example.org,Tom,Becker,Harbor Logistics,trade fair,legitimate interest,DE
+Priya.Nair@Northwind.example.com,Priya,Nair,Northwind Traders,linkedin export,consent,IN
+info@greenleaf.example.com,,,Greenleaf Foods,website form,consent,GB
+ana.costa@lumen.example.org,Ana,Costa,Lumen Health,,consent,PT
+mark.olsen@fjord.example.com,Mark,Olsen,Fjord Analytics,purchased list,cold,NO
+li.wei@pinecrest.example.com,Li,Wei,Pinecrest Labs,referral,existing customer,SG
+sam.reed@quarry.example.org,Sam,Reed,Quarry Media,webinar 2026-11,consent,US
+dana.fox@quarry.example.org,Dana,Fox,Quarry Media,webinar 2026-11,consent,US
+fixture.raj@gmx.com,Raj,Mehta,Mehta Consulting,website form,consent,IN
+lena.vogel@harbor.example.org,Lena,Vogel,Harbor Logistics,trade fair,legitimate interest,DE
+olivia.grant@summit.example.com,Olivia,Grant,Summit Retail,webinar 2026-11,consent,US
+noah.kim@summit.example.com,Noah,Kim,Summit Retail,webinar 2026-11,consent,US
+eva.lind@birch.example.org,Eva,Lind,Birch Design,referral,contract,SE
+carlos.ruiz@mesa.example.com,Carlos,Ruiz,Mesa Builders,website form,consent,ES
+jo.park@orbit.example.com,Jo,Park,Orbit Games,webinar 2026-11,consent,KR
+kate.hughes@ridge,Kate,Hughes,Ridge Partners,referral,consent,GB

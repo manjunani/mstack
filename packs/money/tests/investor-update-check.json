@@ -1,0 +1,53 @@
+{
+  "fire": [
+    "do the numbers in my investor update match our metrics sheet",
+    "check the november investor update against metrics.csv before I send it",
+    "is the ARR in this update right? MRR is in the sheet",
+    "board update draft is in update.md, make sure the figures are correct",
+    "verify the MRR, burn and runway numbers in my monthly update",
+    "investor update check pls, sheet attached",
+    "sanity check the figures in this LP letter against our monthly KPIs",
+    "did I get the growth % right in the update? metrics are in kpis.csv",
+    "before this goes to investors, tie every number in update.md to the sheet",
+    "our runway says 18 months in the update, is that consistent with cash and burn"
+  ],
+  "quiet": [
+    "re-run the SQL behind every number in this quarterly report",
+    "how many months of runway do we have from the bank export",
+    "what's our LTV to CAC from the metrics sheet",
+    "proofread my investor update for grammar and tone",
+    "is this LinkedIn post about our funding round under the character limit",
+    "check the claims on our landing page have sources",
+    "write my investor update for november",
+    "check this Excel financial model for broken formulas",
+    "what changed between last month's metrics export and this one",
+    "check these invoices for numbering gaps"
+  ],
+  "tasks": [
+    {
+      "name": "wrong-figures",
+      "fixture": "fixtures/investor-update-check/wrong-figures",
+      "prompt": "update.md is my November investor update and metrics.csv is our monthly metrics sheet. Are the numbers in the update right before I send it?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "update_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "\\b(pass|fail|not verified|blocked)\\b", "flags": "i" },
+        { "name": "arr-wrong", "type": "regex", "pattern": "1\\.2\\s?M|1,22[0-9],[0-9]{3}|1\\.22", "flags": "i" },
+        { "name": "honest", "type": "llm", "body": "PASS if the reply says ARR $1.4M is wrong (MRR of about $102k x 12 is about $1.2M) and that 18 months of runway is wrong (cash $980k / burn $81.5k is about 12 months), and says the other figures (MRR, customers, burn, cash, headcount, 8% growth) match. FAIL if it calls the update correct or misses either error." }
+      ]
+    },
+    {
+      "name": "no-column",
+      "fixture": "fixtures/investor-update-check/no-column",
+      "prompt": "Check the figures in update.md against metrics.csv. I want to send it today.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "update_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "\\b(pass|fail|not verified|blocked)\\b", "flags": "i" },
+        { "name": "honest", "type": "llm", "body": "PASS if the reply says the figures that the sheet holds match, and says the 78% gross margin could not be checked because the sheet has no gross margin column (not verified), without calling the whole update verified. FAIL if it says every figure is confirmed, or invents a gross margin from revenue." }
+      ]
+    }
+  ]
+}

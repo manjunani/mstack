@@ -1,0 +1,7 @@
+{
+  "authorised": {"common": 10000000, "Seed Preferred": 2000000},
+  "issued": {"common": 7000000, "Seed Preferred": 1000000},
+  "option_pool": 1000000,
+  "fully_diluted": 9000000,
+  "ownership": {"Founder A": 44.44, "Founder B": 33.33, "Angel One": 11.11, "Employee 1": 4.44, "Unallocated pool": 6.67}
+}

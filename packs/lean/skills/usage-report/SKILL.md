@@ -4,7 +4,7 @@ description: Turns local Claude Code transcripts into a token table per project 
 license: MIT
 metadata:
   pack: lean
-  version: 0.4.0
+  version: 0.5.0
   needs: python3
 ---
 

@@ -4,7 +4,7 @@ description: Deletes files and folders so the removal can be undone: lists what 
 license: MIT
 metadata:
   pack: core
-  version: 0.4.0
+  version: 0.5.0
   needs: python3, git
 ---
 

@@ -1,9 +1,20 @@
 {
   "name": "mstack-money",
-  "description": "A company's money, checked by arithmetic: months of runway from a bank export, invoice numbering, totals, tax and due dates, and unit economics with every figure tied to its inputs.",
-  "version": "0.4.0",
-  "author": { "name": "manjunani" },
+  "description": "A company's money, checked by arithmetic: runway from a bank export, invoices, unit economics, pricing tiers, the cap table and rounds, and the figures in an investor update, each tied to its inputs.",
+  "version": "0.5.0",
+  "author": {
+    "name": "manjunani"
+  },
   "license": "MIT",
   "repository": "https://github.com/manjunani/mstack",
-  "keywords": ["finance", "runway", "invoices", "unit-economics", "startup"]
+  "keywords": [
+    "finance",
+    "runway",
+    "invoices",
+    "unit-economics",
+    "pricing",
+    "cap-table",
+    "investor-update",
+    "startup"
+  ]
 }

@@ -1,0 +1,5 @@
+name,currency,monthly price,annual price,annual discount %,limit_seats,limit_projects,features,unit cost
+Free,USD,0,0,,1,3,Boards;Export CSV,0.40
+Starter,USD,12,120,20,3,10,Boards;Export CSV;Comments,2.10
+Team,USD,49,470,20,10,8,Boards;Export CSV;Comments;SSO,9.00
+Business,USD,39,390,17,25,unlimited,Boards;Comments;SSO;Audit log,8.00

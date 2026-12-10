@@ -4,7 +4,7 @@ description: Assumes a chosen plan has already failed, lists the assumptions it 
 license: MIT
 metadata:
   pack: product
-  version: 0.4.0
+  version: 0.5.0
   needs: python3, a written plan or spec
 ---
 

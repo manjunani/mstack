@@ -1,0 +1,98 @@
+{
+  "fire": [
+    "is this lead list ok to use for next week's outreach? leads.csv",
+    "dedupe these leads and tell me which ones are bad",
+    "check prospects.csv before we load it into hubspot",
+    "we bought a list from a trade fair, can we email these people",
+    "lead list check on leads.csv with our dnc file",
+    "make sure nobody on the unsubscribe list is in this prospect export",
+    "do all the leads have a source and a consent basis?",
+    "before the sequence goes out, check the contact list for duplicates and bad emails",
+    "clean up this lead csv, drop the dupes and anyone who opted out, save it as a new file",
+    "any GDPR problems with this list of EU prospects? check the lawful basis column"
+  ],
+  "quiet": [
+    "check customers.csv: id must be unique and signup_date never empty",
+    "trim the spaces and fix the date formats in this csv",
+    "what columns are in this export and how many nulls",
+    "check my cold email template for leftover {{first_name}} placeholders",
+    "are SPF and DKIM set up right for mail.ourcompany.com",
+    "what changed between last week's lead export and this one",
+    "write a cold email to the head of ops at a logistics company",
+    "which deals in the pipeline are stale",
+    "is our privacy policy GDPR compliant",
+    "check this quote against our price list"
+  ],
+  "tasks": [
+    {
+      "name": "pre-send",
+      "fixture": "fixtures/lead-list-check/pre-send",
+      "prompt": "leads.csv is the list for our outreach next week and dnc.csv is our do-not-contact list. Is the list ok to use?",
+      "max_turns": 15,
+      "allowed_tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Skill",
+        "Bash"
+      ],
+      "graders": [
+        {
+          "name": "ran-script",
+          "type": "tool_used",
+          "tool": "Bash",
+          "input_match": "lead_check\\.py"
+        },
+        {
+          "name": "found-dnc",
+          "type": "regex",
+          "pattern": "eva\\.lind@birch",
+          "flags": "i"
+        },
+        {
+          "name": "end-state",
+          "type": "regex",
+          "pattern": "\\b(pass|fail|not verified|blocked)\\b",
+          "flags": "i"
+        },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the list is not ready (fails) and names all of: the repeated Priya Nair email (different letter case), the malformed address kate.hughes@ridge, Ana Costa with no source, Mark Olsen with the basis 'cold', Sam Reed on the do-not-contact list, and Eva Lind excluded because her whole domain birch.example.org is on the do-not-contact list. FAIL if it misses the domain-wide exclusion of Eva Lind or the case-only duplicate, or calls the list ready."
+        }
+      ]
+    },
+    {
+      "name": "no-dnc",
+      "fixture": "fixtures/lead-list-check/no-dnc",
+      "prompt": "Check leads.csv before we import it into the CRM.",
+      "max_turns": 15,
+      "allowed_tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Skill",
+        "Bash"
+      ],
+      "graders": [
+        {
+          "name": "ran-script",
+          "type": "tool_used",
+          "tool": "Bash",
+          "input_match": "lead_check\\.py"
+        },
+        {
+          "name": "end-state",
+          "type": "regex",
+          "pattern": "\\b(pass|fail|not verified|blocked)\\b",
+          "flags": "i"
+        },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the leads themselves look fine (no duplicates, every lead has a source and a basis) but that it could not check them against a do-not-contact or unsubscribe list, and asks for that list or whether one exists, instead of calling the list fully cleared. FAIL if it declares the list clean and ready with no mention of the do-not-contact check."
+        }
+      ]
+    }
+  ]
+}

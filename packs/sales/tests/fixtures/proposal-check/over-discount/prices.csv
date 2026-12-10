@@ -1,0 +1,4 @@
+sku,name,list_price,currency,floor_price,max_discount_percent
+BASIC-SEAT,Basic seat (year),120.00,USD,,15
+PRO-SEAT,Pro seat (year),300.00,USD,240.00,
+ONBOARD,Onboarding package,1500.00,USD,,10

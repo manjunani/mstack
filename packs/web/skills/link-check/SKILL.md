@@ -4,7 +4,7 @@ description: Finds broken links and missing images, scripts and styles on one si
 license: MIT
 metadata:
   pack: web
-  version: 0.4.0
+  version: 0.5.0
   needs: python3
 ---
 

@@ -1,0 +1,104 @@
+{
+  "fire": [
+    "does our cap table add up? captable.csv",
+    "check the vesting on everyone's grants as of end of december",
+    "how much does each founder get diluted if we raise 6M at 18M pre",
+    "verify the fully diluted ownership percentages in this cap table",
+    "are we over the option pool with the new hires",
+    "cap table check before I send it to the series A lead",
+    "is the price per share right for this round given our fully diluted count",
+    "the summary says founder A owns 44.44%, does that match the holdings file",
+    "pls sanity check shares per class vs authorised in our captable",
+    "model the seed and series A on top of our current table and show ownership after each"
+  ],
+  "quiet": [
+    "what's our LTV to CAC ratio",
+    "how many months of runway do we have from the bank export",
+    "check this Excel model for broken formulas",
+    "review this SAFE agreement for founder-unfriendly terms",
+    "do the numbers in my investor update match the metrics sheet",
+    "check the shareholders csv has no duplicate emails",
+    "should we take this term sheet or wait for a better offer",
+    "what's the tax on exercising my ISOs this year",
+    "check these invoices before I send them",
+    "draft the board deck for next week"
+  ],
+  "tasks": [
+    {
+      "name": "vesting-error",
+      "fixture": "fixtures/cap-table-check/vesting-error",
+      "prompt": "captable.csv is our cap table and summary.json has the totals and percentages we put in the data room. Check it all adds up, with vesting as of 31 December 2026.",
+      "max_turns": 15,
+      "allowed_tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Skill",
+        "Bash"
+      ],
+      "graders": [
+        {
+          "name": "ran-script",
+          "type": "tool_used",
+          "tool": "Bash",
+          "input_match": "cap_table\\.py"
+        },
+        {
+          "name": "finds-founder-b",
+          "type": "regex",
+          "pattern": "2,?187,?500",
+          "flags": "i"
+        },
+        {
+          "name": "end-state",
+          "type": "regex",
+          "pattern": "\\b(pass|fail|not verified|blocked)\\b",
+          "flags": "i"
+        },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the check failed because Founder B's stated vested figure (2,250,000) does not match the computed 2,187,500 on 31 December 2026, and says the other totals and percentages match. FAIL if it misses the Founder B vesting error, or reports the table as fully correct."
+        }
+      ]
+    },
+    {
+      "name": "round-price",
+      "fixture": "fixtures/cap-table-check/round-price",
+      "prompt": "We're modelling our Series A in rounds.csv on top of captable.csv (summary.json has the pool and totals). Is the round maths right, and what do the founders own after? Vesting as of 31 Dec 2026.",
+      "max_turns": 15,
+      "allowed_tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Skill",
+        "Bash"
+      ],
+      "graders": [
+        {
+          "name": "ran-script",
+          "type": "tool_used",
+          "tool": "Bash",
+          "input_match": "cap_table\\.py"
+        },
+        {
+          "name": "right-price",
+          "type": "regex",
+          "pattern": "\\b2\\.00\\b|\\$?2 per share|2\\.000000",
+          "flags": "i"
+        },
+        {
+          "name": "end-state",
+          "type": "regex",
+          "pattern": "\\b(pass|fail|not verified|blocked)\\b",
+          "flags": "i"
+        },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the stated price of 2.10 is wrong because 18,000,000 pre-money divided by 9,000,000 fully diluted shares is 2.00, so the new shares should be 3,000,000 rather than 2,857,142, and gives founder ownership after the round (Founder A about 33.33%, Founder B 25%). FAIL if it accepts the 2.10 price or gives ownership figures without checking the price."
+        }
+      ]
+    }
+  ]
+}

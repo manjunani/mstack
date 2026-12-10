@@ -1,0 +1,4 @@
+name,currency,monthly price,annual price,annual discount %,limit_seats,features,unit cost
+Solo,USD,15,144,20,1,Invoices;Reports,3.00
+Team,USD,45,432,20,5,Invoices;Reports;Roles,9.00
+Scale,USD,120,1152,20,20,Invoices;Reports;Roles;API,24.00

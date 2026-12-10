@@ -4,7 +4,7 @@ description: Flags release blockers in a Tauri desktop app's tauri.conf.json and
 license: MIT
 metadata:
   pack: apps
-  version: 0.4.0
+  version: 0.5.0
   needs: python3
 ---
 

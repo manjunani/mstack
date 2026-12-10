@@ -1,0 +1,5 @@
+holder,class,shares,exercised,vesting_start,cliff_months,vesting_months,vested
+Founder A,common,4000000,,2024-01-01,12,48,2916666
+Founder B,common,3000000,,2024-01-01,12,48,2250000
+Angel One,Seed Preferred,1000000,,,,,
+Employee 1,option,400000,50000,2025-06-15,12,48,150000

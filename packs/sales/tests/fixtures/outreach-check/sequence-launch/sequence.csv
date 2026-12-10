@@ -1,0 +1,4 @@
+step,day,subject,body
+1,0,Quick question for {{first_name}},"Hi {{first_name}},\n\nWe built a reporting tool for teams like {{company}}. Worth a look?\n\nAsha\nExample Labs, 12 Example Road, Pune 411001\nUnsubscribe: {{unsubscribe_url}}"
+2,2,Re: quick question,"Hi {{first_name}},\n\nFollowing up on my note. Here is a two minute demo: https://www.example.com/demo\n\nAsha\nExample Labs, 12 Example Road, Pune 411001\nUnsubscribe: {{unsubscribe_url}}"
+3,5,Last note,"Hi {{first_name}},\n\nI will stop here. If timing is better later, reply any time.\n\nAsha\nExample Labs, 12 Example Road, Pune 411001\nUnsubscribe: {{unsubscribe_url}}"

@@ -1,0 +1,9 @@
+Deal Name,Deal Owner,Deal Stage,Amount,Currency,Close Date,Next Step,Next Step Date,Last Activity Date,Create Date
+Acme Robotics,Priya,Proposal,40000,USD,2027-01-15,Send revised quote,2026-12-12,2026-12-08,2026-09-01
+Bluefin Labs,Priya,Negotiation,60000,USD,2026-12-20,Legal review of MSA,2026-12-15,2026-12-05,2026-08-14
+Cobalt Foods,Marco,Demo,25000,USD,2027-02-28,Demo follow-up call,2026-12-18,2026-10-20,2026-10-01
+Delta Freight,Marco,Discovery,15000,USD,2026-11-30,Call the CFO,2026-12-14,2026-12-01,2026-10-11
+Evergreen Clinics,Sana,Qualified,10000,USD,2027-03-31,,,2026-12-09,2026-11-20
+Fjord Media,Sana,Commit,30000,USD,2026-12-31,Collect signature,2026-12-03,2026-12-02,2026-07-30
+Granite Works,Priya,Closed Won,50000,USD,2026-11-15,,,2026-11-15,2026-06-01
+Harbor Cafe,Marco,Closed Lost,8000,USD,2026-11-02,,,2026-11-02,2026-09-09
