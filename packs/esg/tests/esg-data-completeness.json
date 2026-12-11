@@ -1,0 +1,60 @@
+{
+  "fire": [
+    "is our sustainability data complete for the 2025 report? data is in esg-data.csv, checklist in checklist.json",
+    "which ESG metrics are we still missing for 2025, per site",
+    "check every KPI in this export has a unit, a source and an owner before it goes to the auditors",
+    "run an esg data completeness check on esg-data.csv against our disclosure checklist",
+    "our assurance provider will ask about big jumps vs last year, find the ones with no explanation",
+    "before the CSRD report goes to review, make sure nothing on the checklist is blank",
+    "does the GRI data pack cover all sites and both years? checklist is attached as json",
+    "some metrics got reported twice for the same plant i think, can you check the esg file",
+    "who owns each number in our ESG data and which ones have no owner",
+    "completeness check of the sustainability KPI data vs the required disclosures list"
+  ],
+  "quiet": [
+    "calculate our scope 1 and 2 emissions from the fuel and electricity data",
+    "recompute scope 3 from the activity data with these emission factors",
+    "which activity rows have no matching emission factor",
+    "check this csv: id must be unique and email not null",
+    "what changed between last year's ESG export and this one",
+    "write the narrative section of our sustainability report on water",
+    "which ESRS disclosures are mandatory for a company our size",
+    "check this Excel model for broken formulas",
+    "profile this energy csv for me, types and nulls",
+    "convert these kWh figures to MWh in the file"
+  ],
+  "tasks": [
+    {
+      "name": "gaps",
+      "fixture": "fixtures/esg-data-completeness/gaps",
+      "prompt": "esg-data.csv is our sustainability data and checklist.json is what we have to disclose. Is the data complete before it goes to the assurance team?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "esg_completeness\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|not verified|blocked)\\b" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the check failed and names all three problems: water_withdrawal for South Office in 2025 has no row, energy_total for North Plant in 2025 has no owner, and energy_total for South Office in 2024 is in kWh where MWh is expected; and it says the 2024 to 2025 change for South Office energy could not be computed because the units differ (not verified), and does not claim to have fixed the file. FAIL if any of the three problems is missed or the data is called complete."
+        }
+      ]
+    },
+    {
+      "name": "yoy-jumps",
+      "fixture": "fixtures/esg-data-completeness/yoy-jumps",
+      "prompt": "Can you check esg-data.csv against checklist.json? I mostly worry about year-on-year swings the reviewers will ask about.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "esg_completeness\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the check failed because energy_total at North Plant rose from 1000 to 1500 MWh (+50%, above the 20% threshold) with no explanation, and treats the water_withdrawal drop at South Office from 800 to 400 (-50%) as explained by the refit closure rather than as a failure, and says every required data point is present. FAIL if the North Plant energy jump is missed, the explained water drop is reported as a failure, or the data is called a pass."
+        }
+      ]
+    }
+  ]
+}

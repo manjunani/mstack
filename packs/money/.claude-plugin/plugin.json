@@ -1,7 +1,7 @@
 {
   "name": "mstack-money",
   "description": "A company's money, checked by arithmetic: runway from a bank export, invoices, unit economics, pricing tiers, the cap table and rounds, and the figures in an investor update, each tied to its inputs.",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "author": {
     "name": "manjunani"
   },

@@ -4,7 +4,7 @@ description: Proves a WebXR page works without a headset: checks the code for an
 license: MIT
 metadata:
   pack: xr
-  version: 0.5.0
+  version: 0.6.0
   needs: python3, a browser the agent can drive, a WebXR emulator
 ---
 

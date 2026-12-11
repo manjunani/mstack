@@ -1,0 +1,5 @@
+lot,supplier,supplier_lot,qty,received_date
+R-100,Example Mills,SL-77,500,2026-11-02
+R-101,Example Mills,SL-78,500,2026-11-02
+R-102,Sample Dairy Co,,200,2026-11-03
+R-103,Sample Dairy Co,SD-9,150,2026-11-04

@@ -1,0 +1,1 @@
+Backup job log: 7 nightly backups completed, 1 restore test passed.

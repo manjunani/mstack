@@ -1,0 +1,9 @@
+ticket_id,created_at,first_response_at,resolved_at,priority,subject,description,requester,status
+T-101,2026-12-01 09:00,2026-12-01 09:40,2026-12-01 15:00,urgent,Checkout page down,The checkout page returns a 500 error for everyone,amy@example.com,solved
+T-102,2026-12-01 10:00,2026-12-01 16:00,2026-12-02 08:00,high,Charged twice for November,I was charged twice on my card for the November subscription,ben@example.com,solved
+T-103,2026-12-02 08:00,2026-12-02 09:00,2026-12-02 12:00,normal,How do I export my contacts,Where can I find the export button,cara@example.com,solved
+T-104,2026-12-02 11:00,2026-12-02 13:00,2026-12-04 11:00,normal,Locked out after password change,I cannot log in since I changed my password,dev@example.org,solved
+T-105,2026-12-03 09:00,2026-12-03 12:00,2026-12-07 09:00,normal,Report totals are wrong,The monthly report shows the wrong totals,eli@example.org,solved
+T-106,2026-12-04 14:00,2026-12-04 20:00,,low,Please add dark mode,Feature request: would be nice to have dark mode,fay@example.com,open
+T-107,2026-12-05 07:00,2026-12-05 08:00,2026-12-05 20:00,low,Site unreachable,Production is down for all users in our team,gus@example.org,solved
+T-108,2026-12-06 09:00,2026-12-06 10:30,,normal,Invoice address,Can you change the address on my invoice,hal@example.com,open

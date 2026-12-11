@@ -1,0 +1,17 @@
+{
+  "name": "mstack-compliance",
+  "description": "Security compliance checks: current evidence for each SOC 2 or ISO 27001 control, user access against a role matrix with leavers flagged, and required policies dated and reviewed.",
+  "version": "0.6.0",
+  "author": {
+    "name": "manjunani"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/manjunani/mstack",
+  "keywords": [
+    "soc2",
+    "iso27001",
+    "access-review",
+    "policies",
+    "audit"
+  ]
+}

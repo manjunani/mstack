@@ -1,0 +1,6 @@
+# list date: 2026-09-15 (made-up test list; no real people or companies)
+entry_id,name,entry_type,program
+X-101,Dmitar Oskelov,individual,EXAMPLE-A
+X-102,Quillfern Shipping Ltd,entity,EXAMPLE-A
+X-103,Halvard Brennick,individual,EXAMPLE-B
+X-104,Sorvaya Trading House,entity,EXAMPLE-B

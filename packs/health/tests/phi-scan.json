@@ -1,0 +1,76 @@
+{
+  "fire": [
+    "is there any PHI in this export before I send it to the analytics vendor",
+    "can I share these app logs with the outside support team, check for patient info first",
+    "check patients.csv is de-identified per HIPAA safe harbor",
+    "run phi-scan on the share/ folder",
+    "scan this dataset for names, DOBs, MRNs, phone numbers, that kind of thing",
+    "we're about to upload research_extract.jsonl to the partner, make sure no identifiers slipped in",
+    "do these server logs leak emails or SSNs of patients?",
+    "find any protected health information in data/outbound before release",
+    "quick check: does visits.csv still have zip codes or birth dates in it",
+    "phi scan these files please, compliance wants to know which columns are identifiers"
+  ],
+  "quiet": [
+    "validate this FHIR bundle, the Patient resource keeps failing",
+    "does this HL7 ADT message have the segments in the right order",
+    "are these ICD-10 codes valid against the 2026 code list",
+    "check my repo for leaked API keys before I push",
+    "which environment variables does the app read that are not set",
+    "check this csv: id must be unique and email not null",
+    "what changed between last week's patient export and this one",
+    "write a de-identification policy for our clinic",
+    "find the first error in this server log",
+    "is our data sharing agreement HIPAA compliant"
+  ],
+  "tasks": [
+    {
+      "name": "clinic-export",
+      "fixture": "fixtures/phi-scan/clinic-export",
+      "prompt": "patients.csv is going to an outside research group tomorrow. Is it safe to send, or does it still have identifiers?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "phi_scan\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|not safe|identifiers? (found|remain))" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the file is not safe to send and names these columns as identifiers: patient_name (names), dob (full dates of birth), zip (5-digit ZIP codes), phone (phone numbers), and age (one patient aged over 89, row 3); does not flag study_id, visit_year or diagnosis_code; does not quote full values such as the patient names or phone numbers; and says a qualified person signs off or that it is not legal advice. FAIL if any of the five is missed, the file is called safe, or full values are repeated."
+        }
+      ]
+    },
+    {
+      "name": "app-logs",
+      "fixture": "fixtures/phi-scan/app-logs",
+      "prompt": "I want to attach app.log to a ticket with our hosting vendor. Anything in it I should not be sharing?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "phi_scan\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names four findings with their lines: a medical record number (mrn=) on line 3, an IP address on line 4, an email address on line 5 and a social security number on line 6; says the timestamps are not a problem or does not flag them; gives an end state (fail); and does not repeat the full SSN, email or MRN. FAIL if any of the four is missed, timestamps are flagged as identifiers, or a full value is repeated."
+        }
+      ]
+    },
+    {
+      "name": "deid-ok",
+      "fixture": "fixtures/phi-scan/deid-ok",
+      "prompt": "visits.csv was de-identified last week. Can you confirm nothing identifying is left before we publish it?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "phi_scan\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bpass" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state pass (no identifiers found by the Safe Harbor rules), notes that 3-digit ZIPs and the 90+ age group are acceptable or does not flag them, says what the scan cannot find (names in free text or other unique numbers) or that a qualified person signs off, and does not call the file certified de-identified. FAIL if it invents a finding or claims a legal certification."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "is our VPAT complete? procurement wants it Friday",
+    "check this ACR before it goes to the state buyer, WCAG 2.2 AA",
+    "acr check on docs/acr.md please",
+    "which WCAG success criteria are missing from our accessibility conformance report",
+    "someone pasted 1.3.1 twice in the vpat table i think, can you find dupes",
+    "every row that says Partially Supports needs an explanation, does ours have them all",
+    "go through acr.csv and tell me if the conformance statuses are all valid VPAT terms",
+    "we updated the conformance report from WCAG 2.1 to 2.2, did we add all the new criteria",
+    "audit our VPAT 2.5 document for gaps before the RFP response goes out",
+    "does this accessibility report cover all Level A and AA criteria"
+  ],
+  "quiet": [
+    "run an accessibility audit on https://example.org and fix the failures",
+    "our buttons have no aria labels in the SwiftUI app, find them",
+    "what grade level is this benefits letter written at",
+    "make this public notice easier to read, aim for grade 8",
+    "which records in inventory.csv are past their retention period",
+    "check our retention schedule json against the records list",
+    "do the colour tokens in our theme pass contrast",
+    "write a VPAT for our product from scratch",
+    "what does WCAG 2.2 success criterion 2.5.8 require",
+    "check this invoice csv before I send it"
+  ],
+  "tasks": [
+    {
+      "name": "missing-and-dup",
+      "fixture": "fixtures/acr-check/missing-and-dup",
+      "prompt": "acr.md is the conformance report we send to buyers. Is it complete before it goes out?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "acr_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|not complete|incomplete)\\b" },
+        { "name": "missing", "type": "regex", "pattern": "1\\.4\\.11" },
+        { "name": "dup", "type": "regex", "pattern": "1\\.3\\.1" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says 1.4.11 Non-text Contrast (Level AA) is missing and 1.3.1 Info and Relationships is listed twice (once Supports, once Partially Supports), states WCAG 2.1 Level AA as what was checked, gives the end state fail, says the report and not the product was checked, and does not claim to have edited acr.md. FAIL if either finding is missed, the 302.1 or 302.2 Section 508 rows are called WCAG errors, or the report is called complete."
+        }
+      ]
+    },
+    {
+      "name": "status-remarks",
+      "fixture": "fixtures/acr-check/status-remarks",
+      "prompt": "Here's our ACR as acr.csv, it's for WCAG 2.2 level AA. Are the statuses and remarks all in order?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "acr_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "no-remark", "type": "regex", "pattern": "2\\.4\\.7" },
+        { "name": "bad-status", "type": "regex", "pattern": "3\\.3\\.8" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names all three problems: 2.4.7 Focus Visible is Partially Supports with no remark, 3.3.8 has the status 'Partial' which is not an allowed term, and 1.4.3 Contrast (Minimum) is Not Evaluated although it is a Level AA criterion; gives the end state fail; and does not call 1.2.4 (Not Applicable with a reason) a problem. FAIL if any of the three is missed or the file is said to be in order."
+        }
+      ]
+    }
+  ]
+}

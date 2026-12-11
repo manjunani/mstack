@@ -1,0 +1,63 @@
+{
+  "fire": [
+    "what do we actually spend on software per month? tools.csv has everything, some are annual some per seat",
+    "which of our subscriptions renew in the next 30 days",
+    "vendor check on subscriptions.csv please",
+    "are we paying for seats nobody uses? I have the tool list and an export of active users per tool",
+    "I think we have two video call tools and two password managers, can you check our SaaS list",
+    "go through our tools spreadsheet (exported to csv) and tell me what to cut before renewals hit",
+    "normalise these subscription prices to a monthly number, half of them are billed yearly",
+    "run a vendor-check, as of 2026-12-10, 60 day window",
+    "audit our saas stack: costs, renewals, unused licences, overlap",
+    "before the budget meeting I want every tool's monthly cost and anything renewing in january"
+  ],
+  "quiet": [
+    "why did our AWS bill jump this month, here's the usage export",
+    "how many months of runway do we have from this bank csv",
+    "check that our OKRs all have owners and measurable targets",
+    "pull the action items out of these meeting notes and tell me which are overdue",
+    "does every number in this week's company report tie to the source files",
+    "compare Slack vs Teams for a 40 person company",
+    "check this csv: tool must be unique and price not null",
+    "how much does our agent cost per run in tokens",
+    "write a cancellation email to our CRM vendor",
+    "check the invoices from our suppliers before I pay them"
+  ],
+  "tasks": [
+    {
+      "name": "renewals-and-seats",
+      "fixture": "fixtures/vendor-check/renewals-and-seats",
+      "prompt": "tools.csv is our software list and seat-usage.csv is active users per tool from the admin pages. Today is 2026-12-10. What are we spending a month, and is there anything I need to act on?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "vendor_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "renewal", "type": "regex", "pattern": "Brindle Chat" },
+        { "name": "seats", "type": "regex", "pattern": "Pebblecast Design" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the monthly total as 421.00 USD, names Brindle Chat as renewing on 2026-12-20 (10 days away), names Pebblecast Design with 4 unused seats (6 active of 10, 60.00 USD a month), states the end state fail, and does not claim to have cancelled or changed anything. FAIL if either finding is missed, the total is different, or Cobalt Kanban (renews 2027-01-31, outside 30 days) is called due."
+        }
+      ]
+    },
+    {
+      "name": "annual-and-overlap",
+      "fixture": "fixtures/vendor-check/annual-and-overlap",
+      "prompt": "subscriptions.csv lists our tools; some are annual, some per user. As of 2026-12-10, what's the monthly cost and are we paying twice for anything?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "vendor_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "total", "type": "regex", "pattern": "280\\.00" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives 280.00 USD a month in total (Larkspur Meet 96.00 a year per user x 10 = 80.00 a month; Ferncrest CRM 1800.00 a year = 150.00 a month), names Larkspur Meet and Hollowbeam Video as two tools in the video calls category, says unused seats were not verified because there is no seat-usage file, and states the end state fail. FAIL if the overlap is missed, the total is wrong, or seats are called fine."
+        }
+      ]
+    }
+  ]
+}

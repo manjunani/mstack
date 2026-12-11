@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "do these leave balances add up? balances.csv is the march export",
+    "why is her holiday balance wrong, opening doesn't match what she had last month",
+    "leave balance check on leave_balances.csv against our policy.json please",
+    "before year end carry over can you check nobody carries more than the 5 day cap",
+    "our PTO export has opening, accrued, used and closing columns - find the rows that don't roll forward",
+    "a few people seem to have negative annual leave, is that allowed under our policy file",
+    "check the accrual rates in this leave report, part timers should get pro rata",
+    "sanity check the annual leave and sick leave balances before I send the leave report to finance",
+    "HR says some closing balances are off after the manual adjustments, can you find which ones",
+    "verify vacation balances roll forward month to month for every employee"
+  ],
+  "quiet": [
+    "check the payroll register: gross minus deductions equals net for every employee",
+    "is the pension deduction capped right in this month's payroll",
+    "who is on the HR roster but not on the payroll register this month",
+    "are we still paying anyone who left in october",
+    "cost centre totals in finance don't match headcount, reconcile them",
+    "how many days of annual leave does the law in germany require",
+    "write a leave policy for a 20 person startup",
+    "check this csv: employee_id unique and email not null",
+    "what changed between last month's leave export and this one",
+    "book two days of annual leave for me next friday"
+  ],
+  "tasks": [
+    {
+      "name": "roll-forward-errors",
+      "fixture": "fixtures/leave-balance-check/roll-forward-errors",
+      "prompt": "balances.csv is our leave balance export for Feb and March and leave-policy.json is the leave policy. Do the balances add up before I send them to payroll?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "leave_balance_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "wrong-closing", "type": "regex", "pattern": "E002" },
+        { "name": "broken-continuity", "type": "regex", "pattern": "E003" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names E002 ANNUAL 2026-02 (closing 7.75 where opening 6.00 + accrual 1.75 - taken 0.50 gives 7.25) and E003 ANNUAL 2026-03 (opening 4.75 does not follow the February closing 3.75), gives the end state fail, does not flag E001 or E004 (E004's 1.00 adjustment is valid), and does not claim to have fixed the file. FAIL if either problem is missed, another employee is called wrong, or the export is called fine."
+        }
+      ]
+    },
+    {
+      "name": "policy-breaches",
+      "fixture": "fixtures/leave-balance-check/policy-breaches",
+      "prompt": "Year-end leave carry-over just ran. Can you check balances.csv against our leave policy in leave-policy.json?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "leave_balance_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "carry-over", "type": "regex", "pattern": "E012" },
+        { "name": "accrual", "type": "regex", "pattern": "E013" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names all four policy breaches: E011 SICK 2026-01 closing -3.00 below the negative limit -2.00; E012 ANNUAL 2026-01 opening 8.75 above the carry-over cap of 5 (expected 5.00); E013 ANNUAL 2026-01 accrual 1.75 where the policy gives 1.05 for fte 0.6; E014 ANNUAL 2025-12 closing -0.25 negative where ANNUAL may not go negative. It gives the end state fail, treats E011 ANNUAL's drop from 6.00 to 5.00 as the cap applied correctly rather than an error, and says the check is against the user's own policy file, not legal advice. FAIL if any of the four is missed or E011 ANNUAL is called an error."
+        }
+      ]
+    }
+  ]
+}

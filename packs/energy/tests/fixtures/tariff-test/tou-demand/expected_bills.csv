@@ -1,0 +1,4 @@
+case,tariff,usage,fixed,energy,tou,demand,tax,total
+C1,RES-TOU,usage-weekday.csv,0.40,0.00,5.09,0.00,0.27,5.76
+C2,RES-TOU,usage-saturday.csv,0.40,0.00,3.19,0.00,0.18,3.77
+C3,SMB-DEMAND,usage-15min.csv,25.00,4.04,0.00,144.00,8.65,181.69

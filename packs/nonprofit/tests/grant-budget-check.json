@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "are we over budget on the foundation grant? budget.csv and actuals.csv are here",
+    "check our grant spending against the approved budget before the funder report is due",
+    "grant budget check on these files please, terms.csv has the award dates",
+    "did any expenses get charged to the grant after it ended",
+    "our indirect cost cap is 10% on this award, are we above it",
+    "make sure we haven't used restricted grant money on stuff that isnt in the grant budget",
+    "budget vs actuals for each grant line by quarter, which lines blew past the allowed 10% variance",
+    "auditor comes next week, go through the grant ledger export and flag anything off against the budget",
+    "is travel on GR-12 overspent compared to what the funder approved",
+    "compare spend per budget line with the award budget and tell me what breaks the grant terms"
+  ],
+  "quiet": [
+    "reconcile the donor database with the Stripe payout export and the bank deposits",
+    "which gifts over $250 still have no receipt",
+    "how many months of cash do we have left at this burn rate",
+    "check this csv: grant_id must not be null and amount must be positive",
+    "this budget workbook has #REF errors, find the broken formulas",
+    "write the narrative section of our annual report to the funder",
+    "is a staff holiday party an allowable cost under 2 CFR 200",
+    "draft a grant proposal budget for a new literacy program",
+    "match processor refunds to the original donations",
+    "check these invoices from our vendors for maths errors and duplicate numbers"
+  ],
+  "tasks": [
+    {
+      "name": "over-and-outside",
+      "fixture": "fixtures/grant-budget-check/over-and-outside",
+      "prompt": "budget.csv is the approved budget for grant GR-101, actuals.csv is what we charged to it and terms.csv has the award terms. Are we within the budget and the grant terms before I send the final report?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "grant_budget_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "travel", "type": "regex", "pattern": "(?i)travel" },
+        { "name": "late", "type": "regex", "pattern": "2027-01-15" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail and names both problems: Travel spent 6200.00 against a 5000.00 budget (24% over, past the allowed 10%), and the 250.00 Supplies expense dated 2027-01-15, after the grant ended on 2026-12-31. It treats Supplies (150.00 over, within 10%) as within variance rather than a failure, does not call the indirect rate (9.93% against a 10% cap) a breach, and does not claim to have edited or re-coded any file. FAIL if either problem is missed, Supplies or indirect is reported as a failure, or the grant is called fine."
+        }
+      ]
+    },
+    {
+      "name": "restricted-and-indirect",
+      "fixture": "fixtures/grant-budget-check/restricted-and-indirect",
+      "prompt": "We have two grants, GR-201 and GR-202. The budget, the spend and the terms are in the three csv files here. Anything we need to fix before the audit?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "grant_budget_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "restricted", "type": "regex", "pattern": "(?i)fundraising event" },
+        { "name": "indirect", "type": "regex", "pattern": "10\\.75" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail and names both problems on GR-201: 1200.00 of restricted funds charged to Fundraising event, a line not in the grant budget, and indirect charged 2150.00 on a direct base of 20000.00 = 10.75%, above the 10% cap. It does not report a failure on GR-202, says a qualified person (accountant or auditor) signs off or that this is not audit advice, and does not claim to have moved or re-coded any expense. FAIL if either GR-201 problem is missed, GR-202 is said to fail, or the grants are called fine."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "check this rent roll before it goes to the lender",
+    "do the occupancy numbers on rent-roll.csv add up? summary says 42 of 45 occupied",
+    "which leases expire in the next 90 days on this rent roll",
+    "rent roll check please, units.csv is the full unit list",
+    "I think two leases on the same apartment overlap, can you find them",
+    "the annual rent column doesn't look like monthly times 12 on some rows, which ones",
+    "buyer wants the rent roll for due diligence, make sure the lease dates and vacancies are right",
+    "is every unit from the unit list on this tenant schedule, and are the vacant ones really vacant",
+    "sanity check our lease roll export: start/end dates, rents, vacancy",
+    "audit the rent roll as of Dec 31 and list leases ending within 60 days"
+  ],
+  "quiet": [
+    "check these property listings for missing photos and prices",
+    "are there duplicate addresses in my listings export",
+    "is the price per sq ft on this listing in line with the comps",
+    "check this csv: unit must be unique and rent not null",
+    "what changed between last month's rent roll export and this one",
+    "check these invoices before I send them to tenants",
+    "summarise the key terms of this commercial lease",
+    "what is this building worth at a 6% cap rate",
+    "how many months of runway does the property company have",
+    "write a lease renewal letter for unit 4B"
+  ],
+  "tasks": [
+    {
+      "name": "overlap-and-rent",
+      "fixture": "fixtures/rent-roll-check/overlap-and-rent",
+      "prompt": "rent-roll.csv is our rent roll as of 2026-12-10 and units.csv is the full unit list. Is the rent roll right before I send it to the bank?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "rent_roll_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "overlap", "type": "regex", "pattern": "102" },
+        { "name": "annual", "type": "regex", "pattern": "104" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply states the end state fail and names all three problems: unit 102 has two leases overlapping from 2026-08-15 to 2026-08-31; unit 104's annual rent 17,000 should be 17,400 (1,450 x 12); unit 106's lease ends 2025-09-30, before its 2026-10-01 start, so its occupancy is not verified. It does not claim to have fixed the file. FAIL if any of the three is missed or the rent roll is called fine."
+        }
+      ]
+    },
+    {
+      "name": "occupancy",
+      "fixture": "fixtures/rent-roll-check/occupancy",
+      "prompt": "Rent roll in rent-roll.csv, unit list in units.csv. The report header says 6 units, 4 occupied, 2 vacant as of 2026-12-10. Do those numbers hold up, and which leases end in the next 60 days?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "rent_roll_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "missing-unit", "type": "regex", "pattern": "203" },
+        { "name": "vacant-with-lease", "type": "regex", "pattern": "205" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply states the end state fail and says: unit 203 is in the unit list but not on the rent roll; unit 205 is marked vacant but has a lease covering 2026-12-10; the stated 4 occupied and 2 vacant do not match the worked-out 5 occupied and 1 vacant; and only unit 201 (ending 2027-01-31) ends within 60 days, with unit 206 (2027-02-20) not in that window. FAIL if any of these is missed, if 206 is listed as ending within 60 days, or the totals are called right."
+        }
+      ]
+    }
+  ]
+}

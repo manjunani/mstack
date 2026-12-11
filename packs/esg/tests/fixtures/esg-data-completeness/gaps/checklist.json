@@ -1,0 +1,12 @@
+{
+  "framework": "Example internal checklist (made up)",
+  "version": "2025.1",
+  "periods": ["2024", "2025"],
+  "sites": ["North Plant", "South Office"],
+  "yoy_threshold_percent": 20,
+  "metrics": [
+    { "id": "energy_total", "unit": "MWh", "level": "site" },
+    { "id": "water_withdrawal", "unit": "m3", "level": "site" },
+    { "id": "employees_total", "unit": "headcount", "level": "group" }
+  ]
+}

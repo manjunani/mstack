@@ -1,0 +1,5 @@
+item,authority,due_date,owner,status,done_through
+Annual accounts,Companies registry (example),yearly 09-30,ops@example.com,,
+Data protection fee,Privacy regulator (example),every year on renewal day,legal@example.com,,
+Insurance renewal,Insurer (example),2027-01-05,ops@example.com,open,
+VAT return,Tax office (example),quarterly 1/last,finance@example.com,,2026-10-31

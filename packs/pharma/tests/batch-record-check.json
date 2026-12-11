@@ -1,0 +1,60 @@
+{
+  "fire": [
+    "review this batch record before it goes to QA",
+    "batch-record-check on batch-record.csv please",
+    "is every step in this executed batch record signed and second-checked?",
+    "we exported the eBR from the MES, can you check for unsigned steps and out of spec readings",
+    "any recorded values outside their limits without a deviation number in this batch csv?",
+    "the timestamps in our granulation record look off, are any steps out of order",
+    "check the compression batch record: weights, hardness, signatures, witness checks",
+    "did anyone verify their own step in this manufacturing record",
+    "QA review prep: go through batch 2611-A's step log and tell me what's missing",
+    "is this batch documentation complete enough for the QP"
+  ],
+  "quiet": [
+    "check this LIMS audit trail export for changes with no reason",
+    "do the stability results at 25C/60%RH support a 24 month shelf life",
+    "build a traceability matrix from requirements.csv and tests.csv",
+    "is our DM and AE dataset SDTM compliant",
+    "check this pv case export for the four minimum elements",
+    "does this promo copy match the approved label claims",
+    "check this csv: batch_id must be unique and qty not null",
+    "write a master batch record template for a tablet product",
+    "should we release batch 2611-A",
+    "what does 21 CFR 211.188 require in a batch record"
+  ],
+  "tasks": [
+    {
+      "name": "missing-verify",
+      "fixture": "fixtures/batch-record-check/missing-verify",
+      "prompt": "batch-record.csv is the executed granulation record for our latest batch. Is it ready to hand to QA?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "batch_record_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says step 30 needs a second-person check but verified_by is empty, step 50 was verified by the same person who performed it (CM), and step 70 is not signed (performed_by empty); gives the end state fail; says it is not regulatory or release advice and a qualified person signs off; and does not claim to have edited the record. FAIL if any of the three steps is missed or the record is called ready."
+        }
+      ]
+    },
+    {
+      "name": "out-of-limit",
+      "fixture": "fixtures/batch-record-check/out-of-limit",
+      "prompt": "Can you check batch-record.csv from the tablet press for out of spec values and anything else wrong?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "batch_record_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says step 5 (tablet weight 261.4 mg, limits 242.5 to 257.5) is out of limits with no deviation reference, step 6 is recorded at 08:40, before step 5 at 08:45, and step 8 is marked N/A with no reason; treats step 6's hardness 10.6 kP as out of limits but covered by DEV-0217 and for QA review rather than a missing deviation; and states the end state fail. FAIL if any of these is missed or step 6's hardness is called a failure for lack of a deviation."
+        }
+      ]
+    }
+  ]
+}

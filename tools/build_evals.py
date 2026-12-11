@@ -56,6 +56,17 @@ FAKES = {
 }
 
 
+def looks_typed(text):
+    """True when YAML would read the bare text as a number, bool or null (a GTIN like 2012345000011)."""
+    if text.lower() in ("true", "false", "yes", "no", "on", "off", "null", "~", "y", "n"):
+        return True
+    try:
+        float(text)
+        return True
+    except ValueError:
+        return text[:1].isdigit() and ("." in text or "-" in text) and text.replace(".", "").replace("-", "").isdigit()
+
+
 def yaml_value(value):
     if isinstance(value, bool):
         return "true" if value else "false"
@@ -66,7 +77,7 @@ def yaml_value(value):
     if isinstance(value, dict):  # flow mapping, for example a grader target {source: file, path: ...}
         return "{" + ", ".join(f"{k}: {yaml_value(v)}" for k, v in value.items()) + "}"
     text = str(value)
-    if text and all(c.isalnum() or c in "_-./" for c in text):
+    if text and all(c.isalnum() or c in "_-./" for c in text) and not looks_typed(text):
         return text
     return "'" + text.replace("'", "''") + "'"
 

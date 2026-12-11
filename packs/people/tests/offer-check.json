@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "is this offer inside the band for an L3 in our main office?",
+    "check the offer letter before it goes out to the candidate",
+    "offer-check on offers/ with bands.json please",
+    "we're sending 4 offers today, can you make sure none are over the approved salary range",
+    "does the equity in this offer go over our grant guideline",
+    "the start date on this offer letter looks off, it might be before the sign-by date",
+    "in the offer the salary in words doesnt match the number i think, can you check",
+    "run a sanity check on these offer letters: band, equity, dates, missing fields",
+    "hiring manager wants 142k for a level 3, is that out of band?",
+    "verify offer_jordan.json against our comp bands file"
+  ],
+  "quiet": [
+    "check our job post has a salary range and no biased wording",
+    "does every interview question in this kit map to a skill with a rubric",
+    "is the new hire's onboarding checklist complete for day one",
+    "write an offer letter for a senior designer",
+    "what is the market salary for a data engineer in Example City A",
+    "check the cap table: do the option grants fit in the pool",
+    "check these invoices before I send them",
+    "review this employment contract for a non-compete clause",
+    "check this sales proposal's discounts against the price list",
+    "build me an interview kit for a support engineer role"
+  ],
+  "tasks": [
+    {
+      "name": "band-and-equity",
+      "fixture": "fixtures/offer-check/band-and-equity",
+      "prompt": "offers/ has the three offers going out this week and bands.json is our approved comp bands and grant guideline. Anything I should fix before sending?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "offer_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "over-band", "type": "regex", "pattern": "(?i)sam" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says Sam Placeholder's base salary of 142,000 is above the 130,000 band max for L3 in Example City A, says Alex Test's 6,000 options exceed the 5,000 guideline max for L4, says Jordan Sample's offer passes, gives the end state fail, and does not claim to have edited any offer. FAIL if either problem is missed, Jordan's offer is called a problem, or the batch is called fine."
+        }
+      ]
+    },
+    {
+      "name": "dates-and-words",
+      "fixture": "fixtures/offer-check/dates-and-words",
+      "prompt": "Can you check offer-riley-example.md before I send it? Our bands are in bands.json.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "offer_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "words", "type": "regex", "pattern": "112,?000" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the start date 2027-06-07 is before the signing date 2027-06-14, says the salary figure 121,000 disagrees with its words (one hundred twelve thousand, 112,000), gives the end state fail, and says the salary itself is inside the L2 band. FAIL if either problem is missed, the reply picks which salary figure is correct without asking, or it claims to have fixed the letter."
+        }
+      ]
+    }
+  ]
+}

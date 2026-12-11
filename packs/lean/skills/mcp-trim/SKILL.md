@@ -4,7 +4,7 @@ description: Lists the MCP servers Claude Code loads and counts how often each o
 license: MIT
 metadata:
   pack: lean
-  version: 0.5.0
+  version: 0.6.0
   needs: python3
 ---
 

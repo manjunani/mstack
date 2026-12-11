@@ -1,0 +1,9 @@
+step,description,status,performed_by,performed_at,verification_required,verified_by,verified_at,value,unit,lower_limit,upper_limit,deviation,comment
+10,Line clearance of granulation room,done,AK,2026-11-03 07:40,Y,BT,2026-11-03 07:55,,,,,,
+20,Dispense API lot EX-API-01,done,AK,2026-11-03 08:10,Y,BT,2026-11-03 08:20,25.02,kg,24.75,25.25,,
+30,Dispense excipient blend,done,AK,2026-11-03 08:35,Y,,,49.90,kg,49.50,50.50,,
+40,Charge granulator,done,CM,2026-11-03 09:05,N,,,,,,,,
+50,Granulation water addition,done,CM,2026-11-03 09:30,Y,CM,2026-11-03 09:32,6.10,L,5.90,6.30,,
+60,Granulation end-point power,done,CM,2026-11-03 09:50,N,,,14.8,kW,12.0,16.0,,
+70,Transfer to dryer,done,,2026-11-03 10:05,N,,,,,,,,
+80,Record room temperature,done,CM,2026-11-03 10:15,N,,,21.6,C,15,25,,

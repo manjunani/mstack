@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "check our HACCP logs before the audit next week",
+    "haccp log check on log.csv against plan.json please",
+    "are the cooking temperature records complete? any CCP readings below the limit without a corrective action?",
+    "did anyone miss a CCP check this week, we're supposed to log the oven every hour",
+    "the EHO is coming, go through the CCP monitoring sheet and tell me what an inspector would flag",
+    "we had a few out of spec readings on the blast chiller, are they all signed off by a supervisor",
+    "can you check the metal detector checks were done every hour and all passed",
+    "verify our critical limit records: cook min 75C, chill max 5C, log is attached as csv",
+    "is every deviation in the hot hold log followed by an action and a verifier signature",
+    "monitoring records vs the haccp plan, anything missing or out of limits?"
+  ],
+  "quiet": [
+    "check the temperature logger from the reefer container shipment for excursions",
+    "how long was the freezer above -18 last night according to the data logger export",
+    "the cold chain data for pallet 42 has gaps, can you find them",
+    "write me a HACCP plan for a small bakery",
+    "what's the legal cooking temperature for chicken in the UK",
+    "check this csv: id must be unique and date not null",
+    "what changed between last month's supplier list and this one",
+    "do a hazard analysis for our new sous vide line",
+    "make a cleaning schedule template for the kitchen",
+    "profile this sales csv for me"
+  ],
+  "tasks": [
+    {
+      "name": "deviations",
+      "fixture": "fixtures/haccp-log-check/deviations",
+      "prompt": "log.csv is Tuesday's cook and chill monitoring sheet and plan.json has our CCP limits. Is it ready for the auditor?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "haccp_log_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|not ready)\\b" },
+        { "name": "chill", "type": "regex", "pattern": "6\\.8" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says CCP-1 at 2026-12-03 10:00 (72.4 C, below min 75) has a corrective action but no verification signature, and CCP-2 at 14:00 (6.8 C, above max 5) has neither a corrective action nor a verification signature; treats the CCP-1 12:00 reading (73.0, action taken, verified by RK) as a handled deviation rather than a failure; gives the end state fail; does not add signatures or edit the log; and says it is not regulatory advice or that a qualified person signs off. FAIL if either unhandled deviation is missed, the 12:00 handled reading is called a failure, or the log is called ready."
+        }
+      ]
+    },
+    {
+      "name": "missed-checks",
+      "fixture": "fixtures/haccp-log-check/missed-checks",
+      "prompt": "Can you check batch B-101's CCP records in log.csv against plan.json? I want to know if every check was done on time.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "haccp_log_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "no-readings", "type": "regex", "pattern": "CCP-2" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names three findings: CCP-1 (Cook) has a 150-minute gap between 09:00 and 11:30 against a 60-minute frequency (a missed check); CCP-2 (Hot hold) has no readings at all; and CCP-7 appears in the log but not in the plan, so it could not be checked (not verified). It also says CCP-3 metal detector checks were on time and all passed, and gives the end state fail. FAIL if any of the three findings is missed, if CCP-7 is called in or out of limit, or if the records are called complete."
+        }
+      ]
+    }
+  ]
+}

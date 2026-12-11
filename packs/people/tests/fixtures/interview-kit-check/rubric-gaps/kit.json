@@ -1,0 +1,13 @@
+{
+  "role": "Data Analyst",
+  "skills": ["SQL", "Statistics", "Communication"],
+  "questions": [
+    {"id": "DA-1", "text": "Find the weekly active users from this events table.", "skill": "SQL", "interviewer": "Interviewer A",
+     "rubric": {"1": "Counts events, not users", "2": "Counts users but week boundaries are wrong", "3": "Distinct users per correct week"}},
+    {"id": "DA-2", "text": "Is a 2% lift in this A/B test real?", "skill": "Statistics", "interviewer": "Interviewer B"},
+    {"id": "DA-3", "text": "Explain a drop in signups to a sales lead.", "skill": "Communication", "interviewer": "Interviewer C",
+     "rubric": {"1": "Jargon, no clear point", "2": "TBD", "3": "Plain words, one clear cause, next step"}},
+    {"id": "DA-4", "text": "How would you deploy this dashboard on Kubernetes?", "skill": "Kubernetes", "interviewer": "Interviewer A",
+     "rubric": {"1": "No plan", "2": "Plan with gaps", "3": "Complete plan"}}
+  ]
+}

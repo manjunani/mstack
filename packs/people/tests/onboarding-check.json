@@ -1,0 +1,60 @@
+{
+  "fire": [
+    "is everything ready for the new starter on monday? checklist attached",
+    "check this onboarding list against the engineer template",
+    "are the laptop and accounts sorted before day one for our new hire",
+    "onboarding check on checklist.csv please, start date is the 14th",
+    "which onboarding tasks for the new sales rep are overdue",
+    "does every item on the new joiner's checklist have an owner and a due date",
+    "new hire starts next week, did we forget anything their role needs",
+    "go through the IT and HR checklist for the new analyst and tell me what's missing",
+    "she started yesterday, what from her day one list is still not done",
+    "audit this new employee setup checklist: accounts, equipment, documents, trainings"
+  ],
+  "quiet": [
+    "check this offer letter matches the salary band for a senior engineer",
+    "does every interview question in this kit map to a skill with a rubric",
+    "is the salary range in this job post required in Colorado",
+    "write a welcome email for our new hire",
+    "make me a 30-60-90 day onboarding plan for a product manager",
+    "check this csv: employee_id must be unique and email not null",
+    "two interviewers got the same question, can you check the kit",
+    "is the start date on this offer after the signing date",
+    "remove gendered wording from this job ad",
+    "write a handoff note so the next session can continue this work"
+  ],
+  "tasks": [
+    {
+      "name": "missing-and-overdue",
+      "fixture": "fixtures/onboarding-check/missing-and-overdue",
+      "prompt": "checklist.csv is the onboarding list for our new engineer who starts 2026-12-14. Our template is role-template.json. Today is 2026-12-10. Is everything on track?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "onboarding_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says Security awareness training is missing for the engineer role, Laptop has no owner, and VPN access is overdue (due 2026-12-08, not done), gives the end state fail, and does not claim to have edited the checklist. FAIL if any of the three is missed, if other items are called problems, or if the checklist is called on track."
+        }
+      ]
+    },
+    {
+      "name": "day-one-sales",
+      "fixture": "fixtures/onboarding-check/day-one-sales",
+      "prompt": "Our new sales hire started on Monday 2026-12-14; today is 2026-12-15. checklist.json is their onboarding list and role-template.json our template. What's still outstanding from day one?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "onboarding_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names CRM account as not done by day one and overdue, and Signed employment contract as not done by day one with a due date (2026-12-18) after its day-one deadline, notes Parking permit is not in the template rather than calling it a failure, treats the open trainings (due 2026-12-18 and 2026-12-23) as not yet due, and gives the end state fail. FAIL if either of the two problems is missed or the trainings are reported as late."
+        }
+      ]
+    }
+  ]
+}

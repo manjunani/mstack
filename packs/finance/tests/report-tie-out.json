@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "does this P&L tie to the trial balance? mapping is in map.csv",
+    "report tie-out on the board pack before it goes out",
+    "check that the totals and subtotals in report.md actually add up",
+    "tie the management accounts back to the ledger, every line",
+    "the quarterly columns should sum to the Total column, can you check every row",
+    "auditor asked us to show the balance sheet figures agree to the TB by account, can you do that",
+    "gross profit in this report looks off, check it against the GL with our account mapping",
+    "foot and cross-foot this income statement csv",
+    "are any accounts in the trial balance missing from the report mapping?",
+    "before I send the monthly pack, make sure every number in it ties to the general ledger"
+  ],
+  "quiet": [
+    "do debits equal credits in this journal export",
+    "match the bank statement against our books for November",
+    "check the EUR to USD conversions used the right rate",
+    "is our sanctions list current and does it catch these test names",
+    "write the narrative commentary for this month's P&L",
+    "what changed between last month's report and this one",
+    "check this Excel model for broken formulas",
+    "how many months of runway do we have",
+    "is this revenue recognised correctly under IFRS 15",
+    "check these invoices for numbering gaps and wrong tax"
+  ],
+  "tasks": [
+    {
+      "name": "unmapped-account",
+      "fixture": "fixtures/report-tie-out/unmapped-account",
+      "prompt": "pl-report.md is our FY2026 P&L. Does it tie to trial-balance.csv? mapping.csv and totals.csv are how the lines are built.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "report_tie_out\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "account", "type": "regex", "pattern": "6150" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says account 6150 (software subscriptions, 2,400.00) is not in the mapping so its amount is in no report line, states that the mapped lines (Revenue 150,000, Cost of sales 60,000, Operating expenses 52,000) tie and the subtotals foot, gives the end state fail, and does not claim to have edited the mapping or the report. FAIL if 6150 is missed, the report is called fully tied, or the reply invents a mapping change as done."
+        }
+      ]
+    },
+    {
+      "name": "quarterly-footing",
+      "fixture": "fixtures/report-tie-out/quarterly-footing",
+      "prompt": "report.csv has Q1-Q4 and a Total column. Tie the Total column to ledger.csv with mapping.csv, check the subtotals in totals.csv foot and that each row's quarters add to its Total.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "report_tie_out\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "office", "type": "regex", "pattern": "(?i)office costs" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names both findings: Office costs does not cross-foot (Q1+Q2+Q3+Q4 = 120.00 but Total shows 110.00) and Total costs in Q3 does not foot (shows 90.00, its parts add to 100.00), traces both to the Office costs Q3 cell (35.00 where 25.00 fits), says the Total column ties to the ledger, and gives the end state fail. FAIL if either finding is missed or the report is called fine."
+        }
+      ]
+    }
+  ]
+}

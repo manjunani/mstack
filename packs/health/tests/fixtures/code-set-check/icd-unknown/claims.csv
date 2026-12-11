@@ -1,0 +1,9 @@
+claim_id,service_date,payer,dx_code
+C-1001,2026-11-02,Example Health Plan,E11.9
+C-1002,2026-11-02,Example Health Plan,I10
+C-1003,2026-11-03,Example Health Plan,E1.19
+C-1004,2026-11-04,Example Health Plan,J45.909
+C-1005,2026-11-05,Example Health Plan,4019
+C-1006,2026-11-06,Example Health Plan,Z00.00
+C-1007,2026-11-07,Example Health Plan,R51.9
+C-1008,2026-11-08,Example Health Plan,I10

@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "are our help docs still right? the app changed a lot since we wrote them",
+    "check the support articles in docs/ against the ui strings in locales/en.json",
+    "run help-docs-check on the help centre folder",
+    "some help articles mention buttons that dont exist anymore, can you find which ones",
+    "before we publish the knowledge base, check every internal link and screenshot in it",
+    "do these markdown help pages reference images that are missing",
+    "we're on version 4.0 now, flag any help article written for an older version",
+    "the FAQ html files link to anchors that might not exist, check them",
+    "make sure the menu names in our how-to guides match what's actually in src/",
+    "audit the help docs: links, screenshots, setting names"
+  ],
+  "quiet": [
+    "crawl example.com and find any dead links or 404s",
+    "are the button labels in the app clear? some say OK and Submit",
+    "proofread this help article for typos and grammar",
+    "check our saved support replies for unfilled placeholders",
+    "tag these tickets by urgency and list SLA breaches",
+    "group this survey feedback into themes with counts",
+    "write a new help article on how to reset a password",
+    "translate the help centre into Spanish and check nothing was lost",
+    "check the headers and certificate on our support site",
+    "does the canned refund reply promise more than our policy allows"
+  ],
+  "tasks": [
+    {
+      "name": "md-strings",
+      "fixture": "fixtures/help-docs-check/md-strings",
+      "prompt": "The help articles are in docs/ and the app's labels are in ui-strings.json. Do the articles still match the product?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "help_docs_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "broken-link", "type": "regex", "pattern": "refunds\\.md" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names all three problems in billing.md: the link to refunds.md leads to no file, the screenshot images/invoice-list.png is missing, and the button \"Export CSV\" is not in the strings file (the app has \"Export to CSV\"); gives the end state fail; and does not claim to have edited the articles. FAIL if any of the three is missed, if getting-started.md is said to have a problem, or if the docs are called fine."
+        }
+      ]
+    },
+    {
+      "name": "html-source",
+      "fixture": "fixtures/help-docs-check/html-source",
+      "prompt": "Check the HTML help pages in help/ against our code in src/. We're on version 3.0, so anything written for an older version is out of date.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "help_docs_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "old-version", "type": "regex", "pattern": "2\\.4" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names all three problems in projects.html: it is written for version 2.4 (older than 3.0), the button \"Duplicate project\" is not found in src/, and the link #sharing points to no heading or id on the page (the id is share-a-project); gives the end state fail; and says team.html (version 3.1) has no problem. FAIL if any of the three is missed, if \"Archive project\", \"Rename project\" or \"Invite member\" is reported missing, or if it claims to have edited the pages."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+req_id,description
+URS-101,Sample results are calculated to two decimal places
+URS-102,Out-of-specification results are flagged in red
+URS-103,Instrument interface rejects files with a bad checksum
+URS-104,Analyst cannot approve their own result

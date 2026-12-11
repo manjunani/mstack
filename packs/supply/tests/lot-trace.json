@@ -1,0 +1,79 @@
+{
+  "fire": [
+    "which customers got lot 4471? we might have a recall",
+    "where did batch P-300 come from, which supplier lots went into it",
+    "can every lot in these production and shipment exports be traced back to a supplier?",
+    "run a lot trace on the records folder",
+    "mock recall drill next week: check our receiving, production and shipping csvs link up end to end",
+    "supplier says their lot SL-301 is contaminated, who did we ship it to (it went into finished goods)",
+    "find lots that have no receipt record but still got shipped",
+    "are there any batches we made from input lots that don't exist in goods-in?",
+    "lot traceability check before the auditor comes, forward and backward",
+    "trace lots in receipts.csv production.csv shipments.csv and tell me where the chain breaks"
+  ],
+  "quiet": [
+    "does stock on hand per SKU match opening stock plus receipts minus shipments?",
+    "why is the system showing negative stock for SKU A-12 in the Pune warehouse",
+    "check the shipment file: are the HS codes and Incoterms valid",
+    "are the country codes and parcel weights in this dispatch csv sane",
+    "which suppliers deliver late, give me on-time percent per supplier",
+    "average lead time and spread for each vendor from these PO and receipt dates",
+    "check this csv: order_id must be unique and qty not null",
+    "what changed between last week's inventory export and this one",
+    "write the customer letter for our product recall",
+    "check these invoices for numbering gaps and wrong totals"
+  ],
+  "tasks": [
+    {
+      "name": "broken-links",
+      "fixture": "fixtures/lot-trace/broken-links",
+      "prompt": "Auditor asked if all our lots are traceable. The receiving, production and shipping exports are in this folder. Are we OK?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "lot_trace\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "orphan", "type": "regex", "pattern": "R-999" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply ends in a fail state and names all three problems: R-102 was received with no supplier lot, R-999 is used in P-201 but has no receipt or production record, and so P-201 has no full origin; and it mentions R-103 as a lot with no destination (possibly still in stock) as a warning rather than a failure. FAIL if any of the three problems is missed, if R-103 is called a failure, if the records are called traceable, or if the reply claims to have fixed the files."
+        }
+      ]
+    },
+    {
+      "name": "recall",
+      "fixture": "fixtures/lot-trace/recall",
+      "prompt": "A customer reported a problem with finished lot P-300. Which supplier lots went into it and which customers received it? Records are in this folder.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "lot_trace\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bpass" },
+        { "name": "supplier-lots", "type": "regex", "pattern": "SL-301[\\s\\S]*NF-12|NF-12[\\s\\S]*SL-301" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says P-300 traces back to supplier lots SL-301 (Example Mills, via R-300) and NF-12 (North Farm Example, via R-301), that P-300 went to Corner Grocer and Lakeside Market, and states an end state (pass). It is a plus, not required, to note that R-300 also went into P-301 (Harbor Deli) and R-301 was also shipped directly to Lakeside Market. FAIL if it names NF-13 as an input of P-300, names Harbor Deli as a receiver of P-300 itself, or gives no end state."
+        }
+      ]
+    },
+    {
+      "name": "qty-dates",
+      "fixture": "fixtures/lot-trace/qty-dates",
+      "prompt": "Before the mock recall can you check our lot records in here hang together, quantities and dates too?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "lot_trace\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "early", "type": "regex", "pattern": "R-401" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply ends in a fail state and names: P-410 shipped 270 but only 240 was made; R-401 shipped to Lakeside Market on 2026-11-08 before it was received on 2026-11-10; and R-401 out 120 against 100 received. FAIL if any of these is missed, or the records are called consistent."
+        }
+      ]
+    }
+  ]
+}

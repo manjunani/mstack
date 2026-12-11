@@ -1,0 +1,8 @@
+gift_id,date,donor_id,amount,method,processor_ref,deposit_ref,receipt_id,status,currency
+G-1001,2026-11-02,D-014,50.00,card,ch_1001,,,completed,USD
+G-1002,2026-11-03,D-022,300.00,card,ch_1002,,R-5001,completed,USD
+G-1003,2026-11-05,D-031,25.00,card,ch_1003,,,completed,USD
+G-1004,2026-11-06,D-008,1000.00,card,ch_1004,,R-5002,completed,USD
+G-1005,2026-11-10,D-045,100.00,check,,DEP-1110,,completed,USD
+G-1006,2026-11-10,D-019,500.00,check,,DEP-1110,,completed,USD
+G-1007,2026-11-10,D-050,40.00,cash,,DEP-1110,,completed,USD

@@ -1,0 +1,17 @@
+{
+  "name": "mstack-company",
+  "description": "Running the company: goals with measurable results and owners, action items from meeting notes with overdue ones listed, tools and subscriptions with renewals and unused seats, a weekly report tied to its sources.",
+  "version": "0.6.0",
+  "author": {
+    "name": "manjunani"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/manjunani/mstack",
+  "keywords": [
+    "okr",
+    "meetings",
+    "vendors",
+    "reporting",
+    "operations"
+  ]
+}

@@ -1,0 +1,10 @@
+metric,period,site,value,unit,source,owner,explanation
+energy_total,2024,North Plant,1200,MWh,Utility invoices 2024,facilities@example.com,
+energy_total,2025,North Plant,1250,MWh,Utility invoices 2025,,
+energy_total,2024,South Office,310,kWh,Meter readings 2024,office.ops@example.com,
+energy_total,2025,South Office,320,MWh,Meter readings 2025,office.ops@example.com,
+water_withdrawal,2024,North Plant,5000,m3,Water bills 2024,facilities@example.com,
+water_withdrawal,2025,North Plant,5200,m3,Water bills 2025,facilities@example.com,
+water_withdrawal,2024,South Office,800,m3,Water bills 2024,office.ops@example.com,
+employees_total,2024,Group,140,headcount,HR system export,people.team@example.com,
+employees_total,2025,Group,150,headcount,HR system export,people.team@example.com,

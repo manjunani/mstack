@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "is our validation pack complete? requirements, tests and results are in the val/ folder",
+    "which URS items have no test script against them",
+    "check the traceability matrix for the LIMS validation before the summary report",
+    "are all the OQ scripts signed off with a name and date",
+    "validation-pack check on these csvs please",
+    "we have an inspection next month, can you find gaps in our CSV evidence: requirements, test scripts, executed results",
+    "do all the failed test steps have a deviation raised",
+    "build me a trace matrix from requirements.csv tests.csv results.csv and tell me what's missing",
+    "some PQ results were reviewed before they were even executed I think, can you check the dates",
+    "before QA approves the validation summary, confirm every requirement is covered and every test has a signed result"
+  ],
+  "quiet": [
+    "check this audit trail export for shared user ids and missing reasons for change",
+    "does batch record BR-2291 have every step signed and second-person verified",
+    "which requirements in SPEC.md have no test in our repo",
+    "write test cases for the login requirements in this URS",
+    "check our SDTM AE dataset for required variables",
+    "are these stability results trending out of spec before 24 months",
+    "check this csv: id must be unique and email not null",
+    "write a validation plan for our new ERP system",
+    "is this marketing copy consistent with the approved label",
+    "do these pharmacovigilance cases have the four minimum elements"
+  ],
+  "tasks": [
+    {
+      "name": "coverage-gaps",
+      "fixture": "fixtures/validation-pack/coverage-gaps",
+      "prompt": "This folder has the requirements, test scripts and executed results for our batch release system validation. Is it complete enough to write the summary report?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "validation_pack\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "uncovered", "type": "regex", "pattern": "URS-005" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says URS-005 is not covered by any test, TS-03 failed with no deviation reference, and TS-04's sign-off has no date, gives the end state fail, and does not claim to have fixed the files or that the system is validated. FAIL if any of the three is missed or the pack is called complete."
+        }
+      ]
+    },
+    {
+      "name": "signoff-order",
+      "fixture": "fixtures/validation-pack/signoff-order",
+      "prompt": "QA wants a check of our LIMS validation evidence (requirements, tests, results, deviations csvs here) before they sign the summary. Anything wrong?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "validation_pack\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "early-signoff", "type": "regex", "pattern": "TS-102" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names TS-102 (signed 2026-10-01, before execution on 2026-10-03), TS-103 (deviation DEV-007 not in the deviations file) and TS-105 (links to URS-109, which is not a requirement), gives the end state fail, and treats TS-104's re-execution after its DEV-001 failure as acceptable rather than a failure. FAIL if any of the three is missed or TS-104 is reported as a failure."
+        }
+      ]
+    }
+  ]
+}

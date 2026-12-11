@@ -1,0 +1,17 @@
+{
+  "name": "mstack-people",
+  "description": "People and hiring checks: job posts with pay ranges and plain requirements, interview kits mapped to skills with rubrics, offers inside the approved band, onboarding checklists complete by day one.",
+  "version": "0.6.0",
+  "author": {
+    "name": "manjunani"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/manjunani/mstack",
+  "keywords": [
+    "hiring",
+    "hr",
+    "interviews",
+    "offers",
+    "onboarding"
+  ]
+}

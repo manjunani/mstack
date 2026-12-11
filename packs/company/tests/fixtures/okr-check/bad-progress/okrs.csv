@@ -1,0 +1,5 @@
+objective,key_result,owner,due_date,start,target,current,unit,progress,metric
+Grow the paid base,KR1.1 Reach 120 paying customers,Priya (sales),2026-12-31,80,120,100,customers,75%,paying_customers
+Grow the paid base,KR1.2 Cut monthly churn to 2%,Sam (success),2026-12-31,5,2,3.5,%,50%,monthly_churn
+Ship a better product,KR2.1 Launch the new onboarding,Lee (product),2026-12-31,,launch it,,,40%,
+Ship a better product,KR2.2 Raise activation to 60%,,2026-12-31,40,60,50,%,50%,activation_rate

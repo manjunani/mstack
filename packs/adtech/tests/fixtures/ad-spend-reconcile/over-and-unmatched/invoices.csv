@@ -1,0 +1,5 @@
+invoice_number,platform,campaign,month,amount,currency
+INV-A-0041,Google Ads,Generic Search,2026-10,1800.00,USD
+INV-A-0042,Google Ads,Brand Search,2026-10,640.00,USD
+INV-M-0107,Meta,Spring Sale,2026-10,5400.00,USD
+INV-M-0107,Meta,Lookalike Test,2026-10,1250.00,USD

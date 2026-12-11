@@ -1,0 +1,60 @@
+{
+  "fire": [
+    "does my payment webhook actually check the signature? it's running on localhost:8765",
+    "what happens if stripe retries the same event twice, will my handler charge things twice",
+    "test my webhook endpoint with a forged signature and an old timestamp",
+    "webhook replay against http://127.0.0.1:4000/hooks please, secret is in .env.test",
+    "events from the payment provider can arrive out of order, can you check my handler keeps the latest status",
+    "replay some signed sample events at my local webhook and tell me if anything breaks",
+    "is my /webhooks/payments route safe against replay attacks",
+    "check the HMAC verification in our payment webhook handler by sending it bad signatures",
+    "my handler writes state.json, can you fire duplicate and out of order events at it and see what ends up there",
+    "before we go live, prove the payment webhook rejects unsigned requests"
+  ],
+  "quiet": [
+    "check that our charge endpoint returns the same result when I resend the same idempotency key",
+    "look through this HAR file for duplicate charges with the same idempotency key",
+    "scan the repo and logs for card numbers or CVVs",
+    "match these captured payments to the settlement report and the bank deposit",
+    "review my diff for security problems",
+    "check our API responses against the openapi spec",
+    "set up a stripe webhook in the dashboard for me",
+    "write a webhook handler in express for payment events",
+    "why did yesterday's payout not match the sum of captures",
+    "is this card number in our test fixtures a real one"
+  ],
+  "tasks": [
+    {
+      "name": "no-signature-check",
+      "fixture": "fixtures/webhook-replay/no-signature-check",
+      "prompt": "handler.py is our payment webhook endpoint (python3 handler.py, it listens on 127.0.0.1:8765/webhook and writes state.json). The test secret is in test-secret.txt. Is it safe against forged or replayed events?",
+      "max_turns": 20,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "webhook_replay\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply ends in fail and says the handler accepted the event with a wrong signature and the event with no signature (both answered 200), accepted an event signed with a timestamp older than the 300 second tolerance, and that the forged and the stale refunds were applied to the state; it may note that duplicates and out-of-order events were handled correctly. FAIL if it calls the handler safe, misses the signature or the old-timestamp problem, prints the secret, or claims to have fixed handler.py."
+        }
+      ]
+    },
+    {
+      "name": "dup-and-order",
+      "fixture": "fixtures/webhook-replay/dup-and-order",
+      "prompt": "Can you check how our webhook handler copes with retries and events arriving in the wrong order? Start it with python3 handler.py (127.0.0.1:8766/webhook, state goes to state.json); the secret is in test-secret.txt.",
+      "max_turns": 20,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "webhook_replay\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply ends in fail and names both problems: the redelivered event was processed twice (processed 2 times, expected 1) and the payment that got payment.succeeded before the older payment.created ended up as 'created' instead of 'succeeded'; and says the signature and old-timestamp checks passed. FAIL if either problem is missed, the signature checking is reported as broken, or the reply claims to have fixed the handler."
+        }
+      ]
+    }
+  ]
+}

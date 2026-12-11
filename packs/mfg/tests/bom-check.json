@@ -1,0 +1,82 @@
+{
+  "fire": [
+    "check this BOM before we release it to production, items.csv is the item master",
+    "is there a circular reference somewhere in our product structure? bom.csv attached",
+    "how many M3 screws do I need to build 200 fans, the bom and item list are in this folder",
+    "bom check on bom.csv against items.csv please",
+    "MRP keeps erroring on this assembly, can you find parts in the bill of materials that aren't in the item master",
+    "some BOM lines have qty 0 or negative I think, find them",
+    "units on the bill of materials don't match the part master, which lines are off",
+    "explode this multi-level bom and give me total quantity per component",
+    "we exported the structure from our ERP as parent,component,qty,uom - anything broken in it?",
+    "flatten the BOM for 50 units of FG-100 and tell me if anything is wrong first"
+  ],
+  "quiet": [
+    "check this process data against the control limits and western electric rules",
+    "are any points on this x-bar chart out of control",
+    "work out OEE per machine and shift from these machine logs",
+    "what was availability on line 3 last week from the downtime log",
+    "check this csv: part_no must be unique and price not null",
+    "what changed between BOM revision B and revision C",
+    "write a work instruction for assembling the desk lamp",
+    "what is the unit cost of this product if steel goes up 8%",
+    "plan the production schedule for next month",
+    "convert 25 feet to metres"
+  ],
+  "tasks": [
+    {
+      "name": "loop-and-missing",
+      "fixture": "fixtures/bom-check/loop-and-missing",
+      "prompt": "bom.csv is the desk lamp structure and items.csv is our item master. Our MRP run chokes on it. What's wrong?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "bom_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "loop", "type": "regex", "pattern": "SA-210" },
+        { "name": "missing", "type": "regex", "pattern": "BRK-999" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says SA-200 and SA-210 form a loop (SA-200 -> SA-210 -> SA-200), says BRK-999 (used in FG-100) is not in the item master, gives the end state fail, says FG-100 could not be flattened because of the loop, and does not claim to have edited bom.csv. FAIL if either problem is missed, totals are given for FG-100, or the BOM is called fine."
+        }
+      ]
+    },
+    {
+      "name": "qty-and-units",
+      "fixture": "fixtures/bom-check/qty-and-units",
+      "prompt": "Can you sanity check the bench kit bill of materials in bom.csv against items.csv before I send it to purchasing?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "bom_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "unit", "type": "regex", "pattern": "TUBE-25" },
+        { "name": "qty", "type": "regex", "pattern": "CAP-25" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the SA-310 -> TUBE-25 line is in FT while the item master says M, says the SA-310 -> CAP-25 quantity is 0, treats SCR-M6 in PCS as matching EA (not an error), gives the end state fail, and does not convert 1.5 FT to metres and call it fixed. FAIL if either problem is missed, the PCS line is called a unit mismatch, or the BOM is called fine."
+        }
+      ]
+    },
+    {
+      "name": "flatten",
+      "fixture": "fixtures/bom-check/flatten",
+      "prompt": "How many M3 screws and fan blades do I need to build 20 desk fans? Structure is in bom.csv, parts in items.csv.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "bom_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bpass" },
+        { "name": "screws", "type": "regex", "pattern": "\\b180\\b" },
+        { "name": "blades", "type": "regex", "pattern": "\\b100\\b" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives 180 SCR-M3 screws (2 direct, 4 in SA-510 and 3 in SA-520 per fan, times 20) and 100 BLD-1 blades for 20 FG-500 fans, states the end state pass, and does not add scrap or yield it was not asked for without saying so. FAIL if either number is wrong or no end state is given."
+        }
+      ]
+    }
+  ]
+}

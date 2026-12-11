@@ -1,0 +1,7 @@
+id,title,description,link,image_link,availability,price,brand,gtin,condition
+SKU-001,"Stoneware Mug 350 ml, Sand",Hand-glazed stoneware mug.,https://shop.example.com/p/mug-sand,https://cdn.example.com/img/mug-sand.jpg,in_stock,12.00 USD,Example Pottery,2000000000015,new
+SKU-002,"Stoneware Mug 350 ml, Slate",Hand-glazed stoneware mug.,https://shop.example.com/p/mug-slate,https://cdn.example.com/img/mug-slate.jpg,out_of_stock,12.00 USD,Example Pottery,2000000000022,new
+SKU-003,"Linen Tea Towel, Natural",Washed linen tea towel.,https://shop.example.com/p/towel,https://cdn.example.com/img/towel.jpg,in_stock,19.99,Example Pottery,2000000000039,new
+SKU-004,Oak Serving Board,Solid oak board.,https://shop.example.com/p/board,https://cdn.example.com/img/board.jpg,In Stock,34.50 USD,Example Pottery,2000000000046,new
+SKU-005,Ceramic Pour-Over Dripper,Single-cup dripper.,https://shop.example.com/p/dripper,images/dripper.jpg,preorder,28.00 USD,Example Pottery,2000000000053,new
+SKU-006,Glass Carafe 1 L,Borosilicate carafe.,https://shop.example.com/p/carafe,https://cdn.example.com/img/carafe.jpg,in_stock,24.00 USD,Example Pottery,2000000000061,new

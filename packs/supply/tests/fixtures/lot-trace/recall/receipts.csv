@@ -1,0 +1,4 @@
+lot,supplier,supplier_lot,qty,received_date
+R-300,Example Mills,SL-301,1000,2026-11-01
+R-301,North Farm Example,NF-12,400,2026-11-01
+R-302,North Farm Example,NF-13,400,2026-11-02

@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "which of our suppliers deliver late? orders.csv has order, promised and received dates",
+    "what's the real lead time from each vendor, not what they quote",
+    "on-time delivery percent by supplier for last quarter please",
+    "lead time report on po_lines.csv",
+    "I have a supplier review on friday, need avg lead time and how much it varies per vendor",
+    "are any of these purchase orders weird outliers in how long they took to arrive",
+    "our target is 95% OTD, which suppliers miss it",
+    "how long does Birch Castings actually take from PO to goods receipt",
+    "calc supplier lead times from this ERP export and flag the late ones",
+    "is our vendor lead time getting worse? here are the receipts with order dates"
+  ],
+  "quiet": [
+    "stock on hand for SKU 4410 doesn't match the movements, find out why",
+    "trace lot L-2291 forward to every customer who got it",
+    "check the shipment file: are the HS codes and Incoterms valid",
+    "check this csv: po must be unique and supplier not null",
+    "review my sales pipeline for stale deals",
+    "which invoices from suppliers are overdue for payment",
+    "what changed between last week's open PO export and this one",
+    "write an email to a supplier asking them to expedite PO-2006",
+    "how many months of runway do we have",
+    "profile this purchasing csv for me"
+  ],
+  "tasks": [
+    {
+      "name": "late-supplier",
+      "fixture": "fixtures/lead-time-report/late-supplier",
+      "prompt": "orders.csv is our purchase order lines since August. Our target is 90% on time. Which suppliers are we happy with, and anything odd? Judge open orders as of 2026-12-10.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "lead_time_report\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "late-supplier", "type": "regex", "pattern": "Birch Castings" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives an end state of fail because Birch Castings is at 66.7% on time (4 of 6) against the 90% target, names PO-2006 as an outlier at 40 days, says Alder Fasteners (100%, about 10.8 days average) and Cedar Plastics (100%, 3 receipts) meet the target, and mentions open order PO-3004 from Cedar Plastics past its promised date of 2026-10-29. FAIL if Birch Castings is called fine, PO-2006 is missed, or the reply claims to have changed the file."
+        }
+      ]
+    },
+    {
+      "name": "bad-dates",
+      "fixture": "fixtures/lead-time-report/bad-dates",
+      "prompt": "Can you give me lead times for Dune Metals from orders.csv? I want the average and how much it varies.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "lead_time_report\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "before-order", "type": "regex", "pattern": "PO-4004" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives an end state of fail because PO-4004 was received on 2026-09-15 before it was ordered on 2026-09-22, says PO-4007 has no promised date so its on-time status is not verified, and reports the average lead time of the remaining six receipts (about 12.3 days) as the script printed it. FAIL if PO-4004 is missed, if PO-4007 is counted as on time, or if the reply calls the data clean."
+        }
+      ]
+    }
+  ]
+}

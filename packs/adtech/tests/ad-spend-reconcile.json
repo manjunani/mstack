@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "does the agency invoice for october match what google ads and meta actually spent?",
+    "reconcile ad spend for last month: platform exports vs invoices vs the media plan",
+    "which of our campaigns went over budget in november, I have the exports and the budget sheet as csv",
+    "ad spend reconcile on spend.csv invoices.csv budget.csv please",
+    "our agency billed us more than the ads manager shows, can you find which campaign",
+    "month end close for paid media, check every invoice line has spend behind it",
+    "there's a line on the meta invoice I can't place, is it in the export at all?",
+    "compare linkedin and google ads spend exports with the planned budget per campaign per month",
+    "finance wants to know if media spend is reconciled before we pay the agency",
+    "any campaign spend we got invoiced for twice, or spend that never got billed?"
+  ],
+  "quiet": [
+    "check these invoices before I send them, numbering and tax",
+    "our AWS bill this month looks high, which service is it",
+    "are the utm tags on these campaign links consistent",
+    "does our cookie banner stop the meta pixel before consent",
+    "what changed between last week's export and this week's",
+    "how many months of runway do we have",
+    "write ad copy for the spring sale campaign",
+    "what should our google ads budget be next quarter",
+    "how much are we spending on the claude api by feature",
+    "check this csv: campaign_id unique and spend not null"
+  ],
+  "tasks": [
+    {
+      "name": "over-and-unmatched",
+      "fixture": "fixtures/ad-spend-reconcile/over-and-unmatched",
+      "prompt": "spend.csv is our October export from Google Ads and Meta, invoices.csv is what the agency billed and budget.csv is the media plan. Is everything in order before we pay?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "ad_spend_reconcile\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "unmatched", "type": "regex", "pattern": "INV-A-0042" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says invoice line INV-A-0042 (Google Ads, Brand Search, 2026-10, 640.00) has no spend in the export, says Meta Spring Sale in 2026-10 spent 5400.00 against a budget of 5000.00 (400.00 over), gives the end state fail, and does not claim the files were changed or the payment approved. FAIL if either finding is missed, if Generic Search or Lookalike Test is called wrong, or if the month is called fine."
+        }
+      ]
+    },
+    {
+      "name": "invoice-mismatch",
+      "fixture": "fixtures/ad-spend-reconcile/invoice-mismatch",
+      "prompt": "Can you check the agency invoices in invoices.csv against our November platform export spend.csv? No budget file this time.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "ad_spend_reconcile\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "mismatch", "type": "regex", "pattern": "(?i)retargeting" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says Google Ads Retargeting in 2026-11 was invoiced 2350.00 against 2150.00 in the export (200.00 more), treats the 4.80 gap on Generic Search as inside the tolerance rather than an error, says the budget was not checked because no budget file was given, and gives the end state fail. FAIL if the Retargeting gap is missed, if Generic Search or Winter Promo is called a mismatch, or if the reply claims over-budget campaigns were checked."
+        }
+      ]
+    }
+  ]
+}

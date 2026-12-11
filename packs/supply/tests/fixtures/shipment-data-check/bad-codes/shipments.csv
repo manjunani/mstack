@@ -1,0 +1,7 @@
+shipment_id,order_date,ship_date,delivery_date,from_name,from_line1,from_city,from_postal,from_country,to_name,to_line1,to_city,to_postal,to_country,weight_kg,length_cm,width_cm,height_cm,hs_code,incoterm,mode
+SHP-1001,2026-11-02,2026-11-04,2026-11-12,Example Parts Pvt Ltd,12 Test Road,Pune,411001,IN,Muster Handel GmbH,Beispielstrasse 4,Hamburg,20095,DE,12.5,40,30,30,8471.30,DAP Hamburg,air
+SHP-1002,2026-11-03,2026-11-05,2026-11-14,Example Parts Pvt Ltd,12 Test Road,Pune,411001,IN,Acme Testing Co,100 Sample Ave,Austin,78701,US,8.0,50,40,20,8517.62,DDP,air
+SHP-1003,2026-11-04,2026-11-06,2026-11-15,Example Parts Pvt Ltd,12 Test Road,Pune,411001,IN,Hollow Oak Supplies Ltd,5 Example Lane,Leeds,LS1 4AP,UK,6.2,30,30,30,6109.10,DAP,air
+SHP-1004,2026-11-05,2026-11-07,2026-11-16,Example Parts Pvt Ltd,12 Test Road,Pune,411001,IN,Muster Handel GmbH,Beispielstrasse 4,Hamburg,20095,DE,20.0,60,40,40,8471.3,CPT,air
+SHP-1005,2026-11-06,2026-11-08,2026-11-25,Example Parts Pvt Ltd,12 Test Road,Pune,411001,IN,Acme Testing Co,100 Sample Ave,Austin,78701,US,45.0,80,60,50,9403.20,DAT,sea
+SHP-1006,2026-11-07,2026-11-09,2026-11-28,Example Parts Pvt Ltd,12 Test Road,Pune,411001,IN,Muster Handel GmbH,Beispielstrasse 4,Hamburg,20095,DE,30.0,70,50,40,3926.90,FOB Mumbai,sea

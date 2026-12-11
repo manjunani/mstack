@@ -1,0 +1,6 @@
+machine,date,shift,start,end,planned_stop_min,ideal_cycle_s,total_count,reject_count
+CNC-1,2026-11-04,Day,06:00,18:00,60,20,1800,36
+CNC-1,2026-11-04,Night,18:00,06:00,60,20,1650,30
+CNC-2,2026-11-04,Day,06:00,18:00,60,24,1500,15
+CNC-3,2026-11-04,Day,06:00,18:00,60,20,1900,19
+CNC-3,2026-11-04,Night,18:00,06:00,60,20,1700,51

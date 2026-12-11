@@ -1,0 +1,7 @@
+{"cases": [
+  {"case_id": "T-10", "age": 25, "region": "north", "sum_insured": 100000, "premium": "350.00"},
+  {"case_id": "T-11", "age": 33, "region": "south", "sum_insured": 200000, "premium": "760.20"},
+  {"case_id": "T-12", "age": 41, "region": "east", "sum_insured": 300000, "premium": "1361.10"},
+  {"case_id": "T-13", "age": 47, "region": "west", "sum_insured": 300000, "premium": "1580.00"},
+  {"case_id": "T-14", "age": 70, "region": "north", "sum_insured": 500000, "premium": "DECLINE"}
+]}

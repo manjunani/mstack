@@ -1,0 +1,5 @@
+test_id,title,req_ids
+TS-01,Login with valid and invalid accounts,URS-001
+TS-02,Change batch status and read the trail,URS-002;URS-003
+TS-03,Print the batch report,URS-004
+TS-04,Lock account after failed logins,URS-001

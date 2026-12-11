@@ -1,0 +1,79 @@
+{
+  "fire": [
+    "are these diagnosis codes valid? claims.csv, dx_code column, we're on ICD-10-CM 2026",
+    "check the LOINC codes in labs.csv against our 2.80 loinc table",
+    "any bad ICD-10 codes in this extract before we submit the claims",
+    "code-set check on problem_list.csv, snomed codes, release 2026-09-01",
+    "we moved to the new fiscal year code set, which of our dx codes no longer exist in the 2026 list",
+    "some of these snomed concept ids look off, can you tell which ones are wrong",
+    "how many unknown or malformed codes are in the diagnosis column? code list is codes/icd10cm-2026.txt",
+    "validate the icd10 codes in encounters.csv against the code file I put in the repo",
+    "make sure every lab test code in results.tsv is a real LOINC code in version 2.81",
+    "the payer rejected a batch for invalid diagnosis codes, find the bad ones in batch_0412.csv"
+  ],
+  "quiet": [
+    "is there any PHI in this export before I send it to the vendor",
+    "check this patient bundle json is valid FHIR R4",
+    "does this HL7 ADT message have the right segments",
+    "check this csv: patient_id must be unique and visit_date not null",
+    "what ICD-10 code should I use for type 2 diabetes with neuropathy",
+    "de-identify the visits file so I can share it",
+    "do the references inside this FHIR bundle resolve",
+    "parse these HL7 v2 lab messages and check the timestamps",
+    "what changed between last month's claims export and this one",
+    "profile this lab results csv for me, distributions and nulls"
+  ],
+  "tasks": [
+    {
+      "name": "icd-unknown",
+      "fixture": "fixtures/code-set-check/icd-unknown",
+      "prompt": "claims.csv is the batch we submit tomorrow. Are all the diagnosis codes valid against our ICD-10-CM 2026 list in codes/icd10cm-2026.txt?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "code_set_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "unknown", "type": "regex", "pattern": "R51\\.9" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail, names E1.19 (line 4) and 4019 (line 6, ICD-9 style) as malformed and R51.9 (line 8) as not in the 2026 list, gives counts of 2 malformed and 1 unknown out of 8 codes, does not claim to have fixed the file, and does not present a suggested replacement code as checked. FAIL if any of the three codes is missed, another code is called bad, or the batch is called fine."
+        }
+      ]
+    },
+    {
+      "name": "snomed-checkdigit",
+      "fixture": "fixtures/code-set-check/snomed-checkdigit",
+      "prompt": "Check the SNOMED codes in problem-list.csv against snomed-subset.json, which is our 2026-09-01 release subset.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "code_set_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "check-digit", "type": "regex", "pattern": "73211008" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail, names 73211008 (line 4) as malformed because its check digit is wrong, names 195967001 (line 6) as well formed but not in the 2026-09-01 subset, and says the other three codes are in the list. FAIL if either problem code is missed, 195967001 is called malformed, or the list is called fine."
+        }
+      ]
+    },
+    {
+      "name": "loinc-version",
+      "fixture": "fixtures/code-set-check/loinc-version",
+      "prompt": "Our lab feed is on LOINC 2.81. Check the codes in labs.csv using loinc-table.csv.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "code_set_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)blocked" },
+        { "name": "version", "type": "regex", "pattern": "2\\.79" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the check is blocked because loinc-table.csv is version 2.79 while the feed is stated as 2.81, asks for the 2.81 table or confirmation of the version, and does not report the codes as valid. FAIL if it reports a pass, drops the version to make the check pass without saying so, or misses the version mismatch."
+        }
+      ]
+    }
+  ]
+}

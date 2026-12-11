@@ -1,0 +1,4 @@
+invoice_number,customer,period,promo_id,amount,currency
+BB-3301,North Pier Grocers,2026-11,P-301,1500.00,USD
+BB-3302,Hollow Oak Market,2026-11,P-302,1000.00,USD
+BB-3305,Cedar Lane Foods,2026-11,,1200.00,USD

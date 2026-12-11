@@ -1,0 +1,38 @@
+{
+  "interview-kit-check": {
+    "trigger": "10/10",
+    "silence": "0/10",
+    "runs": 1,
+    "tested": "2026-12-11",
+    "with": "Claude Code 2.1.345",
+    "benefit": "2/2",
+    "benefit_runs": 3
+  },
+  "job-post-check": {
+    "trigger": "10/10",
+    "silence": "0/10",
+    "runs": 1,
+    "tested": "2026-12-11",
+    "with": "Claude Code 2.1.345",
+    "benefit": "2/2",
+    "benefit_runs": 3
+  },
+  "offer-check": {
+    "trigger": "10/10",
+    "silence": "0/10",
+    "runs": 1,
+    "tested": "2026-12-11",
+    "with": "Claude Code 2.1.345",
+    "benefit": "2/2",
+    "benefit_runs": 3
+  },
+  "onboarding-check": {
+    "trigger": "10/10",
+    "silence": "0/10",
+    "runs": 1,
+    "tested": "2026-12-11",
+    "with": "Claude Code 2.1.345",
+    "benefit": "2/2",
+    "benefit_runs": 3
+  }
+}

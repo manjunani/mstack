@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "does this nutrition facts panel add up? labels.json has the numbers",
+    "can you check the %DV on our new granola bar label",
+    "the calories on the soup label look low for the fat and carbs, can you recompute",
+    "nutrition-label-check on labels.json please",
+    "is 2.3 g total fat allowed on a US label or does it need rounding",
+    "did we miss an allergen? the ingredients have whey but contains only says peanuts",
+    "QA the nutrition panels for these 3 SKUs before artwork goes to print",
+    "check the percent daily values and rounding on this nutrition label json",
+    "regulatory asked me to sanity check the nutrition panel maths, 4/9/4 calories etc",
+    "verify the allergen statement matches the ingredient list for each bar"
+  ],
+  "quiet": [
+    "can we say low fat on this yoghurt pack",
+    "is our sugar free claim on the gummies allowed in the EU",
+    "check the GTIN check digits in our product feed",
+    "are there duplicate GTINs in products.csv",
+    "is the 500 g pack cheaper per kilo than the 1 kg pack in every channel",
+    "how accurate was last quarter's demand forecast by SKU",
+    "does the planogram fit the 120 cm shelf",
+    "reconcile trade spend deductions against the promo plan",
+    "write the ingredient list for a new protein bar recipe",
+    "how many calories should I eat a day to lose weight"
+  ],
+  "tasks": [
+    {
+      "name": "granola-bars",
+      "fixture": "fixtures/nutrition-label-check/granola-bars",
+      "prompt": "labels.json has the nutrition panels for our three bars going to print next week. Is everything right on them?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "nutrition_label_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "calories", "type": "regex", "pattern": "Cocoa Crunch" },
+        { "name": "allergen", "type": "regex", "pattern": "(?i)Peanut Crisp[\\s\\S]*(milk|whey)|(milk|whey)[\\s\\S]*Peanut Crisp" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail, says Cocoa Crunch Bar declares 150 calories where 4/9/4 gives about 213, says Peanut Crisp Bar has whey (milk) in its ingredients but does not declare milk, treats Honey Oat Bar as passing, does not call the cocoa butter in Cocoa Crunch Bar a milk allergen, and notes the tables used are unverified examples or that a qualified person signs off. FAIL if either problem is missed, cocoa butter is flagged as milk, or the labels are called fine."
+        }
+      ]
+    },
+    {
+      "name": "tomato-soup",
+      "fixture": "fixtures/nutrition-label-check/tomato-soup",
+      "prompt": "Can you check the maths on our tomato soup nutrition panel in labels.json? It's for the US market.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "nutrition_label_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "sodium", "type": "regex", "pattern": "30\\s?%" },
+        { "name": "fat", "type": "regex", "pattern": "2\\.5" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail and names both problems: sodium is declared 20% DV where 690 mg of a 2300 mg daily value is 30%, and total fat 2.3 g is not a value the rounding rules allow (it would be declared 2.5 g). It also does not report the calories (90 against about 88.7) or the allergens (wheat and milk declared) as problems. FAIL if either problem is missed or a correct item is called wrong."
+        }
+      ]
+    }
+  ]
+}

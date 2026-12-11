@@ -29,6 +29,9 @@ jobs:
       - name: Skill map matches the skills
         run: python3 tools/build_map.py --check
 
+      - name: llms-full.txt matches the skill map
+        run: python3 tools/build_site.py --check
+
       - name: Every script compiles
         run: python3 -m compileall -q packs tools
 

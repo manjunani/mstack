@@ -1,0 +1,11 @@
+account,name,debit,credit
+1000,Cash at bank,50000.00,
+1100,Trade receivables,20000.00,
+2000,Trade payables,,15000.00
+3000,Equity,,19400.00
+4000,Product sales,,120000.00
+4100,Service revenue,,30000.00
+5000,Cost of goods sold,60000.00,
+6000,Salaries,40000.00,
+6100,Rent,12000.00,
+6150,Software subscriptions,2400.00,

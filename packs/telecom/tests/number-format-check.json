@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "are the phone numbers in contacts.csv valid E.164?",
+    "normalise the mobile column to +44 format, they're all UK customers",
+    "which phone numbers in this export are malformed",
+    "before we load these into Twilio can you check the numbers are in international format",
+    "number format check on customers.csv please",
+    "some of our numbers have spaces and some start with 0, can you tell me what they'd look like as +61",
+    "find duplicate phone numbers, the same number is written different ways",
+    "is +4420794600 even a real length for a UK number? check the whole msisdn column",
+    "our SMS provider rejected a bunch of numbers, check the list for bad formats",
+    "check e164 on the phone field and give me a normalised copy"
+  ],
+  "quiet": [
+    "check this csv: id must be unique and email not null",
+    "clean up the country names and dates in this export",
+    "reconcile the call records against what we billed in November",
+    "how many minutes did account A-17 use last month versus the invoice",
+    "dedupe these leads by email before the campaign",
+    "is our sending domain's SPF record right",
+    "what is the dialling code for Ireland",
+    "look up who owns this phone number",
+    "profile this customer csv for me",
+    "write a regex for US zip codes"
+  ],
+  "tasks": [
+    {
+      "name": "mixed-crm",
+      "fixture": "fixtures/number-format-check/mixed-crm",
+      "prompt": "contacts.csv is our CRM contact export. Are the phone numbers all proper international format before we import them into the dialler?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "number_format_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "duplicate", "type": "regex", "pattern": "C-00[18]" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives an end state of fail and names these problems: C-006 (+4420794600) is too short for +44, C-007 (+1 800 FLOWERS) has letters, C-009 has an extension, C-010 (+0044...) has a country code starting with 0, and C-001 and C-008 are the same number +442079460018 once normalised; and it says C-011 (+999...) could not be verified rather than calling it invalid. FAIL if any of these is missed, if C-011 is called a definite error, or if the reply claims the file was fixed."
+        }
+      ]
+    },
+    {
+      "name": "local-uk",
+      "fixture": "fixtures/number-format-check/local-uk",
+      "prompt": "customers.csv has phone numbers typed in all sorts of ways. All the customers are in the UK. What do they look like in E.164 and is anything wrong?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "number_format_check\\.py.*(GB|gb)" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "normalised", "type": "regex", "pattern": "\\+447700900456" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply uses GB as the default country, gives an end state of fail, names U-06 (07700 9004567) as too long for a UK number and U-02 and U-03 as the same number +447700900456, and shows normalised forms such as +442079460018 for U-01, +442079460777 for U-04 (0044 prefix) and +441632960001 for U-07. FAIL if U-06 or the U-02/U-03 duplicate is missed, if the numbers are called fine, or if it claims the file was edited."
+        }
+      ]
+    }
+  ]
+}

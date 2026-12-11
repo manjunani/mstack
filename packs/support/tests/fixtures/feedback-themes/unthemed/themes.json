@@ -1,0 +1,7 @@
+{
+  "themes": {
+    "Billing": {"keywords": ["invoice*", "charged", "refund*"]},
+    "Login": {"keywords": ["login", "password", "sign in"]},
+    "Speed": {"keywords": ["slow", "loading"]}
+  }
+}

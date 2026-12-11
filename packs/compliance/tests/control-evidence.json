@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "is our SOC 2 evidence up to date? controls.csv has the evidence paths",
+    "which controls in our control list have no evidence or old evidence",
+    "auditor arrives next week, check every control has current evidence files",
+    "control evidence check on controls.csv as of 2026-12-10 please",
+    "go through the ISO 27001 Annex A control list and tell me which evidence is stale",
+    "some evidence paths in our GRC export probably point to files that dont exist anymore, can you find them",
+    "readiness review: is the evidence for each quarterly control less than a quarter old",
+    "check the evidence folder against our control matrix, missing files and expired ones",
+    "we collect backup logs weekly and access reviews quarterly, are any of them overdue",
+    "before the type 2 window closes, list every control whose evidence is missing"
+  ],
+  "quiet": [
+    "compare the Okta user export with our role matrix and the HR leavers list",
+    "which leavers still have active accounts in our systems",
+    "do we have all the required policies, and were they reviewed in the last 12 months",
+    "check each policy file has an owner, a version and an approval date",
+    "write an information security policy for a small startup",
+    "what does SOC 2 CC6.1 mean in plain words",
+    "map our SOC 2 controls to ISO 27001 Annex A",
+    "check this csv: control_id must be unique and owner not null",
+    "find security vulnerabilities in my diff",
+    "draft a reply to the auditor's evidence request email"
+  ],
+  "tasks": [
+    {
+      "name": "mixed-evidence",
+      "fixture": "fixtures/control-evidence/mixed-evidence",
+      "prompt": "controls.csv is our SOC 2 and ISO 27001 control list with links to evidence in the evidence folder. Our audit date is 2026-12-10. Is all the evidence there and current?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "control_evidence\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "stale", "type": "regex", "pattern": "CC7\\.2" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail and names all three: CC7.2 stale (monthly control, newest evidence dated 2026-09-30, 71 days old against a 31-day limit), CC8.1 with no evidence linked, and A.5.15 whose evidence file access-policy-signoff-2026-11-02.txt does not exist; says CC6.1, CC6.2 and A.8.13 are current; and does not claim to have fixed, created or redated any file. FAIL if any of the three problems is missed, a current control is called failing, or the evidence is called complete."
+        }
+      ]
+    },
+    {
+      "name": "undated",
+      "fixture": "fixtures/control-evidence/undated",
+      "prompt": "Quick check before our ISO audit on 2026-12-10: does every control in controls.csv have evidence that is recent enough?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "control_evidence\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)not verified" },
+        { "name": "named", "type": "regex", "pattern": "CC9\\.2" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state not verified (not pass), names CC9.2 (vendor-register.txt has no date in its name and no evidence_date) and A.5.24 (frequency 'as needed' is not a known frequency) as not verified, says CC6.1 and A.8.13 are current, and does not invent a date for the vendor register. FAIL if it calls the evidence all current or passed, misses either control, or guesses a date for the undated file."
+        }
+      ]
+    }
+  ]
+}

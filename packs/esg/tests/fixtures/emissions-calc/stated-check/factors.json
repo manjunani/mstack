@@ -1,0 +1,10 @@
+{
+  "about": "Made-up factors for a test. Not real factors of any database, country or year.",
+  "factors": {
+    "natural-gas": { "value": "0.20", "unit": "kgCO2e/kWh", "source": "made-up test factor" },
+    "diesel": { "value": "2.70", "unit": "kgCO2e/L", "source": "made-up test factor" },
+    "grid-electricity": { "value": "0.40", "unit": "kgCO2e/kWh", "source": "made-up test factor" },
+    "business-travel-air": { "value": "0.15", "unit": "kgCO2e/pkm", "source": "made-up test factor" },
+    "purchased-goods-spend": { "value": "0.50", "unit": "kgCO2e/USD", "source": "made-up test factor" }
+  }
+}

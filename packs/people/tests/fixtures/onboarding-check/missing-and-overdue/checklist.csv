@@ -1,0 +1,9 @@
+item,category,owner,due_date,status,done_date
+Email account,accounts,IT Desk,2026-12-11,done,2026-12-09
+Source code access,accounts,Eng Manager,2026-12-12,pending,
+VPN access,accounts,IT Desk,2026-12-08,pending,
+Laptop,equipment,,2026-12-12,ordered,
+Building badge,equipment,Facilities,2026-12-13,pending,
+Signed employment contract,documents,HR Ops,2026-12-05,signed,2026-12-04
+Tax form,documents,HR Ops,2026-12-14,pending,
+Code of conduct training,trainings,HR Ops,2026-12-18,pending,

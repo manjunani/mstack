@@ -1,0 +1,9 @@
+step,description,status,performed_by,performed_at,verification_required,verified_by,verified_at,value,unit,lower_limit,upper_limit,deviation,comment
+1,Line clearance of compression suite,done,RD,2026-11-10 06:50,Y,LS,2026-11-10 07:00,,,,,,
+2,Set up tablet press,done,RD,2026-11-10 07:20,Y,LS,2026-11-10 07:30,,,,,,
+3,Tablet weight check start,done,RD,2026-11-10 07:45,N,,,251.0,mg,242.5,257.5,,
+4,Tablet hardness check start,done,RD,2026-11-10 07:50,N,,,9.2,kP,6.0,10.0,,
+5,Tablet weight check hour 1,done,RD,2026-11-10 08:45,N,,,261.4,mg,242.5,257.5,,
+6,Tablet hardness check hour 1,done,RD,2026-11-10 08:40,N,,,10.6,kP,6.0,10.0,DEV-0217,
+7,Friability,done,RD,2026-11-10 09:30,Y,LS,2026-11-10 09:40,0.4,%,0.0,1.0,,
+8,Metal detector challenge,n/a,,,N,,,,,,,,

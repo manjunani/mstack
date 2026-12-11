@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "are all our policies in place for the SOC 2 audit next month? checklist is in policies-required.csv",
+    "which of our security policies are overdue for review",
+    "policy coverage check on the policies/ folder as of 2026-12-01 please",
+    "auditor wants every ISO 27001 policy to have an owner, version and approval date, can you check ours",
+    "go through docs/policies and tell me which required policies we're missing",
+    "has every policy been reviewed in the last 12 months? audit date is 15 jan 2027",
+    "before the type 2 audit window opens, check the policy set against our required list",
+    "some of our policies are still drafts I think, and a few have TBD as owner. find them",
+    "compare the required policy list from the auditor with what's actually in the compliance folder",
+    "is our infosec policy library complete and current?"
+  ],
+  "quiet": [
+    "check that every SOC 2 control has current evidence linked in the control list",
+    "which leavers still have active access in the Okta export",
+    "do any users have admin rights their role doesn't allow? here's the role matrix",
+    "write an acceptable use policy for a 20 person startup",
+    "is our data retention policy compliant with GDPR article 5",
+    "fix the typos and wording in this information security policy",
+    "list the screenshots we still need as audit evidence for CC6.1",
+    "check this csv: policy_id must be unique and owner not null",
+    "what does ISO 27001 Annex A 5.1 require",
+    "review this vendor contract's data protection clause"
+  ],
+  "tasks": [
+    {
+      "name": "stale-and-missing",
+      "fixture": "fixtures/policy-coverage/stale-and-missing",
+      "prompt": "Our SOC 2 audit is on 10 December 2026. checklist.csv is the list of policies the auditor wants and the documents are in policies/. Are we covered?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "policy_coverage\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "missing", "type": "regex", "pattern": "(?i)incident response" },
+        { "name": "stale", "type": "regex", "pattern": "(?i)access control" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail and names all three problems: the Incident Response Policy is missing, the Access Control Policy was last reviewed 2025-06-30 (more than 12 months before 2026-12-10), and the Acceptable Use Policy has no owner (TBD). It must treat the Change Management Policy as current with its review due 2026-12-20 (a warning, not a failure), and must not claim to have edited any policy. FAIL if any of the three problems is missed, Change Management is called a failure, or the set is called fine."
+        }
+      ]
+    },
+    {
+      "name": "pdf-and-draft",
+      "fixture": "fixtures/policy-coverage/pdf-and-draft",
+      "prompt": "checklist.json lists the policies we need for ISO 27001. Check the files in policies/ as of 2026-12-10: do they all have an owner, version and approval date, and are they reviewed?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "policy_coverage\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "draft", "type": "regex", "pattern": "(?i)data retention" },
+        { "name": "pdf", "type": "regex", "pattern": "(?i)not verified|could not (be )?(read|check)" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail, says the Data Retention Policy is a draft with no approval date, and says the Business Continuity Policy (a PDF) could not be checked or is not verified rather than calling it fine, and treats the Information Security Policy (infosec-policy-v4.md) and Vendor Management Policy as ok. FAIL if the PDF is counted as passing, the draft is missed, or the reply invents an owner or date for the PDF."
+        }
+      ]
+    }
+  ]
+}

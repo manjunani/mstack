@@ -1,0 +1,7 @@
+Hi {{ticket.requester.first_name}},
+
+Thanks for getting in touch. You can return any item for a full refund within 60 days of delivery.
+Once we receive it, the money reaches your card in 5-7 business days.
+
+Best,
+The Support Team

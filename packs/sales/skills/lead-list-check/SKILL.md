@@ -4,7 +4,7 @@ description: Checks a lead list CSV before outreach or a CRM import: duplicate e
 license: MIT
 metadata:
   pack: sales
-  version: 0.5.0
+  version: 0.6.0
   needs: python3
 ---
 

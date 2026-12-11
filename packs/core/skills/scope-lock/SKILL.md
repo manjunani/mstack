@@ -4,7 +4,7 @@ description: Keeps file edits inside one folder until released, so a task cannot
 license: MIT
 metadata:
   pack: core
-  version: 0.5.0
+  version: 0.6.0
   needs: python3
 ---
 

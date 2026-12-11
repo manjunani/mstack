@@ -1,0 +1,17 @@
+{
+  "name": "mstack-health",
+  "description": "Healthcare data checks: identifiers found before data is shared, FHIR resources with required fields and resolvable references, HL7 v2 message structure, and codes that exist in the stated code-set version. Not clinical advice.",
+  "version": "0.6.0",
+  "author": {
+    "name": "manjunani"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/manjunani/mstack",
+  "keywords": [
+    "healthcare",
+    "fhir",
+    "hl7",
+    "phi",
+    "icd-10"
+  ]
+}

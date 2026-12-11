@@ -1,0 +1,6 @@
+gtin,name,brand,category,net_content,net_content_uom,pack_count,unit_content,unit_content_uom,allergens,country_of_origin
+2012345000025,Cola Classic 6 x 330ml,Brookfield Example,beverage,1980,ml,6,330,ml,,XX
+2012345000032,Lemon Fizz 4 x 250ml,Brookfield Example,beverage,1100,ml,4,250,ml,,XX
+2012345000049,Spring Water 1.5l,Brookfield Example,beverage,1.5,ltrs,,,,,XX
+2012345000056,Salted Crisps 6 x 25g,Hilltop Test Foods,snack,150,g,6,25,g,,XX
+2012345000063,Oat Bars 5 x 30g,Hilltop Test Foods,snack,0.15,kg,5,30,g,"oats, milk",XX

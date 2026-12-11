@@ -1,0 +1,84 @@
+{
+ "tickets": [
+  {
+   "id": "S-1",
+   "created": "2026-11-02T09:00:00Z",
+   "first_response": "2026-11-02T11:00:00Z",
+   "resolved": "2026-11-03T09:00:00Z",
+   "priority": "normal",
+   "subject": "Refund for duplicate charge",
+   "body": "We were charged twice, please refund",
+   "customer": "accounts@northpier.example.com"
+  },
+  {
+   "id": "S-2",
+   "created": "2026-11-09T09:00:00Z",
+   "first_response": "2026-11-09T10:00:00Z",
+   "resolved": "2026-11-10T09:00:00Z",
+   "priority": "normal",
+   "subject": "Invoice shows the wrong plan",
+   "body": "Our invoice lists the old plan",
+   "customer": "accounts@northpier.example.com"
+  },
+  {
+   "id": "S-3",
+   "created": "2026-11-10T08:00:00Z",
+   "first_response": "2026-11-10T09:00:00Z",
+   "resolved": "2026-11-10T12:00:00Z",
+   "priority": "high",
+   "subject": "Password reset link expired",
+   "body": "The reset link says it has expired",
+   "customer": "kim@example.org"
+  },
+  {
+   "id": "S-4",
+   "created": "2026-11-12T08:00:00Z",
+   "first_response": "2026-11-12T09:00:00Z",
+   "resolved": "2026-11-12T13:00:00Z",
+   "priority": "high",
+   "subject": "Password reset link expired",
+   "body": "Got the email but the link is dead",
+   "customer": "lou@example.org"
+  },
+  {
+   "id": "S-5",
+   "created": "2026-11-16T09:00:00Z",
+   "first_response": "2026-11-16T11:00:00Z",
+   "resolved": "2026-11-17T09:00:00Z",
+   "priority": "normal",
+   "subject": "Payment failed but money taken",
+   "body": "Card payment failed yet the amount left our account",
+   "customer": "accounts@northpier.example.com"
+  },
+  {
+   "id": "S-6",
+   "created": "2026-11-18T08:00:00Z",
+   "first_response": "2026-11-18T08:30:00Z",
+   "resolved": "2026-11-18T10:00:00Z",
+   "priority": "high",
+   "subject": "RE: Password reset link expired",
+   "body": "Same as my colleague, reset email link expired",
+   "customer": "max@example.org"
+  },
+  {
+   "id": "S-7",
+   "created": "2026-11-20T09:00:00Z",
+   "first_response": "2026-11-20T10:00:00Z",
+   "resolved": "2026-11-21T09:00:00Z",
+   "priority": "p5",
+   "subject": "Question about the roadmap",
+   "body": "Is anything planned for teams next year",
+   "customer": "ned@example.com"
+  },
+  {
+   "id": "S-8",
+   "created": "2026-11-23T09:00:00Z",
+   "first_response": "2026-11-23T12:00:00Z",
+   "resolved": "2026-11-24T09:00:00Z",
+   "priority": "low",
+   "subject": "Thanks for the help",
+   "body": "Just saying thanks to the team",
+   "customer": "ola@example.com"
+  }
+ ]
+}

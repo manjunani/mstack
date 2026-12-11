@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "do our stripe payouts for november match what hit the bank?",
+    "reconcile this month's gifts: crm export, processor export and bank statement are in the folder",
+    "which donations over 250 are still missing a receipt",
+    "our donor database total doesn't match the bank, can you find which gifts are off",
+    "month end close for the charity, need the donations tied out to deposits",
+    "there's a paypal charge with no donor record I think, can you check the exports",
+    "donation reconcile on gifts.csv, stripe.csv and bank.csv",
+    "how much did we pay in processing fees this month and were refunds booked in the crm",
+    "tie the cheque deposits to the gifts we entered for the food bank",
+    "before the audit I want every gift matched to the processor and the bank"
+  ],
+  "quiet": [
+    "check our grant budget against actual spend for the foundation grant",
+    "did we spend restricted funds on general operating costs this quarter",
+    "is our indirect cost rate over the cap the funder allows",
+    "check these invoices before I send them to the client",
+    "what changed between last month's donor export and this one",
+    "write a thank you letter to our major donors",
+    "how many months of runway does the charity have",
+    "is a donation to a 501(c)(3) tax deductible in Canada",
+    "check this csv: gift_id must be unique and email not null",
+    "draft our year end fundraising appeal email"
+  ],
+  "tasks": [
+    {
+      "name": "unmatched-and-receipt",
+      "fixture": "fixtures/donation-reconcile/unmatched-and-receipt",
+      "prompt": "donors.csv is our donor database export for November, processor.csv is from Stripe and bank.csv is the bank statement. Can you reconcile them before the board meeting? We receipt every gift of 250 or more.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "donation_reconcile\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "unmatched-charge", "type": "regex", "pattern": "ch_1005" },
+        { "name": "no-receipt", "type": "regex", "pattern": "G-1006" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names Stripe charge ch_1005 (75.00) as having no gift in the donor database, names gift G-1006 (500.00 cheque) as at or above 250 with no receipt, gives the fee total 43.56, says payout po_1101 (1406.44) and deposit DEP-1110 (640.00) match the bank, gives the end state fail, and does not claim to have edited the files. FAIL if either problem is missed, the reconciliation is called clean, or other gifts are named as problems."
+        }
+      ]
+    },
+    {
+      "name": "refund-and-payout",
+      "fixture": "fixtures/donation-reconcile/refund-and-payout",
+      "prompt": "Our November Stripe payouts don't seem to line up with the bank. Files are donors.csv (CRM), processor.csv and bank.csv. What's wrong?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "donation_reconcile\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "refund", "type": "regex", "pattern": "re_2003|G-2003" },
+        { "name": "payout", "type": "regex", "pattern": "po_2202" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says refund re_2003 (60.00 of ch_2003) is not marked refunded on gift G-2003 in the donor database, says payout po_2202 nets 17.38 but the bank deposit is 77.38 (off by 60.00), treats ch_2005 (no payout id yet) as in transit rather than an error, says po_2201 (416.63) matches, and gives the end state fail. FAIL if either problem is missed, ch_2005 is called a failure, or the reply invents a cause it did not check."
+        }
+      ]
+    }
+  ]
+}

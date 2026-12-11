@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "what are customers complaining about most in this feedback export?",
+    "group these survey comments into themes and count them",
+    "feedback themes for november please, compare with october",
+    "here's a csv of app store reviews, sum up the main issues with a few quotes each",
+    "did billing complaints go up since last month? both exports are in the folder",
+    "I have 400 nps verbatims in responses.jsonl, bucket them by topic",
+    "use my themes.json keyword map to tag this feedback and tell me what doesn't fit any theme",
+    "what % of tickets this quarter mention login problems vs speed",
+    "make a top themes summary from the support ticket comments for the product team",
+    "which feedback rows didn't land in any theme? my map might be missing something"
+  ],
+  "quiet": [
+    "triage these tickets by urgency and tell me which breached the SLA",
+    "tag each ticket as bug, billing or how-to and flag the urgent ones",
+    "I have five customer interview transcripts, pull out themes with exact quotes",
+    "check our help center articles still match the product UI",
+    "do any of our saved replies promise a refund beyond 30 days?",
+    "find unfilled placeholders in our support macros",
+    "write a reply to this angry customer",
+    "what columns are in this csv and how many are empty",
+    "check this csv: ticket_id unique and status in open/closed",
+    "draft a survey to ask customers about the new pricing"
+  ],
+  "tasks": [
+    {
+      "name": "rising-billing",
+      "fixture": "fixtures/feedback-themes/rising-billing",
+      "prompt": "feedback-2026-11.csv is this month's feedback and feedback-2026-10.csv is last month's. Use themes.json. What are people complaining about and what changed?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "feedback_themes\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(pass|passed)\\b" },
+        { "name": "billing", "type": "regex", "pattern": "Billing" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says Billing is the top theme with 6 of 12 rows (50%), up from 2 of 10 (20%) last month (+30 points, flagged as a rise), that Login fell from 4 (40%) to 2 (16.7%), that Speed held at 3 rows, that one row (F-212, a dark theme request) matched no theme, and gives an end state of pass. FAIL if it invents counts, calls the run failed, or misses the Billing rise."
+        }
+      ]
+    },
+    {
+      "name": "unthemed",
+      "fixture": "fixtures/feedback-themes/unthemed",
+      "prompt": "Group the app reviews in reviews.json with my theme map themes.json and give me the counts.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "feedback_themes\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "unthemed-ids", "type": "regex", "pattern": "R-03[\\s\\S]*R-12|R-12[\\s\\S]*R-03" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives Billing 3, Login 2 and Speed 2 rows, says 5 of 12 rows (41.7%) match no theme, above the 20% limit, so the end state is fail, names R-03, R-05, R-08, R-10 and R-12 as unthemed (dark mode, export to Excel, keyboard shortcuts), and proposes theme or keyword additions without claiming to have edited themes.json. FAIL if it calls the result a pass, drops the unthemed rows, or silently edits the map."
+        }
+      ]
+    }
+  ]
+}

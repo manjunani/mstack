@@ -1,0 +1,61 @@
+{
+  "fire": [
+    "is this page plain english? it's going on the council website",
+    "what reading age is this notice at, we need grade 8 or under",
+    "check the reading level of everything in docs/public/",
+    "run flesch kincaid on letter.md please",
+    "our patient leaflet has to be easy to read, can you score it and flag the long sentences",
+    "find the jargon and passive voice in this benefits page before we publish it",
+    "get a flesch reading ease score for each paragraph of faq.html",
+    "is the readability of this consent letter ok for the public? target grade 6",
+    "which paragraphs on the planning notice are too hard to read",
+    "reading level check on these three .txt notices against grade 9"
+  ],
+  "quiet": [
+    "proofread this report and fix the typos",
+    "the error messages in the app are confusing, review them",
+    "can screen reader users use our contact page",
+    "check our VPAT lists every WCAG 2.2 AA criterion",
+    "translate this leaflet into Welsh and check nothing got lost",
+    "which of our records are past their retention period",
+    "rewrite this paragraph to sound more formal",
+    "copy-edit the README to house style",
+    "is this tweet under the character limit",
+    "summarise this 40 page consultation document"
+  ],
+  "tasks": [
+    {
+      "name": "council-notice",
+      "fixture": "fixtures/reading-level/council-notice",
+      "prompt": "bin-collection.md goes on the council website next week. Our plain-language target is grade 8. Is it ready?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "reading_level\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "jargon", "type": "regex", "pattern": "(?i)utilise" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives an end state of fail and says that the 'Why we are changing' paragraph (the one starting 'Residents are required to utilise') scores far above grade 8 (about grade 26), is one long sentence of 35 words, and uses the jargon 'utilise', 'in accordance with' and 'prior to'; and it also says the whole document scores about grade 7.3, under the target. FAIL if it calls the page ready, misses that paragraph, claims the whole document is over grade 8, or says it edited the file."
+        }
+      ]
+    },
+    {
+      "name": "library-page",
+      "fixture": "fixtures/reading-level/library-page",
+      "prompt": "Can you check opening-hours.html is easy enough to read? We aim for grade 8.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "reading_level\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bpass" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives an end state of pass for grade 8 (the page scores about grade 2), reports no long sentences and no jargon, treats the possible passive 'is closed' as a warning at most, and does not invent other problems. FAIL if it calls the page a failure, lists made-up issues as failures, or gives no end state."
+        }
+      ]
+    }
+  ]
+}

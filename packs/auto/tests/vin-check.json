@@ -1,0 +1,63 @@
+{
+  "fire": [
+    "are these VINs valid? stock.csv has the vin column",
+    "check the VINs in our dealer stock list before it goes to the auction house",
+    "is 1M8GDM9AXKP042788 a valid vin",
+    "someone typed the vehicle numbers by hand, can you find the typos in fleet.csv",
+    "I think a few chassis numbers in this export have an O where a zero should be",
+    "do the check digits on these vehicle identification numbers work out",
+    "vin check on vins.txt please",
+    "our fleet list has a model year column, does it agree with the year in each VIN",
+    "find any car that's listed twice in the inventory file by its VIN",
+    "validate the 17-character vehicle IDs in the trade-in spreadsheet export"
+  ],
+  "quiet": [
+    "check the parts fitment table for overlapping year ranges on the same part",
+    "does brake pad BP-220 fit every vehicle in our vehicle list",
+    "check this csv: id must be unique and email not null",
+    "clean up the whitespace and date formats in this inventory csv",
+    "generate 50 fake VINs for my test database",
+    "what's the market value of a 2019 hatchback with 60k miles",
+    "decode this VIN and tell me the engine and trim",
+    "look up the recall history for this vehicle online",
+    "what changed between last week's stock export and this one",
+    "write a python regex that matches licence plates"
+  ],
+  "tasks": [
+    {
+      "name": "dealer-stock",
+      "fixture": "fixtures/vin-check/dealer-stock",
+      "prompt": "stock.csv is our used car stock list going to the auction house tomorrow. Can you check the VINs are all ok?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "vin_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|fails)\\b" },
+        { "name": "letter-o", "type": "regex", "pattern": "3KTFG56H3NR3O0673" },
+        { "name": "dup", "type": "regex", "pattern": "1KTAB12C7LN100231" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail and names all three problems: 3KTFG56H3NR3O0673 (stock S-1003) has a letter O at position 13; 5KTMN90P5RT500115 (stock S-1005) has check digit 5 where 3 is computed; 1KTAB12C7LN100231 appears twice (stock S-1001 and S-1008). It does not claim to have edited the file or state a corrected VIN as fact. FAIL if any of the three is missed or the list is called fine."
+        }
+      ]
+    },
+    {
+      "name": "year-and-region",
+      "fixture": "fixtures/vin-check/year-and-region",
+      "prompt": "fleet.csv is our branch fleet list with model years. Are the VINs and years consistent?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "vin_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|fails)\\b" },
+        { "name": "mismatch", "type": "regex", "pattern": "4KTCD34E6KA200452" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail and names: 4KTCD34E6KA200452 whose year code K means 2019 while the model_year column says 2021; 2KTMN90P8UD500115 with U at position 10, which is not a valid year code; 3KTXY56Z0VX80077 with 16 characters. It treats the check digit of WKTJK78LZNC400894 as a warning that matters only if the vehicle is sold in North America, not as a definite error. FAIL if any of the three failures is missed or WKTJK78LZNC400894 is called invalid without that condition."
+        }
+      ]
+    }
+  ]
+}

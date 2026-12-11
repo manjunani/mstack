@@ -1,0 +1,17 @@
+criterion,weight,level,points,description,max_points
+Thesis,25,Beginning,1,No clear claim; the reader cannot tell what the essay argues,16
+Thesis,25,Developing,2,A claim is present but vague or only implied,16
+Thesis,25,Proficient,3,A clear claim that the body of the essay supports,16
+Thesis,25,Exemplary,4,"A precise, arguable claim that frames every section",16
+Evidence,30,Beginning,1,Little or no evidence; assertions stand alone,16
+Evidence,30,Developing,2,Some evidence but it is loosely tied to the claim,16
+Evidence,30,Proficient,3,Relevant evidence explained in the writer's own words,16
+Evidence,30,Exemplary,4,Well-chosen evidence analysed and weighed against counterpoints,16
+Organisation,25,Beginning,1,Ideas appear in no clear order and paragraphs lack focus,16
+Organisation,25,Developing,2,Some grouping of ideas but transitions are missing,16
+Organisation,25,Proficient,3,Logical order with clear paragraphs and transitions,16
+Organisation,25,Exemplary,4,Structure builds the argument step by step to a strong close,16
+Mechanics,25,Beginning,1,Frequent errors in spelling and grammar,16
+Mechanics,25,Developing,2,Frequent errors in spelling and grammar,16
+Mechanics,25,Proficient,3,A few errors that do not get in the way of meaning,16
+Mechanics,25,Exemplary,4,Almost no errors; sentences are varied and precise,16

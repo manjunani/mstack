@@ -1,0 +1,9 @@
+# system: icd10cm
+# version: 2026
+# Made-up subset for a test; not the official CMS release.
+E11.9
+E11.65
+I10
+J45.909
+Z00.00
+M54.50

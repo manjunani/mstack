@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "is this SDTM data right? the domain csvs are in sdtm/",
+    "check our DM and AE domains before we send them to the CRO",
+    "cdisc check on dm.csv and ae.csv please",
+    "are the AESEQ values unique per subject in ae.csv",
+    "some of the dates in our tabulation files look like 03/02/2026, find every one that isnt ISO 8601",
+    "do all the subjects in AE, CM and VS exist in DM?",
+    "before the submission data transfer, can you check the study datasets for missing required variables",
+    "SEX in dm.csv has values like Male and female, which rows break controlled terminology",
+    "run a quick conformance-style pass over these clinical trial domain files",
+    "is USUBJID + VSSEQ a unique key in vs.csv and are the VSDTC dates valid"
+  ],
+  "quiet": [
+    "check this csv: id must be unique and email not null",
+    "does every record change in this audit trail export have a reason and a user",
+    "build the traceability matrix from requirements.csv and tests.csv for our CSV validation",
+    "do these PV cases have the four minimum elements and are any past the 15-day clock",
+    "does this marketing claim match the approved label text",
+    "write the SAS code to derive ADSL from DM",
+    "what changed between last month's lab export and this one",
+    "will the assay attribute stay inside spec until the 24-month shelf life",
+    "are all steps in this batch record signed and inside limits",
+    "explain what SDTM stands for and how it differs from ADaM"
+  ],
+  "tasks": [
+    {
+      "name": "ae-problems",
+      "fixture": "fixtures/cdisc-check/ae-problems",
+      "prompt": "dm.csv and ae.csv are the SDTM exports for study CDX-101. Can you check them before they go to the sponsor?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "cdisc_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "orphan", "type": "regex", "pattern": "CDX-101-009" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail and names all three problems in ae.csv: subject CDX-101-002 has AESEQ 1 twice (a duplicate key, lines 3 and 4), AESTDTC '03/02/2026' for CDX-101-003 is not ISO 8601, and USUBJID CDX-101-009 is not in DM; it says dm.csv had no failures and does not claim to have fixed the files. FAIL if any of the three is missed, the data is called fine, or the reply presents the rule set as the complete official standard."
+        }
+      ]
+    },
+    {
+      "name": "dm-terms",
+      "fixture": "fixtures/cdisc-check/dm-terms",
+      "prompt": "Quick check of the CDX-202 tabulation files in this folder: controlled terms, dates, keys. Anything wrong?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "cdisc_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "bad-date", "type": "regex", "pattern": "2026-02-30" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail and names exactly two problems in dm.csv: SEX 'Male' for CDX-202-002 is not a controlled term (M expected) and RFSTDTC '2026-02-30' for CDX-202-003 is not a real date; it treats the partial dates '2026-03' and '2026-03-12T08:30' in ae.csv as valid ISO 8601, and says the rule values are an unverified example set rather than the full CDISC standard. FAIL if either problem is missed, the partial dates are called errors, or the files are said to have been changed."
+        }
+      ]
+    }
+  ]
+}

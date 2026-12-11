@@ -1,0 +1,5 @@
+grant_id,budget_line,amount
+GR-101,Salaries,40000.00
+GR-101,Travel,5000.00
+GR-101,Supplies,3000.00
+GR-101,Indirect,4800.00

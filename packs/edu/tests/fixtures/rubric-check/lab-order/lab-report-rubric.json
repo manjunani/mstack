@@ -1,0 +1,33 @@
+{
+  "title": "Year 9 lab report (made-up example)",
+  "max_points": 20,
+  "criteria": [
+    {
+      "name": "Method",
+      "levels": [
+        {"name": "Beginning", "points": 0, "description": "Steps are missing or cannot be repeated"},
+        {"name": "Developing", "points": 2, "description": "Most steps listed but key quantities are left out"},
+        {"name": "Proficient", "points": 4, "description": "Steps and quantities given so another student could repeat them"},
+        {"name": "Exemplary", "points": 6, "description": "Repeatable method that also names controls and safety steps"}
+      ]
+    },
+    {
+      "name": "Results",
+      "levels": [
+        {"name": "Beginning", "points": 0, "description": "Data missing or not organised"},
+        {"name": "Developing", "points": 2, "description": "Data recorded but without units or labels"},
+        {"name": "Proficient", "points": 4, "description": "Labelled table and graph with units"},
+        {"name": "Exemplary", "points": 3, "description": "Labelled table and graph with units and uncertainty shown"}
+      ]
+    },
+    {
+      "name": "Discussion",
+      "levels": [
+        {"name": "Beginning", "points": 0, "description": "Restates results without explaining them"},
+        {"name": "Developing", "points": 2, "description": ""},
+        {"name": "Proficient", "points": 4, "description": "Explains results with reference to the hypothesis"},
+        {"name": "Exemplary", "points": 6, "description": "Explains results, sources of error and a next experiment"}
+      ]
+    }
+  ]
+}

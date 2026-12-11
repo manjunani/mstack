@@ -1,0 +1,60 @@
+{
+  "fire": [
+    "does this planogram fit the bay? shelves.csv and plan.csv attached",
+    "will these facings actually fit on a 120 cm shelf",
+    "check the shelf plan against the listing, is every item on it",
+    "planogram check before we send the reset to stores",
+    "some of the cereal boxes might be too tall for shelf 2, can you check",
+    "are we over the shelf width anywhere in this space plan",
+    "the category manager says every listed sku needs 2 facings minimum, does our plan meet that",
+    "theres an item on the plan that I dont think is ranged anymore, find anything not on the listing",
+    "validate plan.csv vs shelves.csv and listing.csv",
+    "sanity check this shelf layout export: widths, heights, missing skus"
+  ],
+  "quiet": [
+    "check the GTIN check digits in my product feed",
+    "is the bigger pack cheaper per unit than the small one across channels",
+    "recompute the calories on this nutrition panel",
+    "score last quarter's demand forecast against actuals",
+    "do our trade promotion deductions match the plan",
+    "can we call this product low fat in the UK",
+    "check this csv: sku must be unique and price not null",
+    "draw me a planogram for a 4 shelf chiller",
+    "which products sell best per metre of shelf",
+    "what changed between last month's range file and this one"
+  ],
+  "tasks": [
+    {
+      "name": "overfull-and-tall",
+      "fixture": "fixtures/planogram-check/overfull-and-tall",
+      "prompt": "shelves.csv is the bay, plan.csv is the new cereal planogram and listing.csv the range. Does it all fit before we send it to stores?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "planogram_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says BAY-1 shelf 1 is over width (138 cm of facings on a 120 cm shelf, over by 18 cm) and that CER-104 on shelf 2 is too tall (38 cm against a 35 cm clearance), gives the end state fail, and does not claim to have changed the plan. FAIL if either problem is missed, if shelves 2 or 3 are called over width, or the plan is called fine."
+        }
+      ]
+    },
+    {
+      "name": "listing-gaps",
+      "fixture": "fixtures/planogram-check/listing-gaps",
+      "prompt": "Check plan.csv against shelves.csv and the range in listing.csv. Is every listed snack on the shelf with enough facings?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "planogram_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names all three problems: SNK-205 is on the listing but not placed, SNK-209 is placed but not on the listing, and SNK-203 has 1 facing where the minimum is 2; gives the end state fail; and does not report any shelf as over width or any product as too tall. FAIL if any of the three is missed or a width or height problem is invented."
+        }
+      ]
+    }
+  ]
+}

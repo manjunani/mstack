@@ -1,0 +1,11 @@
+ccp,timestamp,value,unit,monitored_by,corrective_action,verified_by
+CCP-1,2026-12-03 08:00,78.2,C,AB,,
+CCP-1,2026-12-03 09:00,77.5,C,AB,,
+CCP-1,2026-12-03 10:00,72.4,C,AB,Cooked 5 more minutes; rechecked at 79.1,
+CCP-1,2026-12-03 11:00,76.9,C,AB,,
+CCP-1,2026-12-03 12:00,73.0,C,AB,Returned to oven; rechecked at 78.0,RK
+CCP-1,2026-12-03 13:00,77.8,C,AB,,
+CCP-2,2026-12-03 10:00,4.1,C,CD,,
+CCP-2,2026-12-03 12:00,3.8,C,CD,,
+CCP-2,2026-12-03 14:00,6.8,C,CD,,
+CCP-2,2026-12-03 16:00,4.4,C,CD,,

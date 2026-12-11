@@ -1,0 +1,7 @@
+machine,date,shift,start,end,planned_stop_min,ideal_cycle_s,total_count,good_count
+PRESS-1,2026-11-03,Day,06:00,14:00,30,30,780,768
+PRESS-1,2026-11-03,Swing,14:00,22:00,30,30,760,741
+PRESS-1,2026-11-03,Night,22:00,06:00,30,30,500,520
+PRESS-2,2026-11-03,Day,06:00,14:00,30,30,900,885
+PRESS-2,2026-11-03,Swing,14:00,22:00,30,30,700,690
+PRESS-2,2026-11-03,Night,22:00,06:00,30,30,690,684

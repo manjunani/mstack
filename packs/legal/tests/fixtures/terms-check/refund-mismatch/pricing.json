@@ -1,0 +1,10 @@
+{
+  "currency": "USD",
+  "refund_window_days": 14,
+  "trial_days": 7,
+  "cancellation": "end_of_period",
+  "plans": [
+    {"name": "Starter", "price": "5.00", "interval": "month"},
+    {"name": "Pro", "price": "12.00", "interval": "month"}
+  ]
+}

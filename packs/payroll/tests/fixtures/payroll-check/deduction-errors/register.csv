@@ -1,0 +1,7 @@
+employee_id,name,pay_type,rate,hours,overtime_hours,salary,gross,pension,example_tax,health,total_deductions,net
+E001,Test Person A,salary,,,,4000.00,4000.00,200.00,380.00,40.00,620.00,3380.00
+E002,Test Person B,salary,,,,6000.00,6000.00,300.00,570.00,40.00,910.00,5090.00
+E003,Test Person C,hourly,25.00,160,10,,4375.00,218.75,415.63,40.00,674.38,3700.62
+E004,Test Person D,salary,,,,3000.00,3000.00,150.00,285.00,40.00,475.00,2625.00
+E005,Test Person E,salary,,,,5000.00,5000.00,250.00,475.00,40.00,765.00,4235.00
+TOTAL,,,,,,,22375.00,1118.75,2125.63,200.00,3444.38,19030.62

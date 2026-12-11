@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "do the fares in bookings.csv add up? base plus taxes plus fees per passenger",
+    "fare tax check on this month's booking export please",
+    "the booking total on a few of our group bookings doesn't match the passenger totals, can you find which",
+    "we charged customers in USD for EUR fares at 1.085, was the conversion right on every booking?",
+    "check that no refund in refunds_export.csv is more than what the customer actually paid",
+    "can u sanity check the ticket totals, I think the seat fees got left out on some",
+    "before I send these booking totals to finance I want the price maths checked",
+    "airport tax and YQ columns vs the taxes column, do they match on each pax row?",
+    "did we refund more than we took on any of these cancelled trips",
+    "verify card charges against fare times exchange rate for the hotel bookings csv"
+  ],
+  "quiet": [
+    "check the segments in these bookings are in time order and the connections are long enough",
+    "are the passenger names the same on every leg of each booking",
+    "find duplicate bookings for the same passenger and flight",
+    "check these invoices before I send them, numbering and due dates",
+    "what is the UK air passenger duty for a long-haul economy ticket",
+    "convert 500 EUR to USD at today's rate",
+    "check this csv: booking_ref must be unique and email not null",
+    "find me the cheapest flight from Bangalore to Singapore next week",
+    "are any travel dates before the booking date in this export",
+    "what changed between yesterday's booking export and today's"
+  ],
+  "tasks": [
+    {
+      "name": "pax-totals",
+      "fixture": "fixtures/fare-tax-check/pax-totals",
+      "prompt": "bookings.csv is our flight booking export, one row per passenger. Do the prices add up before I hand it to finance?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "fare_tax_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|does not pass)\\b" },
+        { "name": "pax", "type": "regex", "pattern": "LM4P8R" },
+        { "name": "booking", "type": "regex", "pattern": "ZT9W3N" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail and names both problems: booking LM4P8R, passenger Dee Placeholder, whose passenger total 212.40 should be 227.40 because the 15.00 seat fee is left out; and booking ZT9W3N, whose booking total 436.75 should be 426.75 (three passengers at 142.25). It does not call QX7K2M or HB2C6D wrong and does not claim to have fixed the file. FAIL if either problem is missed, a correct booking is called wrong, or the export is called fine."
+        }
+      ]
+    },
+    {
+      "name": "fx-and-refund",
+      "fixture": "fixtures/fare-tax-check/fx-and-refund",
+      "prompt": "Can you check bookings.csv? The fares are in EUR or GBP, cards were charged at the fx_rate shown, and some trips were refunded.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "fare_tax_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|does not pass)\\b" },
+        { "name": "fx", "type": "regex", "pattern": "RF3C4D" },
+        { "name": "refund", "type": "regex", "pattern": "RF5E6F" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail and names both problems: booking RF3C4D was charged 553.00 USD where 600.00 EUR x 1.0850 gives 651.00 USD (the rate was divided instead of multiplied); and booking RF5E6F refunded 240.00 GBP against 220.00 paid, 20.00 too much. It treats RF1A2B and RF7G8H as fine and does not look up a market exchange rate. FAIL if either problem is missed, a correct booking is called wrong, or it substitutes its own exchange rate."
+        }
+      ]
+    }
+  ]
+}

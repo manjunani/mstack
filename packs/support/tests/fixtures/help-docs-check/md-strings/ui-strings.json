@@ -1,0 +1,4 @@
+{
+  "nav": { "settings": "Settings", "billing": "Billing", "dashboard": "Dashboard" },
+  "billing": { "change_plan": "Change plan", "save": "Save changes", "export": "Export to CSV", "invoices": "Invoices" }
+}

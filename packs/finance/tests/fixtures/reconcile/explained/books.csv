@@ -1,0 +1,9 @@
+date,description,reference,amount
+2026-11-02,Receipt from Acme Testing Co,INV-2201,1200.00
+2026-11-04,Cheque to Example Supplies,CHQ1043,-350.00
+2026-11-09,Cash sale,RCPT-31,300.00
+2026-11-09,Cash sale,RCPT-32,250.00
+2026-11-10,Cash sale,RCPT-33,350.00
+2026-11-13,Rent November,RENT-NOV,-2000.00
+2026-11-27,Cheque to North Pier Books,CHQ1051,-480.00
+2026-11-30,Receipt from Hollow Oak Gym,INV-2207,640.00

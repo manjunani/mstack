@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "are all our calls actually getting billed? I have the CDR export and the billing extract for November",
+    "check the CDRs against the bill for these accounts",
+    "cdr reconcile on cdrs.csv and billed.csv please",
+    "I think some calls were charged twice on last month's bills, can you find which records",
+    "we suspect revenue leakage after the billing run, compare mediation output with billed usage",
+    "reconcile call detail records with the invoice lines, minutes are rounded per started minute",
+    "data sessions look under-charged, check bytes in the usage records vs the MB we billed",
+    "which usage records never made it onto a bill",
+    "compare per-account call counts, minutes and amounts between the switch records and billing for 2026-11",
+    "some calls look rated at the wrong price, check the rated amounts against our 30/6 rate plan"
+  ],
+  "quiet": [
+    "check these phone numbers are valid E.164",
+    "normalise this list of local mobile numbers to +countrycode format and find duplicates",
+    "what changed between last month's customer export and this one",
+    "check the maths and numbering on these invoices before I send them",
+    "our AWS bill jumped this month, which service is it",
+    "design a rate plan for a new prepaid bundle",
+    "check this csv: account id must be unique and plan not null",
+    "how many minutes is 3725 seconds",
+    "profile this call log csv for me",
+    "write a SQL query that sums call minutes per customer"
+  ],
+  "tasks": [
+    {
+      "name": "unbilled-and-double",
+      "fixture": "fixtures/cdr-reconcile/unbilled-and-double",
+      "prompt": "cdrs.csv is the November usage from mediation and billed.csv is what went on the bills. Rates are in rules.json. Did everything get billed correctly?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "cdr_reconcile\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "unbilled", "type": "regex", "pattern": "C-1004" },
+        { "name": "double", "type": "regex", "pattern": "C-1007" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says C-1004 (a 300-second call on ACC-200, rated 0.50) was not billed and C-1007 was billed twice, gives the end state fail, does not call C-1005 (a zero-second call) or C-1009 (a December call outside the billed period) unbilled, and does not claim to have changed the files. FAIL if either problem is missed, C-1005 or C-1009 is reported as unbilled, or the billing is called correct."
+        }
+      ]
+    },
+    {
+      "name": "misrated",
+      "fixture": "fixtures/cdr-reconcile/misrated",
+      "prompt": "Can you check the billed amounts in billed.csv against the usage in cdrs.csv? Our rounding and prices are in rules.json.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "cdr_reconcile\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "voice", "type": "regex", "pattern": "C-2001" },
+        { "name": "data", "type": "regex", "pattern": "C-2004" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names C-2001 as mis-rated (61 seconds billed as 1 minute and 0.10, where per-started-minute rounding gives 2 minutes and 0.20) and C-2004 as mis-rated (3 MB billed 0.30, rated 0.03), treats C-2003 (1.5 MB billed 0.02) and the unbilled zero-second call C-2006 as fine, says the prices in rules.json are the ones used, and states the end state fail. FAIL if either mis-rated record is missed or C-2003 or C-2006 is reported as a problem."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "fire": [
+    "are the ISBNs in catalog.csv valid? the distributor keeps rejecting some",
+    "check the isbn-13 check digits on our spring list before it goes to the wholesaler",
+    "metadata id check on titles.json please",
+    "I think we used the same ISBN for the hardback and the ebook, can you find any",
+    "our label's ISRC sheet, are any codes malformed or reused on two different tracks?",
+    "validate the ISSNs in journals.csv, one looks off",
+    "the isbn10 and isbn13 columns in this export, do they actually match each other",
+    "sanity check identifiers in the metadata export: duplicates, bad check digits, anything reused across titles",
+    "some ISBNs came out of excel as 9.78E+12, which rows are broken",
+    "before we upload the feed to the retailer can you make sure no two books share an ISBN"
+  ],
+  "quiet": [
+    "which of our licences expire in the next 60 days",
+    "do we have two exclusive grants for the same territory on the audiobook rights",
+    "list assets we are using without a licence in rights.csv",
+    "check this csv: sku must be unique and price not null",
+    "what changed between last month's catalog export and this one",
+    "how do I buy a block of ISBNs for my self-published novel",
+    "write a blurb and back-cover copy for The Tide Clock",
+    "make a barcode image for ISBN 978-1-80000-003-2",
+    "profile this sales csv for me",
+    "check the JSON-LD Book markup on our product pages"
+  ],
+  "tasks": [
+    {
+      "name": "books",
+      "fixture": "fixtures/metadata-id-check/books",
+      "prompt": "catalog.csv is our title list for the distributor. Can you check the ISBNs before I send it?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "metadata_id_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "reuse", "type": "regex", "pattern": "Paper Moons" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says (1) row 2, The Tide Clock hardback, ISBN 978-1-80000-001-9 has a wrong check digit (expected 8), (2) the ISBN-10 1-80000-005-1 for Lantern Street paperback has a wrong check digit (expected 7), and (3) ISBN 978-1-80000-003-2 is used for two different titles, Salt Roads and Paper Moons; gives the end state fail; and does not present a corrected ISBN as the real one or claim to have edited the file. FAIL if any of the three is missed or the list is called fine."
+        }
+      ]
+    },
+    {
+      "name": "tracks",
+      "fixture": "fixtures/metadata-id-check/tracks",
+      "prompt": "tracks.csv is the ISRC sheet for our Harbour EP and a sampler. Anything wrong with the codes?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "metadata_id_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "malformed", "type": "regex", "pattern": "ZZ-?EXA-?2A-?00004" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says ISRC ZZ-EXA-2A-00004 (Rope Swing) is malformed because its year part is not two digits, says ZZEXA2600002 is used on two different tracks (Glass Weather and Slow Tide), treats Northern Lights appearing on both Harbour EP and Winter Sampler with the same ISRC as normal rather than an error, and gives the end state fail. FAIL if either problem is missed or Northern Lights is called a duplicate or error."
+        }
+      ]
+    },
+    {
+      "name": "journals",
+      "fixture": "fixtures/metadata-id-check/journals",
+      "prompt": "quick check of the ISSNs in journals.csv please",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "metadata_id_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says Quarterly Ink's ISSN 2900-0030 has a wrong check digit (expected 3), says Field Letters row 6 value 900002X is missing a leading zero (0900-002X), treats Coastal Notes repeating 2900-0017 across issues as normal, and gives the end state fail. FAIL if either problem is missed or the Coastal Notes repeat is called an error."
+        }
+      ]
+    }
+  ]
+}

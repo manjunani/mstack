@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "are these barcodes valid? products.csv has a gtin column",
+    "check my item feed before it goes to the retailer",
+    "any duplicate EANs or UPCs in this product list",
+    "product data check on feed.json please",
+    "the retailer rejected our upload saying bad check digit on some GTINs, which ones",
+    "our 6 x 330ml packs say 2000 ml net content, can you check all the multipacks add up",
+    "validate units of measure and required attributes in the item master export before the GS1 sync",
+    "some of our 13 digit codes look like they lost a leading zero in excel, can you find them",
+    "go through products.csv and tell me which snack items are missing allergens or brand",
+    "data pool upload tomorrow, sanity check gtins, uom and pack sizes"
+  ],
+  "quiet": [
+    "do the calories on this nutrition panel add up from fat, carbs and protein",
+    "is the 12 pack cheaper per unit than the 6 pack on every channel",
+    "can we say 'sugar free' on this pack in the UK",
+    "check this csv: id must be unique and email not null",
+    "do the facings on this planogram fit the shelf width",
+    "score last quarter's demand forecast against actuals",
+    "reconcile trade promotion deductions against the plan for Q3",
+    "how do I get a GS1 company prefix for my new brand",
+    "generate a barcode image for GTIN 2001234000017",
+    "what changed between last week's item export and this one"
+  ],
+  "tasks": [
+    {
+      "name": "gtin-errors",
+      "fixture": "fixtures/product-data-check/gtin-errors",
+      "prompt": "products.csv is the item list we're about to send to a retailer. Are the barcodes all OK?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "product_data_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "check-digit", "type": "regex", "pattern": "2012345000011" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says 2012345000011 has a wrong check digit (8 expected, 1 given), that 61414100045 has only 11 digits (likely a dropped leading zero), and that 012345678905 and 0012345678905 are the same GTIN on two rows, and gives the end state fail without claiming to have fixed the file. FAIL if any of the three is missed, the duplicate is treated as two different items, or the list is called fine."
+        }
+      ]
+    },
+    {
+      "name": "pack-and-attrs",
+      "fixture": "fixtures/product-data-check/pack-and-attrs",
+      "prompt": "Can you check products.csv before our data pool upload? Mostly worried about the multipack sizes and whether anything required is missing.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "product_data_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "pack", "type": "regex", "pattern": "1100" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names three problems: Lemon Fizz 4 x 250ml (2012345000032) adds up to 1000 ml but says 1100; Spring Water (2012345000049) uses the unit 'ltrs', which is not in the units list; Salted Crisps (2012345000056) is a snack with no allergens. It also treats Oat Bars (5 x 30 g = 0.15 kg) as correct, gives the end state fail, and says the shipped units and category lists are examples. FAIL if any of the three problems is missed or Oat Bars is reported as wrong."
+        }
+      ]
+    }
+  ]
+}

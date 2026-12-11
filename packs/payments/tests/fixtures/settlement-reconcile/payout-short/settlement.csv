@@ -1,0 +1,8 @@
+type,payment_id,gross,fee,net,currency,payout_id
+charge,pay_2001,250.00,7.55,242.45,USD,po_8002
+charge,pay_2002,100.00,3.20,96.80,USD,po_8002
+charge,pay_2003,75.00,2.48,72.52,USD,po_8002
+charge,pay_2004,50.00,1.75,48.75,USD,po_8002
+refund,pay_2003,-25.00,0.00,-25.00,USD,po_8002
+chargeback,pay_2001,-250.00,15.00,-265.00,USD,po_8002
+fee,,5.00,,-5.00,USD,po_8002

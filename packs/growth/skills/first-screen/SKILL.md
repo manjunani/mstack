@@ -4,7 +4,7 @@ description: Reports what a landing page puts first: the first heading, first pa
 license: MIT
 metadata:
   pack: growth
-  version: 0.5.0
+  version: 0.6.0
   needs: python3; network only for a URL
 ---
 

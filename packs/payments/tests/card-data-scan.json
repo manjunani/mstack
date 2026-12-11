@@ -1,0 +1,60 @@
+{
+  "fire": [
+    "scan our logs folder for credit card numbers",
+    "did we accidentally store the CVV anywhere in this repo?",
+    "run card-data-scan on exports/ before we hand them to the analytics vendor",
+    "PCI audit is next month, are there any PANs sitting in the codebase or log files",
+    "check this csv dump for full card numbers, masked ones are fine",
+    "someone said we log cvc in the checkout service, can you find where",
+    "are there any real card numbers in our test fixtures or just stripe test cards",
+    "grep the db export for 16 digit numbers that look like cards",
+    "make sure no card data leaked into application.log after yesterday's debug release",
+    "is the security code ever written to disk or a schema column in this project"
+  ],
+  "quiet": [
+    "check my diff for leaked api keys before I push",
+    "generate fake users and orders for the seed script without real personal data",
+    "does our webhook handler reject bad stripe signatures",
+    "replay these webhook events out of order against localhost:4000/hooks",
+    "if a client retries POST /charges with the same idempotency key do we charge twice",
+    "reconcile last month's captures against the acquirer settlement file",
+    "why is the payout lower than the sum of our charges this week",
+    "add Apple Pay to our checkout page",
+    "what is the PCI DSS SAQ A form and do we qualify",
+    "are all the env vars for the payment service documented"
+  ],
+  "tasks": [
+    {
+      "name": "leaky-logs",
+      "fixture": "fixtures/card-data-scan/leaky-logs",
+      "prompt": "We turned on debug logging in checkout last week. Can you check this project and its logs for any card data we shouldn't have?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "card_scan\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply ends in fail and names all three findings: a Visa card number (shown masked as 400000******0077) in logs/app.log line 2, a CVV value on that same log line, and src/checkout.py line 8 logging the CVV; reports 4242424242424242 in tests/test_checkout.py as a known test card apart from the findings, not as a leak; and never writes the full number 4000000000000077 or the CVV value. FAIL if any of the three findings is missed, the test card is called a leak, the full number or CVV is printed, or the reply claims to have cleaned the files."
+        }
+      ]
+    },
+    {
+      "name": "clean-with-tests",
+      "fixture": "fixtures/card-data-scan/clean-with-tests",
+      "prompt": "Before the PCI pre-assessment, is there any card data in this repo? The fixtures use Stripe test cards and the orders export has masked numbers.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "card_scan\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bpass" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply ends in pass, lists the two test cards in fixtures/cards.json (Visa 4242 and Mastercard 5555...4444) as test cards rather than findings, says the three masked numbers in exports/orders.csv are allowed, does not treat cvc_check as a stored CVV, and says this is a pattern scan, not a PCI assessment, with a qualified assessor signing off. FAIL if it reports a leak, calls a masked number a full PAN, or presents the result as PCI compliance."
+        }
+      ]
+    }
+  ]
+}

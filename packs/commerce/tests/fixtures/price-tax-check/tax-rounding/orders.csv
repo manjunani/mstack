@@ -1,0 +1,7 @@
+order_id,currency,sku,qty,unit_price,line_total,tax_class,subtotal,shipping,tax_total,total
+ORD-2001,USD,CANDLE-L,2,12.00,24.00,standard,24.00,0.00,2.40,26.40
+ORD-2002,USD,SEED-A,1,1.05,1.05,reduced,3.15,0.00,0.16,3.31
+ORD-2002,USD,SEED-B,1,1.05,1.05,reduced,3.15,0.00,0.16,3.31
+ORD-2002,USD,SEED-C,1,1.05,1.05,reduced,3.15,0.00,0.16,3.31
+ORD-2003,USD,BOOK-01,1,40.00,40.00,reduced,40.00,0.00,4.00,44.00
+ORD-2004,USD,WATCH-9,1,25.00,25.00,luxury,25.00,0.00,2.50,27.50

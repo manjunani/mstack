@@ -1,0 +1,17 @@
+{
+  "name": "mstack-travel",
+  "description": "Travel and hospitality checks: fare, tax and fee maths per booking, and booking data with consistent dates, passengers and segments.",
+  "version": "0.6.0",
+  "author": {
+    "name": "manjunani"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/manjunani/mstack",
+  "keywords": [
+    "travel",
+    "fares",
+    "bookings",
+    "hospitality",
+    "tax"
+  ]
+}

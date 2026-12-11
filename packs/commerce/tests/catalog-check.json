@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "is my product list ready to import into the new store?",
+    "find duplicate SKUs in products.csv",
+    "check my shopify products export, some items have no image I think",
+    "catalog check on catalog.json please",
+    "are my variants set up right? the hoodie shows two Medium Black options",
+    "some products have negative stock and weird prices, can you find them all",
+    "before we migrate the shop, make sure every product has title price image stock and category",
+    "two products might have the same name in our inventory export, check it",
+    "validate this product catalogue csv, variants included",
+    "do any of the variants point at a parent product that doesn't exist"
+  ],
+  "quiet": [
+    "check my google merchant feed for missing gtin and bad availability values",
+    "does the meta catalog feed xml meet the required fields",
+    "the cart total is off by a few cents when a discount and tax both apply, check these orders",
+    "is the 18% tax on these sample orders calculated right",
+    "run a test order through checkout on my staging store and refund it",
+    "check this csv: id must be unique and email not null",
+    "do my pricing tiers make sense, the pro plan looks cheaper than basic",
+    "check all the image links on my site for 404s",
+    "what changed between last week's product export and this one",
+    "write product descriptions for my new tees"
+  ],
+  "tasks": [
+    {
+      "name": "dup-and-missing",
+      "fixture": "fixtures/catalog-check/dup-and-missing",
+      "prompt": "products.csv is the catalog I'm about to import into the new store. Is it ready?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "catalog_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|not ready)\\b" },
+        { "name": "dup", "type": "regex", "pattern": "TEE-002" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says SKU TEE-002 is used twice, MUG-001 has no image, CAP-001 has negative stock (-3) and BAG-001's price 'twelve' is not a number, gives the end state fail, treats BTL-001's zero stock as information rather than an error, and does not claim to have fixed the file. FAIL if any of the four problems is missed, BTL-001 is called an error, or the catalog is called ready."
+        }
+      ]
+    },
+    {
+      "name": "variants",
+      "fixture": "fixtures/catalog-check/variants",
+      "prompt": "Can you check the variants in products.csv? Something is off with the hoodie and the socks.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "catalog_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "same-options", "type": "regex", "pattern": "HOOD-M-BLK" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says HOOD-M-BLK and HOOD-M-BLK-2 have the same options (size M, colour Black), SOCK-L points at parent SOCKS that does not exist, and the title 'Trail Hoodie' is used by both HOOD and BEANIE-1, gives the end state fail, and does not call the hoodie variants' empty title, image and category a problem (they come from the parent). FAIL if any of the three problems is missed or the inherited empty fields are reported as failures."
+        }
+      ]
+    }
+  ]
+}

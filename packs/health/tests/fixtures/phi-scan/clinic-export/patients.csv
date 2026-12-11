@@ -1,0 +1,4 @@
+study_id,visit_year,age,diagnosis_code,patient_name,dob,zip,phone,notes
+S-001,2025,34,E11.9,Alex Example,1991-04-12,30301,(404) 555-0142,follow up in 3 months
+S-002,2025,92,I10,Sam Sample,1933-02-01,30302,404-555-0187,
+S-003,2024,57,J45.909,Jordan Test,1968-09-30,30303,404.555.0110,

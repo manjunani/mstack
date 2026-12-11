@@ -1,0 +1,8 @@
+{
+  "policies": [
+    "Information Security Policy",
+    "Business Continuity Policy",
+    "Data Retention Policy",
+    "Vendor Management Policy"
+  ]
+}

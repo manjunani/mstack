@@ -1,0 +1,5 @@
+shipment_id,lot,customer,qty,ship_date
+SH-10,P-300,Corner Grocer (example),250,2026-11-05
+SH-11,P-300,Lakeside Market (example),350,2026-11-06
+SH-12,P-301,Harbor Deli (example),500,2026-11-06
+SH-13,R-301,Lakeside Market (example),200,2026-11-07

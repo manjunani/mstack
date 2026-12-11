@@ -1,0 +1,4 @@
+case,tariff,usage,kwh,fixed,energy,tou,demand,tax,total
+B1,RES-TIERED,,700,8.00,140.00,0.00,0.00,2.80,150.80
+F1,RES-FLAT,usage-f1.csv,,0.50,3.48,0.00,0.00,0.20,4.18
+X1,EV-NIGHT,usage-f1.csv,,0.50,2.10,0.00,0.00,0.13,2.73

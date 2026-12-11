@@ -1,0 +1,6 @@
+{
+  "id": "rule_id",
+  "upper": "inclusive",
+  "bands": { "age": { "min": "18", "max": "80", "step": "1" } },
+  "keys": { "region": ["north", "south"], "cover": ["basic", "plus"] }
+}

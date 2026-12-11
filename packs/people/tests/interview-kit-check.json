@@ -1,0 +1,63 @@
+{
+  "fire": [
+    "is my interview loop for the backend role ready? kit is in kit.json",
+    "check the interview questions for this role against its skill list",
+    "did we cover every skill in the data analyst interview plan",
+    "interview-kit-check on panel/kit.json please",
+    "two interviewers might be asking the same question, can you check the kit",
+    "does every question in our hiring kit have a scoring rubric with levels",
+    "before the panel starts tomorrow, make sure each question maps to a skill we actually need",
+    "go through the folder of interview kits and tell me which ones have gaps",
+    "questions.csv is our interview question bank for support engineers, are the rubrics complete",
+    "sanity check the structured interview guide: skills covered, rubrics, no repeats across interviewers"
+  ],
+  "quiet": [
+    "check this job post has a salary range and no gendered words",
+    "is this offer letter inside the salary band for a level 3 in Berlin",
+    "is the onboarding checklist for our new designer complete for day one",
+    "write me ten interview questions for a product manager",
+    "pull the themes out of these user interview transcripts with quotes",
+    "is it legal to ask a candidate whether they plan to have kids",
+    "draft an offer for the candidate we picked",
+    "check this csv: candidate_id must be unique and email not null",
+    "what is a fair salary for a senior backend engineer in Bangalore",
+    "turn this spec into a table of test cases"
+  ],
+  "tasks": [
+    {
+      "name": "uncovered-and-dup",
+      "fixture": "fixtures/interview-kit-check/uncovered-and-dup",
+      "prompt": "kit.json is the interview kit for our Backend Engineer loop. Is it ready for the panel on Monday?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "interview_kit_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "uncovered", "type": "regex", "pattern": "System design" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the skill 'System design' has no question, says Q2 and Q4 are the same SQL question given to two interviewers (Interviewer B and Interviewer C), gives the end state fail, and does not claim to have edited kit.json. FAIL if either problem is missed or the kit is called ready."
+        }
+      ]
+    },
+    {
+      "name": "rubric-gaps",
+      "fixture": "fixtures/interview-kit-check/rubric-gaps",
+      "prompt": "Can you check the Data Analyst interview kit in kit.json? I want every question scored the same way by everyone.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "interview_kit_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "no-rubric", "type": "regex", "pattern": "DA-2" },
+        { "name": "unmapped", "type": "regex", "pattern": "Kubernetes" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names DA-2 as having no scoring rubric, DA-3 as having a placeholder level ('TBD' at level 2), and DA-4 as mapping to 'Kubernetes', which is not on the role's skill list, gives the end state fail, and does not count DA-1 as a problem. FAIL if any of the three is missed or the kit is called fine."
+        }
+      ]
+    }
+  ]
+}

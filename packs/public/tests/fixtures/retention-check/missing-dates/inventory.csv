@@ -1,0 +1,6 @@
+record_id,title,record_type,created,last_action,legal_hold,hold_reason
+R-2001,Council minutes 2019,EX-MIN-01,2019-02-11,2019-02-11,no,
+R-2002,Letters about bin collection,EX-COR-01,2026-09-01,2026-10-20,no,
+R-2003,Supplier invoices batch 31,EX-FIN-01,,2026-05-02,no,
+R-2004,Leaver file staff no. 5120,EX-PER-01,2020-03-01,2026-08-31,pending,
+R-2005,Supplier invoices batch 30,EX-FIN-01,2026-04-15,2026-05-01,no,

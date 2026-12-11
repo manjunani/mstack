@@ -1,0 +1,6 @@
+case_id,patient_initials,age,sex,reporter_type,reporter_country,suspect_product,adverse_event,exposure_date,onset_date,receipt_date,submitted_date,serious,expected
+PV-0001,AB,54,F,Physician,US,Examplomab 10 mg,Headache,2026-10-01,2026-10-05,2026-10-08,2026-10-15,N,Y
+PV-0002,CD,61,M,,UNK,Examplomab 10 mg,Rash,2026-10-03,2026-10-09,2026-10-12,2026-10-20,N,Y
+PV-0003,EF,47,F,Pharmacist,DE,Examplomab 20 mg,Anaphylactic reaction,2026-10-10,2026-10-10,2026-10-11,2026-10-21,Y,N
+PV-0004,GH,39,M,Consumer,FR,Examplomab 10 mg,Nausea,2026-10-02,2026-09-20,2026-10-14,2026-10-30,N,Y
+PV-0005,IJ,72,F,Nurse,US,Examplomab 20 mg,Dizziness,2026-10-04,2026-10-12,2026-10-16,2026-11-02,N,Y

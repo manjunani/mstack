@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "are the cart totals in this order export right? orders.csv",
+    "is tax being charged correctly on my shop orders, rates are in rules.json",
+    "did the SAVE10 coupon take off the right amount on these orders",
+    "price tax check on last week's orders please",
+    "customers say free shipping over $50 isn't applying, here's an export of orders",
+    "we changed tax to round per line, can you check the sample orders match that",
+    "check the discount, shipping and VAT maths on these woocommerce orders",
+    "before we switch prices to tax-inclusive, verify these test orders add up",
+    "some order totals look off by a cent, which ones and why",
+    "go through orders.json and tell me if any line discount or subtotal is wrong"
+  ],
+  "quiet": [
+    "check my product catalog for missing images and duplicate SKUs",
+    "does my google merchant feed have all the required fields",
+    "run a test order through checkout on our staging store and refund it",
+    "check these invoices before I send them to the client",
+    "is our pricing too low compared to our costs",
+    "what is the VAT rate for books in Germany",
+    "do all the variants in products.csv share a parent",
+    "validate the meta catalog xml feed, gtin and availability values",
+    "set up a 10% discount code in Shopify",
+    "what changed between last month's order export and this one"
+  ],
+  "tasks": [
+    {
+      "name": "shipping-and-code",
+      "fixture": "fixtures/price-tax-check/shipping-and-code",
+      "prompt": "orders.csv is a sample of orders from our shop and rules.json is how the store is set up. Are the discounts and shipping being applied right?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "price_tax_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|not verified|blocked)\\b" },
+        { "name": "shipping", "type": "regex", "pattern": "ORD-1002" },
+        { "name": "code", "type": "regex", "pattern": "ORD-1003" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says ORD-1002 was charged 5.00 shipping although its 60.00 subtotal reaches the 50.00 free-shipping amount, says ORD-1003's SAVE10 discount should be 8.00 (10% of 80.00) but 10.00 was taken off, treats ORD-1001 and ORD-1004 as correct, gives the end state fail, and does not claim to have changed the file or the store. FAIL if either problem is missed, ORD-1004 is called wrong, or the orders are called fine."
+        }
+      ]
+    },
+    {
+      "name": "tax-rounding",
+      "fixture": "fixtures/price-tax-check/tax-rounding",
+      "prompt": "Our store rounds tax on each line (see rules.json). Can you check the tax on the orders in orders.csv?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "price_tax_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|not verified|blocked)\\b" },
+        { "name": "rounding", "type": "regex", "pattern": "ORD-2002" },
+        { "name": "rate", "type": "regex", "pattern": "ORD-2003" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says ORD-2002's tax 0.16 is rounded once on the order where rounding each line gives 0.15, says ORD-2003 charged 4.00 tax where the reduced 5% rate gives 2.00, says ORD-2004's tax class 'luxury' has no rate so it is not verified (not guessed), treats ORD-2001 as correct, and gives the end state fail. FAIL if any of the three is missed, a rate for 'luxury' is guessed, or the tax is called correct."
+        }
+      ]
+    }
+  ]
+}

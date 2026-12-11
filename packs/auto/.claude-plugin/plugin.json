@@ -1,0 +1,17 @@
+{
+  "name": "mstack-auto",
+  "description": "Automotive checks: VIN check digits and structure, and parts fitment tables with no gaps, overlaps or unknown vehicles.",
+  "version": "0.6.0",
+  "author": {
+    "name": "manjunani"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/manjunani/mstack",
+  "keywords": [
+    "automotive",
+    "vin",
+    "parts",
+    "fitment",
+    "catalog"
+  ]
+}

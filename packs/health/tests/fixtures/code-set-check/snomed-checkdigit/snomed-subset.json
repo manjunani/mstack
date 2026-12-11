@@ -1,0 +1,6 @@
+{
+  "about": "Made-up subset for a test; not an official SNOMED CT release.",
+  "system": "snomed",
+  "version": "2026-09-01",
+  "codes": ["73211009", "38341003", "22298006", "44054006"]
+}

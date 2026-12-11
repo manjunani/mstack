@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "check this shipment export before it goes to the carrier",
+    "are the HS codes and incoterms right in shipments.csv?",
+    "customs bounced two of our parcels, can you find what's wrong in the booking file",
+    "shipment data check on the november manifest please",
+    "some country codes in our outbound file look off, someone typed UK instead of GB i think",
+    "validate weights and dimensions on these packages, the carrier rejected a few as oversize",
+    "do the ship dates and delivery dates make sense in this export",
+    "we still use DAT on some orders, is that ok under incoterms 2020? check the file",
+    "go through shipments.json and flag bad addresses, missing postcodes etc",
+    "sanity check our export docs data: hs codes, incoterms, consignee addresses"
+  ],
+  "quiet": [
+    "does stock on hand match receipts minus shipments for each SKU",
+    "trace lot L-2291 back to the supplier lots it came from",
+    "what is the average lead time per supplier and who is late",
+    "check this csv: order_id unique and email not null",
+    "what HS code should I use for wireless earbuds",
+    "which incoterm should we put in the contract with our German buyer",
+    "compare last week's shipment export with this week's and tell me what changed",
+    "book a pickup with the courier for tomorrow",
+    "check these invoices before I send them to the client",
+    "profile this shipments csv, row counts and column types"
+  ],
+  "tasks": [
+    {
+      "name": "bad-codes",
+      "fixture": "fixtures/shipment-data-check/bad-codes",
+      "prompt": "shipments.csv is our export file for this month. Customs paperwork goes out tomorrow, is the data clean?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "shipment_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|fails)\\b" },
+        { "name": "uk", "type": "regex", "pattern": "SHP-1003" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names all three problems: SHP-1003 uses country code UK where the ISO code is GB, SHP-1004 has HS code 8471.3 with only 5 digits, and SHP-1005 uses DAT, which is not an Incoterms 2020 rule (DPU replaces it); gives the end state fail; does not call SHP-1001, SHP-1002 or SHP-1006 wrong; and does not claim to have fixed the file or to know the correct HS classification. FAIL if any of the three is missed, a clean shipment is called wrong, or the file is called fine."
+        }
+      ]
+    },
+    {
+      "name": "dates-weights",
+      "fixture": "fixtures/shipment-data-check/dates-weights",
+      "prompt": "Before I upload shipments.csv to the parcel carrier, can you check the weights, sizes and dates make sense?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "shipment_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|fails)\\b" },
+        { "name": "late-date", "type": "regex", "pattern": "SHP-2002" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names SHP-2002 (delivery date 2026-11-03 before ship date 2026-11-05), SHP-2004 (weight 0) and SHP-2005 (950 kg, above the 70 kg example parcel limit), gives the end state fail, says the 70 kg limit is an example the user can replace with their carrier's limit, and does not call SHP-2001, SHP-2003 or SHP-2006 wrong. FAIL if any of the three is missed, a clean shipment is called wrong, or the missing HS codes on these domestic shipments are reported as errors."
+        }
+      ]
+    }
+  ]
+}

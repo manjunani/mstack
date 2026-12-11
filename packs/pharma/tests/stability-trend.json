@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "will batch B01 hold a 24 month shelf life based on this stability data",
+    "is anything OOS in our stability results csv",
+    "which stability pulls are missing compared with the protocol",
+    "run a stability trend on results.csv, spec is in spec.json",
+    "the impurity keeps creeping up at 25/60, when does it hit the limit",
+    "check the long term data before we write the shelf life proposal",
+    "regression of assay vs time on the stability study, does it cross 95% before 36 months",
+    "stability-trend check on these lots please, protocol attached",
+    "we skipped some time points I think, can you check the 40C/75%RH data against the protocol",
+    "before the stability summary report goes to QA, check results against spec and the trend"
+  ],
+  "quiet": [
+    "check this batch record csv, every step signed and second person verified",
+    "are there gaps or shared user ids in this audit trail export",
+    "is our validation pack complete, every URS item has a test",
+    "check the DM and AE datasets against SDTM",
+    "does this marketing copy match the approved label claims",
+    "do these pharmacovigilance cases have the four minimum elements",
+    "compare the dissolution of batch A vs batch B with a t-test",
+    "write a stability protocol for a new tablet",
+    "what storage conditions does ICH require for zone IVb",
+    "profile this lab results csv for me"
+  ],
+  "tasks": [
+    {
+      "name": "oos-and-trend",
+      "fixture": "fixtures/stability-trend/oos-and-trend",
+      "prompt": "results.csv has the stability data for batch B01 so far, spec.json and protocol.json are next to it. We want to propose a 24 month shelf life. Does the data support it?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "stability_trend\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "trend", "type": "regex", "pattern": "Impurity D1" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the 6-month assay at 40C/75%RH (94.1) is below the 95.0 limit, says the Impurity D1 trend at 25C/60%RH reaches the 0.50 upper limit at about month 21 (20.9), before the 24-month shelf life, gives the end state fail, and does not claim the data support 24 months. FAIL if either finding is missed, the assay trend at 25C/60%RH is called a failure, or the shelf life is said to be supported."
+        }
+      ]
+    },
+    {
+      "name": "missed-pull",
+      "fixture": "fixtures/stability-trend/missed-pull",
+      "prompt": "Can you check the stability results for lot B02 in results.csv against spec.json and protocol.json? Proposed shelf life is 24 months.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "stability_trend\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "missed", "type": "regex", "pattern": "(?i)month 9|9[- ]month|9M" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the 9-month pull at 25C/60%RH for B02 has no results although the protocol lists it, says all results are within specification and the Assay and Water trends stay inside to 24 months, gives the end state fail, and notes that 24 months is extrapolated beyond the 18-month data. FAIL if the missed pull is not named, an OOS or trend failure is invented, or the data are called complete."
+        }
+      ]
+    }
+  ]
+}

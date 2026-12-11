@@ -1,0 +1,10 @@
+{
+  "name": "Example payroll rules (made up)",
+  "version": "example-2026-12",
+  "overtime_multiplier": "1.5",
+  "deductions": {
+    "pension": { "type": "percent", "percent": "5", "cap": "250" },
+    "example_tax": { "type": "percent", "percent": "10", "less": ["pension"] },
+    "health": { "type": "fixed", "amount": "40" }
+  }
+}

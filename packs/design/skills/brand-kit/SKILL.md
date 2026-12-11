@@ -4,7 +4,7 @@ description: Captures the user's own brand into one brand.json file (colours wit
 license: MIT
 metadata:
   pack: design
-  version: 0.5.0
+  version: 0.6.0
   needs: python3
 ---
 

@@ -1,0 +1,3 @@
+line,parts
+Gross profit,Revenue;-Cost of sales
+Operating profit,Gross profit;-Operating expenses

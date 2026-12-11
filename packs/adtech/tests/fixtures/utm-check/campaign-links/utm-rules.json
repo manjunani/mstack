@@ -1,0 +1,5 @@
+{
+  "utm_source": ["google", "bing", "facebook", "newsletter", "linkedin"],
+  "utm_medium": ["cpc", "email", "social", "display"],
+  "casing": "lower"
+}

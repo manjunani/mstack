@@ -4,7 +4,7 @@ description: Tells what changed on one web page since the last look: saves a nor
 license: MIT
 metadata:
   pack: web
-  version: 0.5.0
+  version: 0.6.0
   needs: python3
 ---
 

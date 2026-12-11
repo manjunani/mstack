@@ -4,7 +4,7 @@ description: Translates a text or a JSON strings file and proves nothing countab
 license: MIT
 metadata:
   pack: writing
-  version: 0.5.0
+  version: 0.6.0
   needs: python3
 ---
 

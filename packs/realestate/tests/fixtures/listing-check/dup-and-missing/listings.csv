@@ -1,0 +1,8 @@
+listing_id,address,city,price,size_sqft,beds,baths,type,photos
+L-101,12 Elm Street,Example City,450000,1500,3,2,house,8
+L-102,48 Birch Road,Example City,480000,1600,3,2,house,10
+L-103,7 Cedar Lane,Example City,465000,1550,3,2.5,house,0
+L-104,90 Maple Avenue,Example City,435000,1450,3,2,house,6
+L-105,12 elm st.,Example City,452000,1500,3,2,house,7
+L-106,3 Oak Court,Example City,470000,1580,4,3,house,9
+L-107,21 Pine Drive,Example City,,1520,3,2,house,5

@@ -1,0 +1,17 @@
+batch,condition,month,attribute,result
+B01,25C/60%RH,0,Assay,100.2
+B01,25C/60%RH,0,Impurity D1,0.10
+B01,25C/60%RH,3,Assay,99.6
+B01,25C/60%RH,3,Impurity D1,0.16
+B01,25C/60%RH,6,Assay,99.1
+B01,25C/60%RH,6,Impurity D1,0.22
+B01,25C/60%RH,9,Assay,98.5
+B01,25C/60%RH,9,Impurity D1,0.27
+B01,25C/60%RH,12,Assay,98.0
+B01,25C/60%RH,12,Impurity D1,0.33
+B01,40C/75%RH,0,Assay,100.2
+B01,40C/75%RH,0,Impurity D1,0.10
+B01,40C/75%RH,3,Assay,97.3
+B01,40C/75%RH,3,Impurity D1,0.31
+B01,40C/75%RH,6,Assay,94.1
+B01,40C/75%RH,6,Impurity D1,0.48

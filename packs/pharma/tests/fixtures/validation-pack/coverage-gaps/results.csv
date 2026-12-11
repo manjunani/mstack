@@ -1,0 +1,5 @@
+test_id,result,executed_by,executed_on,signed_by,signed_on,deviation
+TS-01,Pass,A. Tester,2026-11-03,B. Reviewer,2026-11-05,
+TS-02,Pass,A. Tester,2026-11-03,B. Reviewer,2026-11-05,
+TS-03,Fail,A. Tester,2026-11-04,B. Reviewer,2026-11-05,
+TS-04,Pass,A. Tester,2026-11-04,B. Reviewer,,

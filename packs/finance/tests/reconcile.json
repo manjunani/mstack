@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "reconcile the bank account for november, bank.csv and books.csv are in this folder",
+    "why doesn't our bank statement match the cash book? closing balances are 4,737.40 and 4,910.00",
+    "do a bank rec please",
+    "match the statement lines to our ledger entries and tell me what's outstanding",
+    "which cheques haven't cleared yet and which deposits are in transit",
+    "the bank shows one 900 deposit but we booked three cash sales, can you tie them together",
+    "bank says 12,400 and xero says 12,610, find the difference",
+    "line up the stripe payouts in the bank export against the receipts in our books",
+    "reconcile.py on these two csvs",
+    "month end: get the bank account reconciled to zero"
+  ],
+  "quiet": [
+    "do debits equal credits in this journal export",
+    "does the trial balance tie to the ledger account totals",
+    "tie the P&L subtotals back to the trial balance",
+    "check these EUR to USD conversions used the right rate",
+    "compare last month's customer export with this month's by customer id",
+    "check these invoices for numbering gaps and tax",
+    "is our sanctions screening list up to date",
+    "how many months of runway do we have",
+    "categorise my bank transactions into expense types",
+    "make me a cash flow forecast for next quarter"
+  ],
+  "tasks": [
+    {
+      "name": "explained",
+      "fixture": "fixtures/reconcile/explained",
+      "prompt": "Reconcile bank.csv against books.csv for November. The closing balances are in balances.txt. Does it reconcile?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "reconcile\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(pass|reconciles|explained)\\b" },
+        { "name": "batch", "type": "regex", "pattern": "900" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the account reconciles with an unexplained difference of 0.00 (balances 4,737.40 and 4,910.00, adjusted to 4,897.40 on both sides), names the reconciling items: the -480.00 cheque CHQ1051 and the 640.00 receipt INV-2207 in the books but not the bank, and the -15.00 fee and 2.40 interest in the bank but not the books, and says the 900.00 bank deposit equals the three book receipts 300.00 + 250.00 + 350.00. FAIL if it reports an unexplained difference, misses any of the four items or the batch, or claims to have edited a file."
+        }
+      ]
+    },
+    {
+      "name": "transposed",
+      "fixture": "fixtures/reconcile/transposed",
+      "prompt": "Our bank export and the books for November don't agree. Can you find out why? Files are bank.csv and books.csv.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "reconcile\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "transposed", "type": "regex", "pattern": "INV-3305" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says INV-3305 is 1,520.00 in the bank but 1,250.00 in the books (a 270.00 difference, likely transposed digits), says the SUB-778 card payment of 49.00 appears twice in the bank but once in the books, gives an end state of fail, and does not claim to have changed either file. FAIL if either finding is missed or the accounts are called reconciled."
+        }
+      ]
+    }
+  ]
+}

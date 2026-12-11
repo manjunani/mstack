@@ -1,0 +1,9 @@
+test_id,name,variant,expected,expected_entry
+T01,Dmitar Oskelov,exact,hit,X-101
+T02,Quillfern Shipping Ltd,exact,hit,X-102
+T03,Dmytar Oskeloff,transliterated,hit,X-101
+T04,Khalvard Brennik,transliterated,hit,X-103
+T05,Sorvaya Tradng House,fuzzy,hit,X-104
+T06,Quilfern Shiping,fuzzy,hit,X-102
+T07,Marisol Tenbury,control,miss,
+T08,Brennick Garden Supplies,control,miss,

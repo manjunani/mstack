@@ -1,0 +1,6 @@
+test_id,title,req_ids
+TS-101,Rounding of calculated results,URS-101
+TS-102,OOS flag on a result outside limits,URS-102
+TS-103,Import a file with a corrupt checksum,URS-103
+TS-104,Self-approval is refused,URS-104
+TS-105,Export results to the LIMS,URS-109

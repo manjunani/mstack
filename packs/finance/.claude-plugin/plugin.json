@@ -1,0 +1,17 @@
+{
+  "name": "mstack-finance",
+  "description": "Finance and banking checks: ledgers that balance, two sources reconciled line by line, report totals tied out, currency conversions at the stated rate, and a sanctions screening list tested against a known name set.",
+  "version": "0.6.0",
+  "author": {
+    "name": "manjunani"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/manjunani/mstack",
+  "keywords": [
+    "finance",
+    "accounting",
+    "reconciliation",
+    "fx",
+    "sanctions"
+  ]
+}

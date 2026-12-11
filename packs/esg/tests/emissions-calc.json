@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "recalculate our scope 1 2 and 3 emissions from activity.csv using the factors in factors.json",
+    "do these tCO2e numbers actually add up? the activity data and our factor sheet are in data/",
+    "check our carbon numbers before they go in the sustainability report",
+    "emissions calc on the 2025 activity export please",
+    "our consultant says scope 2 looks way too low, can you recompute it from the electricity MWh and our grid factor",
+    "which rows in the GHG inventory have no emission factor or a factor in the wrong unit",
+    "convert the diesel gallons and gas therms and work out the CO2e per scope and category",
+    "verify the reported scope totals in totals.csv against the activity data and factors",
+    "sum our emissions by scope and by scope 3 category from this activity file",
+    "sanity check the carbon footprint maths, I think someone mixed up kWh and MWh"
+  ],
+  "quiet": [
+    "is every ESG metric in the report filled in for each site and year, with owner and source",
+    "check our ESG data file against the disclosure checklist and flag big year on year jumps",
+    "which sites are missing water and waste figures for 2025",
+    "check this csv: id must be unique and quantity not null",
+    "what is the correct emission factor for UK grid electricity in 2025",
+    "write our sustainability report narrative for the annual report",
+    "how much did we spend on AWS last month by service",
+    "check this Excel model for broken formulas",
+    "what changed between last year's ESG export and this year's",
+    "how many months of runway do we have left"
+  ],
+  "tasks": [
+    {
+      "name": "unit-mix",
+      "fixture": "fixtures/emissions-calc/unit-mix",
+      "prompt": "activity.csv is our 2025 activity data and factors.json holds the factors we picked. Can you work out scope 1, 2 and 3 totals and tell me if anything is off?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "emissions_calc\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "mismatch", "type": "regex", "pattern": "A4" },
+        { "name": "missing", "type": "regex", "pattern": "A5" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says row A4 (natural gas in m3) cannot use the per-kWh natural-gas factor because the units are of different kinds, says row A5 (refrigerant-r410a) has no factor in the file, reports scope 2 as 48.000 tCO2e and scope 3 as 16.000 tCO2e, says scope 1 (20.221 tCO2e) and the overall total (84.221 tCO2e) are incomplete because those two rows are left out, and states the end state fail. FAIL if it invents a factor for A4 or A5, presents 84.221 as the complete inventory, or calls the data fine."
+        }
+      ]
+    },
+    {
+      "name": "stated-check",
+      "fixture": "fixtures/emissions-calc/stated-check",
+      "prompt": "The stated_tco2e column in activity.csv is what went into our draft report. Factors are in factors.json. Are the figures right?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "emissions_calc\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "b3", "type": "regex", "pattern": "B3" },
+        { "name": "b4", "type": "regex", "pattern": "B4" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names B3 (stated 0.020 tCO2e, recomputed 20.000 tCO2e: 50 MWh treated as kWh) and B4 (stated 1.500 tCO2e, recomputed 2.414 tCO2e: 10000 passenger-miles treated as km) as wrong, says B1, B2 and B5 match, gives recomputed totals of scope 1 10.400, scope 2 20.000, scope 3 6.414 and all scopes 36.814 tCO2e, states the end state fail, and does not claim the figures are assured. FAIL if it misses B3 or B4, flags B1, B2 or B5 as wrong, or edits the activity file."
+        }
+      ]
+    }
+  ]
+}

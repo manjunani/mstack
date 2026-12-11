@@ -1,0 +1,13 @@
+entry_id,date,account,description,debit,credit
+JE-1001,2026-11-02,1000,Owner capital paid in,10000.00,
+JE-1001,2026-11-02,3000,Owner capital paid in,,10000.00
+JE-1002,2026-11-05,5100,Office rent November,1200.00,
+JE-1002,2026-11-05,1000,Office rent November,,1200.00
+JE-1003,2026-11-09,1200,Invoice 0042 to Example Client Ltd,2500.00,
+JE-1003,2026-11-09,4000,Invoice 0042 to Example Client Ltd,,2450.00
+JE-1004,2026-11-12,5200,Software subscription,89.00,
+JE-1004,2026-11-12,2000,Software subscription,,89.00
+JE-1005,2026-11-18,6999,Team lunch,140.00,
+JE-1005,2026-11-18,1000,Team lunch,,140.00
+JE-1006,2026-11-25,1000,Payment received invoice 0042,2500.00,
+JE-1006,2026-11-25,1200,Payment received invoice 0042,,2500.00

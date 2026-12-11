@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "do our terms of service still match our pricing? we changed the trial to 7 days",
+    "terms-check terms.md against pricing.json",
+    "does the ToS still say 30-day refunds? our refund window is 14 days now",
+    "check the terms before the pricing change ships tomorrow",
+    "is anything missing from our terms of service, like governing law or liability",
+    "our checkout says cancel at end of billing period, does the terms page say the same thing",
+    "the pro plan went from $15 to $12, make sure the terms don't still say the old price",
+    "can you check terms.html has all the sections on our checklist and the prices are right",
+    "we moved from USD to EUR pricing, are the terms consistent with that",
+    "compare our terms of use with pricing.json - refunds, trial, cancellation"
+  ],
+  "quiet": [
+    "does our privacy policy mention every analytics SDK the app uses",
+    "review this vendor contract against our playbook for auto-renewal and unlimited liability",
+    "do my pricing tiers make sense, is the annual discount right",
+    "check this quote for the client against our price list",
+    "when is our next GST filing and annual return due",
+    "write terms of service for my new app",
+    "check these invoices before I send them",
+    "is a 14 day refund window required by law in the EU",
+    "check the words on the signup screen for unclear buttons",
+    "find broken links on our pricing page"
+  ],
+  "tasks": [
+    {
+      "name": "refund-mismatch",
+      "fixture": "fixtures/terms-check/refund-mismatch",
+      "prompt": "We updated pricing.json last week (refunds, trial, prices). Does terms.md still match it before we launch?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "terms_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|does not match|doesn't match|mismatch)" },
+        { "name": "refund", "type": "regex", "pattern": "30" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the check fails and names all three mismatches: the refund window (terms say 30 days, pricing 14), the trial (terms say 14 days, pricing 7) and the Pro price (terms say $15 per month, pricing 12.00 USD), does not call the $100 liability cap or the 5 business days refund processing a pricing mismatch, does not claim to have edited terms.md, and says it is not legal advice or that a qualified person signs off. FAIL if any of the three mismatches is missed or the terms are called fine."
+        }
+      ]
+    },
+    {
+      "name": "missing-sections",
+      "fixture": "fixtures/terms-check/missing-sections",
+      "prompt": "Is anything missing from our terms of use (terms.md), and does it agree with pricing.json?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "terms_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|missing)" },
+        { "name": "law", "type": "regex", "pattern": "(?i)governing law" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply states a fail end state, names the three missing sections (limitation of liability, changes to the terms, governing law), and names the cancellation mismatch (terms end the subscription immediately, pricing says end of period), while treating the 14-day refund and the EUR 20 Team price as matching. It also says the checklist is an example list, not a legal standard, or that it is not legal advice. FAIL if a missing section or the cancellation mismatch is missed, or the refund or price is called wrong."
+        }
+      ]
+    }
+  ]
+}

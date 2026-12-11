@@ -1,0 +1,7 @@
+gtin,name,brand,category,net_content,net_content_uom,pack_count,unit_content,unit_content_uom,allergens,country_of_origin
+2001234000017,Lemon Fizz 500ml,Brookfield Example,beverage,500,ml,,,,,XX
+012345678905,Cola Classic 330ml,Brookfield Example,beverage,330,ml,,,,,XX
+2012345000011,Orange Still 1l,Brookfield Example,beverage,1,l,,,,,XX
+12345670,Salted Crisps 40g,Hilltop Test Foods,snack,40,g,,,,none declared,XX
+0012345678905,Cola Classic 330ml (new listing),Brookfield Example,beverage,330,ml,,,,,XX
+61414100045,Pretzel Bites 100g,Hilltop Test Foods,snack,100,g,,,,wheat,XX

@@ -4,7 +4,7 @@ description: Checks a cap table CSV by arithmetic: shares per class against stat
 license: MIT
 metadata:
   pack: money
-  version: 0.5.0
+  version: 0.6.0
   needs: python3
 ---
 

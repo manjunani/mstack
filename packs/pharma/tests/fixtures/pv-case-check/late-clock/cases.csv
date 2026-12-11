@@ -1,0 +1,6 @@
+case_id,patient_initials,age,sex,reporter_type,reporter_country,suspect_product,adverse_event,exposure_date,onset_date,receipt_date,submitted_date,serious,expected
+PV-0101,KL,58,F,Physician,US,Testorin 5 mg,Hepatic failure,2026-10-20,2026-10-28,2026-11-02,2026-11-14,Y,N
+PV-0102,MN,66,M,Physician,US,Testorin 5 mg,Stevens-Johnson syndrome,2026-10-15,2026-10-30,2026-11-03,2026-11-22,Y,N
+PV-0103,OP,45,F,Pharmacist,GB,Testorin 5 mg,Syncope,2026-10-18,2026-10-29,2026-11-04,2026-11-10,,N
+PV-0104,QR,33,M,Consumer,CA,Testorin 5 mg,Fatigue,2026-10-10,2026-10-22,2026-11-01,2026-12-01,N,Y
+PV-0105,ST,70,F,Nurse,US,Testorin 10 mg,Hypotension,2026-10-12,2026-10-25,2026-11-05,2026-12-05,Y,Y

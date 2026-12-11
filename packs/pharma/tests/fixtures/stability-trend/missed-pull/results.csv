@@ -1,0 +1,17 @@
+batch,condition,month,attribute,result
+B02,25C/60%RH,0,Assay,100.1
+B02,25C/60%RH,0,Water,1.20
+B02,25C/60%RH,3,Assay,99.9
+B02,25C/60%RH,3,Water,1.25
+B02,25C/60%RH,6,Assay,100.0
+B02,25C/60%RH,6,Water,1.22
+B02,25C/60%RH,12,Assay,99.8
+B02,25C/60%RH,12,Water,1.30
+B02,25C/60%RH,18,Assay,99.7
+B02,25C/60%RH,18,Water,1.28
+B02,40C/75%RH,0,Assay,100.1
+B02,40C/75%RH,0,Water,1.20
+B02,40C/75%RH,3,Assay,99.2
+B02,40C/75%RH,3,Water,1.45
+B02,40C/75%RH,6,Assay,98.6
+B02,40C/75%RH,6,Water,1.60

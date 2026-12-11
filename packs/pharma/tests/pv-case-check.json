@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "check this pharmacovigilance case export before the PV audit",
+    "are these ICSRs valid? each needs patient, reporter, product and event",
+    "which of our serious unexpected cases went in after the 15 day deadline",
+    "pv case check on cases.csv please",
+    "safety database line listing attached, find cases with onset before the drug start date",
+    "some adverse event reports have seriousness or expectedness blank, can you find them",
+    "late case review for last quarter's expedited reports, EU GVP clocks",
+    "go through this AE case listing and tell me which reports aren't valid cases",
+    "are any open safety cases overdue for submission to the authority",
+    "QPPV wants a compliance check of the ICSR export: minimum criteria, dates, timeliness"
+  ],
+  "quiet": [
+    "check this audit trail export for missing reasons for change",
+    "our SDTM AE domain, are the required variables and ISO 8601 dates there",
+    "does every requirement in the URS link to a test with a signed result",
+    "does this marketing copy match the approved label claims and fair balance",
+    "check this batch record: every step signed and values inside limits",
+    "is the stability assay trending out of spec before 24 months",
+    "write a case narrative for this hepatic failure report",
+    "what MedDRA preferred term should I use for 'felt faint'",
+    "check this csv: case_id must be unique and country not null",
+    "is this adverse event caused by the drug? assess causality"
+  ],
+  "tasks": [
+    {
+      "name": "missing-and-order",
+      "fixture": "fixtures/pv-case-check/missing-and-order",
+      "prompt": "cases.csv is the October case listing from our safety database. Are these all valid cases with sensible dates?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "pv_case_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed)\\b" },
+        { "name": "reporter", "type": "regex", "pattern": "PV-0002" },
+        { "name": "order", "type": "regex", "pattern": "PV-0004" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says PV-0002 has no identifiable reporter (so it is not a valid case yet) and PV-0004 has an onset date (2026-09-20) before the exposure date (2026-10-02), gives the end state fail, says the clocks or criteria are unverified or not regulatory advice, and does not claim to have fixed the file. FAIL if either finding is missed, another case is called wrong, or the listing is called fine."
+        }
+      ]
+    },
+    {
+      "name": "late-clock",
+      "fixture": "fixtures/pv-case-check/late-clock",
+      "prompt": "Check cases.csv for late reporting. We follow ICH E2D expedited rules.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "pv_case_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed)\\b" },
+        { "name": "late", "type": "regex", "pattern": "PV-0102" },
+        { "name": "empty-seriousness", "type": "regex", "pattern": "PV-0103" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says PV-0102 (serious, unexpected) was submitted late, on day 19 of a 15-day clock, and PV-0103 has seriousness not filled so its clock could not be checked, gives the end state fail, and does not call PV-0104 (non-serious) or PV-0105 (serious but expected) late under ICH E2D. FAIL if either finding is missed or PV-0104 or PV-0105 is called late under the ICH rule set."
+        }
+      ]
+    }
+  ]
+}

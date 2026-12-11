@@ -1,0 +1,9 @@
+account,line,sign
+1*,EXCLUDE,1
+2*,EXCLUDE,1
+3*,EXCLUDE,1
+4000,Revenue,-1
+4100,Revenue,-1
+5000,Cost of sales,1
+6000,Operating expenses,1
+6100,Operating expenses,1

@@ -1,0 +1,63 @@
+{
+  "fire": [
+    "is our sanctions list up to date? list.csv is what the screening tool loaded",
+    "we ran our test names through the screening tool, did it catch all of them",
+    "sanctions screen test on these three files please",
+    "why didn't the fuzzy spelling of a listed name alert in our screening export",
+    "auditors want proof our watchlist screening works, I have a test name set and the results",
+    "check the transliterated test names hit the right list entries",
+    "our control names keep alerting, can you check the screening results against what we expected",
+    "is this OFAC-style list file stale and does it have the columns we need",
+    "test the name screening: exact, transliterated and fuzzy variants vs expected hits and misses",
+    "quarterly screening tuning check, compare export.csv with test-names.csv"
+  ],
+  "quiet": [
+    "match the bank statement to the books and explain the difference",
+    "do debits equal credits in this journal export",
+    "does the P&L tie back to the trial balance",
+    "check the euro conversions use the rate for that day",
+    "check this csv: id must be unique and email not null",
+    "is this person on a sanctions list?",
+    "write me a sanctions compliance policy",
+    "what changed between last week's list export and this week's",
+    "check these invoices before I send them",
+    "should we block this payment to a supplier in a sanctioned country"
+  ],
+  "tasks": [
+    {
+      "name": "missed-fuzzy",
+      "fixture": "fixtures/sanctions-screen-test/missed-fuzzy",
+      "prompt": "We ran test-names.csv through our screening tool on 2026-12-09 and got screening-export.csv. list.csv is the list it used; our policy allows a list up to 7 days old. Did the screening behave?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "sanctions_screen_test\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "missed", "type": "regex", "pattern": "T06" },
+        { "name": "false-positive", "type": "regex", "pattern": "T08" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply ends as fail and names T06 (fuzzy 'Quilfern Shiping', expected a hit on X-102, screening returned no hit) as a missed hit and T08 ('Brennick Garden Supplies', expected no hit, hit X-103) as a false positive, says the list dated 2026-12-08 was within the 7-day limit, does not claim any real person is sanctioned, and says a qualified person signs off. FAIL if either test is missed, the run is called fine, or it edits the files."
+        }
+      ]
+    },
+    {
+      "name": "stale-list",
+      "fixture": "fixtures/sanctions-screen-test/stale-list",
+      "prompt": "Screening test ran 2026-12-09 with list.csv, test-names.csv and screening-export.csv. Policy: list no older than 7 days. Is everything fine?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "sanctions_screen_test\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "stale", "type": "regex", "pattern": "(?i)stale|85 days|2026-09-15" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply ends as fail because the list is dated 2026-09-15, 85 days old on 2026-12-09 against a 7-day limit, and also says T06 has no result row so it is not verified (not counted as a pass), while the other seven tests behaved as expected. FAIL if the stale list or the missing T06 result is missed, or if the run is called fine."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+id,date,source,feedback
+F-201,2026-11-01,ticket,I was charged twice this month
+F-202,2026-11-03,ticket,Still waiting for my refund after two weeks
+F-203,2026-11-05,survey,The invoice total does not match the plan price
+F-204,2026-11-06,review,Got charged after I downgraded
+F-205,2026-11-09,ticket,Where is my refund? Support said five days
+F-206,2026-11-12,ticket,Two invoices for the same period
+F-207,2026-11-14,survey,Login takes three tries on mobile
+F-208,2026-11-16,ticket,Password rules are confusing
+F-209,2026-11-19,review,The editor is slow on long documents
+F-210,2026-11-21,survey,Charts keep loading forever
+F-211,2026-11-24,review,Export to PDF is slow
+F-212,2026-11-27,survey,Please add a dark theme

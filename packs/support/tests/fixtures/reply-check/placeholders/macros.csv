@@ -1,0 +1,37 @@
+name,body
+Password reset,"Hi [CUSTOMER NAME],
+
+Use the Forgot password link on the sign-in page and we will email you a reset link.
+
+Best,
+The Support Team"
+Order status,"Hi {{ticket.requester.first_name}},
+
+Your order {{order_id}} is being packed and ships from our warehouse within 3 business days.
+
+Best,
+The Support Team"
+Refund approved,"Hi {{ticket.requester.first_name}},
+
+Your refund of XXX has been approved and reaches your card within 10 days.
+
+Best,
+The Support Team"
+Express upgrade,"Hi {{ticket.requester.first_name}},
+
+We have upgraded your order to express, so it will be delivered tomorrow.
+
+Best,
+The Support Team"
+Ticket received,"Hi {{ticket.requester.first_name}},
+
+Thanks for writing in. Your ticket number is {{ticket.id}} and a member of the team will reply soon.
+
+Best,
+The Support Team"
+Cancel subscription,"Hi {{ticket.requester.first_name}},
+
+You can cancel any time from Settings, then Billing. Your plan stays active until the end of the period you paid for.
+
+Best,
+The Support Team"

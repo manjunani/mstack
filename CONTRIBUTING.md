@@ -29,6 +29,7 @@ Thank you for helping. mstack stays useful only if every skill does one job, run
    ```
    python3 tools/validate.py --strict
    python3 tools/build_map.py
+   python3 tools/build_site.py
    python3 tools/release_check.py
    claude plugin validate . --strict
    ```

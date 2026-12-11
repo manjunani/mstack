@@ -1,0 +1,9 @@
+date,grant_id,budget_line,amount,description
+2026-02-28,GR-101,Salaries,19500.00,Program coordinator Jan-Feb
+2026-06-30,GR-101,Salaries,19500.00,Program coordinator Mar-Jun
+2026-03-14,GR-101,Travel,2600.00,Site visits spring
+2026-09-09,GR-101,Travel,3600.00,Regional training trip
+2026-04-02,GR-101,Supplies,1400.00,Workshop kits
+2026-08-20,GR-101,Supplies,1500.00,Printed guides
+2027-01-15,GR-101,Supplies,250.00,Late order of folders
+2026-12-15,GR-101,Indirect,4800.00,Indirect cost allocation

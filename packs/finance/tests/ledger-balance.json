@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "do all my journal entries balance? journal.csv is the GL export for November",
+    "the trial balance is out by 100 and I can't find where, can you check it against the ledger",
+    "ledger-balance on gl_lines.csv with the chart of accounts in coa.csv",
+    "check the general ledger before month end close: debits = credits on every JE?",
+    "did anyone post into September after we locked it? lock date is 30 Sep",
+    "some journal lines use account codes that aren't in our chart of accounts, find them",
+    "tie the TB to the ledger account totals please",
+    "audit prep: verify every entry in this journal export is balanced and nothing hits a closed period",
+    "is our trial balance consistent with the journal lines, account by account",
+    "find unbalanced journal entries in this export"
+  ],
+  "quiet": [
+    "match the bank statement to the books and show unmatched items",
+    "reconcile our Stripe payouts against the cash account",
+    "does the P&L in report.md tie back to the trial balance",
+    "check the subtotals and cross-footing in this balance sheet csv",
+    "were the EUR to USD conversions in this file done at the right rate",
+    "test our sanctions list file and screening results with a set of names",
+    "check these invoices for numbering gaps and tax maths",
+    "draft the journal entry for prepaid insurance",
+    "how many months of runway do we have",
+    "check this csv: id must be unique and amount not null"
+  ],
+  "tasks": [
+    {
+      "name": "unbalanced-entries",
+      "fixture": "fixtures/ledger-balance/unbalanced-entries",
+      "prompt": "journal.csv is November's journal and accounts.csv is our chart of accounts. Do all the entries balance, and is anything posted to an account we don't have? I don't have a trial balance or lock date for this one, just those two checks.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "ledger_balance\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "unbalanced", "type": "regex", "pattern": "JE-1003" },
+        { "name": "unknown", "type": "regex", "pattern": "6999" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says JE-1003 does not balance (debits 2,500.00 vs credits 2,450.00, off by 50.00), says account 6999 used by JE-1005 is not in the chart of accounts, gives the end state fail, and does not claim the trial balance or closed periods were checked. FAIL if either finding is missed, the journal is called fine, or the reply says it changed the file."
+        }
+      ]
+    },
+    {
+      "name": "tb-and-closed",
+      "fixture": "fixtures/ledger-balance/tb-and-closed",
+      "prompt": "Before I sign off October: journal.csv, accounts.csv and trial_balance.csv are in this folder. Books are locked through 30 September 2026. Does everything tie?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "ledger_balance\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "closed", "type": "regex", "pattern": "JE-2004" },
+        { "name": "tb-account", "type": "regex", "pattern": "1200" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says JE-2004 (dated 2026-09-28) was posted into the closed period, says account 1200 on the trial balance shows 3,600.00 while the ledger nets to 3,500.00 (off by 100.00), notes the trial balance's own debits 12,600.00 and credits 12,500.00 differ by 100.00, and gives the end state fail. FAIL if any of these is missed, if a balanced entry is called unbalanced, or if the books are called ready to sign off."
+        }
+      ]
+    }
+  ]
+}

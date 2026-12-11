@@ -1,0 +1,63 @@
+{
+  "fire": [
+    "which of these tickets broke our SLA? export is tickets.csv",
+    "triage this zendesk export for me, type and urgency per ticket",
+    "ticket triage on tickets.json please",
+    "our first response target is 4 hours for high priority, did we miss any last week",
+    "who keeps coming back with the same problem? here's the helpdesk export",
+    "sort the support backlog before monday's review, flag anything overdue",
+    "are any urgent outage tickets sitting at low priority",
+    "how many tickets went past resolution time this month",
+    "check the freshdesk csv for sla breaches and repeat customers",
+    "tag these support tickets as billing, bug, login etc and tell me which ones are late"
+  ],
+  "quiet": [
+    "group this survey feedback into themes with quotes",
+    "what are customers complaining about most in our app store reviews this quarter compared to last",
+    "check our saved replies for unfilled placeholders",
+    "does this macro promise a refund longer than our policy allows",
+    "do the help articles still match the button names in the app",
+    "check the help center markdown for broken internal links",
+    "write a reply to this angry customer",
+    "check this csv: id must be unique and email not null",
+    "narrow this server log to the first error",
+    "set up SLA policies in zendesk for us"
+  ],
+  "tasks": [
+    {
+      "name": "sla-breaches",
+      "fixture": "fixtures/ticket-triage/sla-breaches",
+      "prompt": "tickets.csv is last week's helpdesk export. Our SLA: urgent first reply within 1h and resolved in 8h, high 4h/24h, normal 8h/72h, low 24h/120h. Did we break it anywhere, and is anything filed at the wrong priority?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "ticket_triage\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "first-reply", "type": "regex", "pattern": "T-102" },
+        { "name": "resolution", "type": "regex", "pattern": "T-105" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names T-102 (high priority, first reply after 6 hours against 4), T-105 (normal, resolved after 96 hours against 72) and T-107 (low priority although the text says production is down for all users) as problems, gives the end state fail, says the clock is calendar hours, and does not claim the open tickets T-106 or T-108 breached. FAIL if any of the three is missed, another ticket is called a breach, or the export is called fine."
+        }
+      ]
+    },
+    {
+      "name": "repeats",
+      "fixture": "fixtures/ticket-triage/repeats",
+      "prompt": "Here's November's tickets.json. Which customers or problems keep coming back, and are we inside our response targets?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "ticket_triage\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)not verified" },
+        { "name": "repeat-customer", "type": "regex", "pattern": "northpier" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says accounts@northpier.example.com raised 3 billing tickets (S-1, S-2, S-5), that 'Password reset link expired' came up 3 times (S-3, S-4, S-6) from different people, that S-7's priority p5 has no SLA target so its SLA was not measured, gives the end state not verified (not pass), and says the SLA targets used were the shipped example values unless the user gives their own. FAIL if either repeat is missed, S-7 is counted as within target, or the result is called a pass."
+        }
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@ description: Finds every number, superlative ("fastest", "best", "only", "first"
 license: MIT
 metadata:
   pack: growth
-  version: 0.5.0
+  version: 0.6.0
   needs: python3; network only with --fetch, to the evidence addresses given
 ---
 

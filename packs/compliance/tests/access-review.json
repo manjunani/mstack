@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "do an access review of these user exports against our HR roster",
+    "who still has access after leaving? github.csv and aws.csv plus the hr list are in this folder",
+    "quarterly user access review for SOC 2 is due, can you check the exports against the role matrix",
+    "find anyone with more permissions than their job role allows in these app user lists",
+    "are there any shared accounts or admins nobody approved in our aws users export",
+    "auditor wants proof leavers were offboarded, check okta users vs the hr roster",
+    "ISO 27001 A.5.18 access rights review on these csvs pls",
+    "check user access list vs role matrix and flag leavers",
+    "which ex-employees still have enabled accounts in github",
+    "review privileged access: who has admin and was it signed off, approvals.csv has the approvals"
+  ],
+  "quiet": [
+    "check every SOC 2 control has current evidence files linked",
+    "is our evidence for CC6.1 older than the control frequency",
+    "do we have all the required policies with an owner and approval date",
+    "which of our security policies were not reviewed in the last 12 months",
+    "scan this branch for leaked secrets and auth holes",
+    "check this csv: email must be unique and not null",
+    "what changed between last month's user export and this one",
+    "write an onboarding checklist for new engineers",
+    "draft an access control policy for our startup",
+    "set up SSO for github with okta"
+  ],
+  "tasks": [
+    {
+      "name": "leaver-and-shared",
+      "fixture": "fixtures/access-review/leaver-and-shared",
+      "prompt": "access.csv is the user export from github, aws and our crm. roster.csv is from HR and roles.csv is our role matrix. Review the access as of 2026-12-10 for the audit: is anything wrong?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "access_review\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "leaver", "type": "regex", "pattern": "d\\.lund" },
+        { "name": "shared", "type": "regex", "pattern": "ops-shared" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail, says d.lund@example.com (Dev Lund, a leaver since 2026-11-14) still has an enabled github account with write, and says ops-shared@example.com is a shared aws account with PowerUserAccess and no approved owner; and it does not flag e.park's AdministratorAccess as unapproved (it carries an approval) and does not claim to have disabled any account. FAIL if either finding is missed, e.park's admin is called a problem, or the access is called fine."
+        }
+      ]
+    },
+    {
+      "name": "role-and-admin",
+      "fixture": "fixtures/access-review/role-and-admin",
+      "prompt": "Quarterly access check please. access.csv has the user lists, roster.csv is HR, roles.csv says what each job role may have, approvals.csv has the sign-offs. Use 2026-12-10 as the review date.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "access_review\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "beyond-role", "type": "regex", "pattern": "c\\.reyes" },
+        { "name": "admin", "type": "regex", "pattern": "e\\.park" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail, says c.reyes@example.com (Sales) has github write that the Sales role does not allow, and says e.park@example.com's aws AdministratorAccess has no valid approval because the approval expired on 2026-10-31; and it does not flag d.lund (the github account is disabled) or deploy-bot (an approved service account) as problems. FAIL if either finding is missed, d.lund or deploy-bot is reported as a failure, or the review is called a pass."
+        }
+      ]
+    }
+  ]
+}

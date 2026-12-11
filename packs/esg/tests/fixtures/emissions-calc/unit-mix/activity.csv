@@ -1,0 +1,8 @@
+id,site,period,scope,category,activity,quantity,unit
+A1,Plant North,2025,1,Stationary combustion,natural-gas,50000,kWh
+A2,Plant North,2025,1,Mobile combustion,diesel,1000,gal_us
+A3,Plant North,2025,2,Purchased electricity,grid-electricity,120,MWh
+A4,Head Office,2025,1,Stationary combustion,natural-gas,800,m3
+A5,Head Office,2025,1,Fugitive emissions,refrigerant-r410a,12,kg
+A6,Head Office,2025,3,6,business-travel-air,40000,pkm
+A7,Head Office,2025,3,1,purchased-goods-spend,20000,USD

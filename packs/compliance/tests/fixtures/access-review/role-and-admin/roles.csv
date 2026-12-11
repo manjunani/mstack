@@ -1,0 +1,7 @@
+job_role,system,entitlement
+Engineer,github,write
+Engineer,aws,ReadOnlyAccess;DeveloperAccess
+Sales,crm,user
+IT Admin,github,admin
+IT Admin,aws,AdministratorAccess
+IT Admin,crm,admin

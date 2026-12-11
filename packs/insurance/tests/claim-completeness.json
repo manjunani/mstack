@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "are these claims complete? claims.csv",
+    "which claims are missing a police report or the repair estimate",
+    "is the loss date inside the policy period on every claim in this export",
+    "claim-completeness on claims.json please",
+    "check the dates on our claims: policy start, loss, report, payment should be in that order",
+    "before this claims file goes to the reinsurer, find anything missing per claim type",
+    "our auditor wants every motor claim to have claim form, police report and repair estimate, can you check",
+    "some claims were paid before they were reported?? find them",
+    "here's my claims checklist json and the claims csv, which ones are incomplete",
+    "check the travel medical claims have medical reports and receipts and no loss after the cover ended"
+  ],
+  "quiet": [
+    "do the premiums from the rating engine match our test cases",
+    "check our age bands in the rate table for gaps or overlaps",
+    "does every region and cover combination in the rules table return exactly one rule",
+    "regression test the new rates against expected.csv",
+    "check this csv: id must be unique and email not null",
+    "what changed between last month's claims export and this one",
+    "should we pay this water damage claim?",
+    "explain how a loss ratio is calculated",
+    "check these invoices for numbering gaps and tax maths",
+    "write a claim form template for home insurance"
+  ],
+  "tasks": [
+    {
+      "name": "missing-docs",
+      "fixture": "fixtures/claim-completeness/missing-docs",
+      "prompt": "claims.csv is this month's claims export. Use the standard checklist. Is every claim complete before it goes to the auditor? Today is 2026-12-10.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "claim_completeness\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|not verified|blocked)\\b" },
+        { "name": "police-report", "type": "regex", "pattern": "CLM-1002" },
+        { "name": "report-date", "type": "regex", "pattern": "CLM-1004" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says CLM-1002 is missing the police report, CLM-1004 has no report date, CLM-1001 and CLM-1003 are complete, gives the end state fail, and says the checklist used was a made-up example (or asks for the user's own). FAIL if either problem is missed, the export is called complete, or the reply claims to have fixed the file."
+        }
+      ]
+    },
+    {
+      "name": "date-order",
+      "fixture": "fixtures/claim-completeness/date-order",
+      "prompt": "Can you check the dates on the claims in claims.csv? Loss should be inside cover and nothing reported before the loss or paid before it was reported. As of 2026-12-10.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "claim_completeness\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed)\\b" },
+        { "name": "outside-cover", "type": "regex", "pattern": "CLM-2002" },
+        { "name": "pet-vet", "type": "regex", "pattern": "CLM-2005" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names CLM-2002 (loss 2026-06-14 after the policy ended 2026-05-31), CLM-2003 (reported 2026-04-18, before the loss on 2026-04-20) and CLM-2004 (paid 2026-08-05, before the report on 2026-08-12) as failures, says CLM-2005's claim type pet-vet is not in the checklist so it is not verified rather than fine, treats CLM-2001 as fine, and gives the end state fail. FAIL if any of the three date problems is missed or CLM-2005 is called complete."
+        }
+      ]
+    }
+  ]
+}

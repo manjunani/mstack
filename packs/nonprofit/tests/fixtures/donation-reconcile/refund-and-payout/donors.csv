@@ -1,0 +1,6 @@
+gift_id,date,donor_id,amount,method,processor_ref,receipt_id,status,currency
+G-2001,2026-11-01,D-101,120.00,card,ch_2001,,completed,USD
+G-2002,2026-11-02,D-102,250.00,card,ch_2002,R-6001,completed,USD
+G-2003,2026-11-04,D-103,60.00,card,ch_2003,,completed,USD
+G-2004,2026-11-09,D-104,80.00,card,ch_2004,,completed,USD
+G-2005,2026-11-28,D-105,400.00,card,ch_2005,R-6002,completed,USD

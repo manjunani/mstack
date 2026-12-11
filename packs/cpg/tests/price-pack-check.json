@@ -1,0 +1,63 @@
+{
+  "fire": [
+    "is the bigger pack actually cheaper per 100g in this price list?",
+    "check my price ladder across pack sizes before we send it to the retailers",
+    "any price-pack inversions in prices.csv",
+    "price pack check on the new cereal range please",
+    "our 1kg costs more per gram than the 500g somewhere, can you find which ones",
+    "same sku seems to have two prices on the online channel, check the whole list",
+    "are the gaps between our small medium and large packs sensible, we want 5 to 30% saving per unit",
+    "run a unit price check across grocery and convenience for the drinks range",
+    "before the price increase goes live, make sure no family has a bigger pack dearer per litre",
+    "how far apart is each sku priced between channels? flag anything over 15%"
+  ],
+  "quiet": [
+    "do my saas pricing tiers make sense, starter vs pro vs team",
+    "check the GTIN check digits in our product feed",
+    "recompute the calories on this nutrition panel",
+    "reconcile trade promotion spend against customer deductions for Q3",
+    "score last quarter's demand forecast against actuals",
+    "can we say 'low fat' on this yoghurt pack",
+    "does the shelf plan fit the fixture width",
+    "check this invoice csv for wrong totals",
+    "what's our gross margin and CAC payback",
+    "write me a pricing strategy for launching a new snack bar"
+  ],
+  "tasks": [
+    {
+      "name": "inversion",
+      "fixture": "fixtures/price-pack-check/inversion",
+      "prompt": "prices.csv is our cereal and water price list for grocery and online. Is the bigger pack always better value per unit?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "price_pack_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "inverted-sku", "type": "regex", "pattern": "OC-1000" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says OC-1000 (1 kg Oat Crunch in grocery, 0.98 per 100 g) costs more per unit than OC-500 (0.90 per 100 g), gives fail as the end state, and does not report problems with Sparkle Water or the online channel. FAIL if the inversion is missed, the list is called fine, or the reply claims to have changed the file."
+        }
+      ]
+    },
+    {
+      "name": "channel-and-gap",
+      "fixture": "fixtures/price-pack-check/channel-and-gap",
+      "prompt": "Check prices.csv: one price per SKU per channel, and the per-unit saving between pack sizes should be between 3% and 35%.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "price_pack_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "two-prices", "type": "regex", "pattern": "TL-80" },
+        { "name": "wide-gap", "type": "regex", "pattern": "SW-2000" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names TL-80 as priced two ways in the online channel (5.49 and 5.99) and SW-2000 as saving 40% per unit on SW-500 online, over the 35% ceiling, and gives fail as the end state. FAIL if either finding is missed, if the Tea Leaf grocery ladder is called a problem, or if the reply picks one of the TL-80 prices as correct without asking."
+        }
+      ]
+    }
+  ]
+}

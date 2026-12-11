@@ -1,0 +1,17 @@
+{
+  "name": "mstack-energy",
+  "description": "Energy and utilities checks: meter data gaps, spikes and duplicates, and tariff calculations against expected bills.",
+  "version": "0.6.0",
+  "author": {
+    "name": "manjunani"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/manjunani/mstack",
+  "keywords": [
+    "energy",
+    "utilities",
+    "meter-data",
+    "tariffs",
+    "billing"
+  ]
+}

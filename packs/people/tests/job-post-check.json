@@ -1,0 +1,61 @@
+{
+  "fire": [
+    "is this job ad ready to publish? backend-engineer.md",
+    "does our posting for the Denver role need a salary range",
+    "check the job description for biased wording, age or gender stuff",
+    "job post check on the posts folder before we put them on the careers page",
+    "we're hiring a data analyst in NYC, can you review the listing for pay transparency",
+    "our recruiter wrote this JD, are requirements and nice-to-haves split properly?",
+    "scan these job listings for words like rockstar or young",
+    "the job ad has no location or remote/hybrid line i think, can you check",
+    "go through every vacancy text in hiring/ and tell me what would fail",
+    "before the role goes live: salary range, location, work mode, inclusive language"
+  ],
+  "quiet": [
+    "check that every interview question in our kit maps to a skill and has a rubric",
+    "does this offer letter match the approved salary band for an L4 in Berlin",
+    "is the new hire's onboarding checklist complete for day one",
+    "is this LinkedIn post announcing our open role under the character limit",
+    "proofread this job description for typos and grammar",
+    "write me a job description for a senior frontend engineer",
+    "what's the market salary for a data analyst in Leeds",
+    "check the equity in this offer against our grant guideline",
+    "are the error messages in our careers app confusing",
+    "check this csv of applicants: email not null and id unique"
+  ],
+  "tasks": [
+    {
+      "name": "denver-post",
+      "fixture": "fixtures/job-post-check/denver-post",
+      "prompt": "backend-engineer.md is our new job ad for the Denver office. Is it ready to publish?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "job_post_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the post fails and names all three problems: no pay range although Denver, CO (Colorado) is on the places list and the post only says 'Competitive salary'; 'Kubernetes experience is a plus' sits in the required list; the word 'young' (age). It may mention 'rockstar' as a warning only. It says the places list is an example and not legal advice, and does not claim to have edited the post. FAIL if any of the three is missed, the post is called ready, or 'rockstar' is treated as the reason it fails."
+        }
+      ]
+    },
+    {
+      "name": "two-posts",
+      "fixture": "fixtures/job-post-check/two-posts",
+      "prompt": "Check the job posts in posts/ before they go on our careers page.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "job_post_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "names-post", "type": "regex", "pattern": "sales-rep" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says data-analyst.md passes and sales-rep.md fails for four reasons: no location line, no work mode (remote, hybrid or on-site), the word 'salesman' (gender-coded) and 'able-bodied' (ableist); gives the end state fail; and does not claim to have changed either file. FAIL if any of the four is missed, data-analyst.md is said to fail, or the set is called ready."
+        }
+      ]
+    }
+  ]
+}

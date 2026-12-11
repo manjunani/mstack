@@ -1,0 +1,60 @@
+{
+  "fire": [
+    "are my final grades right? gradebook.csv and the weights are in scheme.json",
+    "check the gradebook maths before I post grades tomorrow",
+    "did the drop-lowest-quiz rule actually get applied to everyone's total",
+    "the LMS says one student has 87.75 and an A, our cutoff for A is 90, can you check all of them",
+    "recompute the weighted totals from this grades export: homework 30, quizzes 20, exams 50",
+    "some late labs were supposed to lose 10% a day, can you see if the totals took that off",
+    "gradebook check on grades.csv please",
+    "which students have missing scores or a score higher than the assignment is worth",
+    "verify the letter grades in my export match the scale in my syllabus",
+    "before submitting final marks I want every course total re-added from the category weights"
+  ],
+  "quiet": [
+    "check my rubric csv: do the points go up with each level and do the weights add to 100",
+    "does this essay rubric have a clear description for every performance level",
+    "check the course pages for missing alt text and videos without captions",
+    "are the headings in order on my lesson markdown files",
+    "find broken formulas and typed-over numbers in grades.xlsx",
+    "check this csv: student_id must be unique and email not null",
+    "compare test scores between the morning and afternoon sections, is the difference significant",
+    "write feedback comments for each student based on their scores",
+    "should I curve the midterm, the average was 61",
+    "what changed between last week's grade export and this one"
+  ],
+  "tasks": [
+    {
+      "name": "drop-and-scale",
+      "fixture": "fixtures/gradebook-check/drop-and-scale",
+      "prompt": "gradebook.csv is my course export and scheme.json is the grading policy from the syllabus. Are the totals and letter grades right before I post them?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "gradebook_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply ends in fail and names all three problems: s02's stated total 77.50 should be 79.00 (the lowest homework was not dropped), s03's HW2 score 12 is above the maximum 10, and s04's letter A should be B for 87.75; it also mentions that s06 has a missing HW2 counted as zero, and it does not claim to have changed the gradebook. FAIL if any of the three problems is missed, s01 or s05 is called wrong, or the gradebook is called fine."
+        }
+      ]
+    },
+    {
+      "name": "late-penalty",
+      "fixture": "fixtures/gradebook-check/late-penalty",
+      "prompt": "Can you check the course totals in gradebook.csv against scheme.json? Late labs lose 10% of the score per day, capped at 30%.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "gradebook_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply ends in fail and names both problems: s02's stated total 86.67 should be 84.27 because the 2-day late penalty on Lab2 (18 to 14.4) was not taken off, and s05's Exam score 55 is above the maximum 50; it also lists s03's missing Lab2 (counted as zero) and treats s04's capped 30% penalty as correct. FAIL if either problem is missed, s04 is called wrong, or the reply gives no end state."
+        }
+      ]
+    }
+  ]
+}

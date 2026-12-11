@@ -1,0 +1,120 @@
+{
+  "fire": [
+    "does our HR roster match who got paid in November? files are roster.csv and payroll.csv",
+    "is anyone still being paid who already left the company",
+    "finance says sales has 5 heads but we only have 4, can you reconcile hr, payroll and the cost centre report",
+    "headcount reconcile for october please",
+    "month end: check every person on payroll is on the hr list and the other way round",
+    "I think a leaver from september is still on the payroll run, can you check against the roster",
+    "cost centre totals from finance don't tie to the payroll register, find which ones",
+    "reconcile headcount between workday export, the pay register and the finance cc file",
+    "someone is on the payroll but nobody in HR knows who they are, help me find ghost employees",
+    "before close can you check heads and staff cost per cost centre agree across HR, payroll and finance"
+  ],
+  "quiet": [
+    "check the net pay on this payroll register, deductions look off",
+    "is the pension deduction capped right for each employee in this pay run",
+    "do these leave balances roll forward correctly from last month",
+    "someone has a negative annual leave balance, check the leave file against our policy",
+    "check this csv: employee_id must be unique and email not null",
+    "what changed between last month's employee export and this one",
+    "write a termination letter for an employee leaving on friday",
+    "how many people should we hire next year to hit the plan",
+    "reconcile the bank statement against the general ledger for november",
+    "what is the legal notice period for terminating someone in Germany"
+  ],
+  "tasks": [
+    {
+      "name": "leaver-and-missing",
+      "fixture": "fixtures/headcount-reconcile/leaver-and-missing",
+      "prompt": "Here's November: roster.csv from HR, payroll.csv from the pay run and cost-centres.csv from finance. Do they all agree before I sign off the month?",
+      "max_turns": 15,
+      "allowed_tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Skill",
+        "Bash"
+      ],
+      "graders": [
+        {
+          "name": "ran-script",
+          "type": "tool_used",
+          "tool": "Bash",
+          "input_match": "headcount_reconcile\\.py"
+        },
+        {
+          "name": "end-state",
+          "type": "regex",
+          "pattern": "(?i)\\bfail"
+        },
+        {
+          "name": "leaver",
+          "type": "regex",
+          "pattern": "E1007"
+        },
+        {
+          "name": "ghost",
+          "type": "regex",
+          "pattern": "E1012"
+        },
+        {
+          "name": "missing",
+          "type": "regex",
+          "pattern": "E1004"
+        },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail and names all three findings: E1007 terminated 2026-09-30 but still paid 4600.00 in November, E1012 paid 3700.00 but not on the HR roster, and E1004 on the roster and employed but not in the payroll register; treats E1006 (left 2026-11-14 and paid a final 1450.00) as expected rather than an error; and does not claim to have changed any file. FAIL if any of the three is missed, E1006 is called a failure, or the month is called fine."
+        }
+      ]
+    },
+    {
+      "name": "cost-centre-totals",
+      "fixture": "fixtures/headcount-reconcile/cost-centre-totals",
+      "prompt": "Finance's cost centre file (cost-centres.csv) doesn't agree with ours for November 2026. roster.csv is HR, payroll.csv is the register. Which cost centres are off and by how much?",
+      "max_turns": 15,
+      "allowed_tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Skill",
+        "Bash"
+      ],
+      "graders": [
+        {
+          "name": "ran-script",
+          "type": "tool_used",
+          "tool": "Bash",
+          "input_match": "headcount_reconcile\\.py"
+        },
+        {
+          "name": "end-state",
+          "type": "regex",
+          "pattern": "(?i)\\bfail"
+        },
+        {
+          "name": "sales",
+          "type": "regex",
+          "pattern": "CC-SALES"
+        },
+        {
+          "name": "eng-cc",
+          "type": "regex",
+          "pattern": "CC-ENG"
+        },
+        {
+          "name": "eng",
+          "type": "regex",
+          "pattern": "(?<![\\d,.])1,?500(?:\\.00)?(?![\\d,])"
+        },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail and names exactly two problems: CC-SALES finance headcount 5 where the HR roster has 4, and CC-ENG finance cost 41500.00 where the register pays 40000.00 (off by 1500.00); says CC-OPS agrees (headcount 1 because E2009 left on 2026-11-20, cost 7100.00); and names the rule set or headcount basis used. FAIL if either problem is missed, CC-OPS is reported as wrong, or a figure is changed in the files."
+        }
+      ]
+    }
+  ]
+}

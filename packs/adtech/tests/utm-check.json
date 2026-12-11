@@ -1,0 +1,60 @@
+{
+  "fire": [
+    "are my UTM links right? links.csv has every ad we launch monday",
+    "check the tracking links in this newsletter draft before it goes out",
+    "our spring campaign shows up as three different rows in analytics, can you find which links are tagged differently",
+    "utm check on campaign-links.csv against our naming plan in utm-rules.json",
+    "some of the ad links are missing utm_medium i think, which ones",
+    "make sure every link in the landing pages folder uses lowercase source and medium",
+    "the agency sent a sheet of tagged urls, do they follow our tagging conventions",
+    "is the same campaign name spelled the same way across all these links",
+    "one of the links has utm_source twice, can you find it in the export",
+    "before launch: go through the email copy and check the campaign parameters on each link"
+  ],
+  "quiet": [
+    "find broken links on our marketing site",
+    "does the cookie banner block google analytics before people click accept",
+    "reconcile last month's meta and google ads spend with the agency invoice",
+    "which campaigns went over budget in november",
+    "check this outreach sequence for leftover {{first_name}} placeholders",
+    "check this csv: id must be unique and email not null",
+    "dedupe this lead list before the CRM import",
+    "write me a UTM naming convention for a new product launch",
+    "build a utm link for our linkedin post",
+    "what changed between last week's link export and this one"
+  ],
+  "tasks": [
+    {
+      "name": "campaign-links",
+      "fixture": "fixtures/utm-check/campaign-links",
+      "prompt": "links.csv has the tracking links for the spring sale, and utm-rules.json is our naming plan. Are the links OK before the ads go live?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "utm_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail and names all of these: the Social post link (line 4) is missing utm_medium; the Partner post link (line 5) uses utm_source 'fb', which is not on the allowed list; the Display ad link (line 6) uses 'Spring-Sale', so the campaign is spelled two ways (Spring-Sale and spring_sale) and is not lower case; the Retargeting link (line 7) gives utm_source twice (google and bing). It does not claim to have fixed the file. FAIL if any of the four links is missed, if the Hero banner or Newsletter link is called wrong, or if the links are called fine."
+        }
+      ]
+    },
+    {
+      "name": "newsletter-draft",
+      "fixture": "fixtures/utm-check/newsletter-draft",
+      "prompt": "Here's the December newsletter draft (newsletter.md). We keep all UTM values lowercase. Can you check the links are tagged properly?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "utm_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail and names both problems: the webinar link uses utm_medium 'Email' (not lower case, so the medium is spelled two ways, Email and email), and the pricing link has no utm_campaign. It also says the allowed-values check did not run because no naming plan or allowed list was given, and treats the untagged privacy policy link as not a failure. FAIL if either problem is missed, if the privacy link is called a failure, or if the reply implies the values were checked against an allowed list."
+        }
+      ]
+    }
+  ]
+}

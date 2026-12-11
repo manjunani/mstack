@@ -1,0 +1,60 @@
+{
+  "fire": [
+    "can we put low fat on the pack for these yogurts? data in products.csv",
+    "do these SKUs actually qualify for sugar free",
+    "is this bottle really recyclable with a PVC sleeve? we want to print the recycle claim",
+    "retail claim check on the new range before artwork goes to print",
+    "check our on-pack claims against the EU rules table, natural, organic, low sugar",
+    "marketing wants 'natural' on the fruit gums, does the spec back that up",
+    "which of our products can legally say organic based on the ingredient percentages",
+    "go through products.json and tell me which pack claims fail the market thresholds",
+    "before the relaunch I want every front-of-pack claim checked against our rule table",
+    "juice drink says low sugar, 3.1 g per 100ml, is that ok?"
+  ],
+  "quiet": [
+    "recompute the calories on this nutrition panel from fat carbs and protein",
+    "are the allergens on the label consistent with the ingredient list",
+    "check the GTIN check digits in our product feed",
+    "our landing page says fastest and #1, is every stat backed by a source",
+    "is the price per 100g lower for the big pack than the small one",
+    "do the facings fit the shelf width on this planogram",
+    "score last quarter's demand forecast against actuals",
+    "write some catchy on-pack claims for a new granola",
+    "reconcile trade promotion deductions with the plan",
+    "translate the pack copy into German"
+  ],
+  "tasks": [
+    {
+      "name": "low-fat-sugar",
+      "fixture": "fixtures/retail-claim-check/low-fat-sugar",
+      "prompt": "products.csv has three products with the claims we want on pack for the EU-EXAMPLE market. Can we print them?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "retail_claim_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says SKU-102 'low fat' fails (fat 4.1 g against a limit of 3 g per 100 g) and SKU-103 'low sugar' fails (sugars 3.1 g against the liquid limit of 2.5 g per 100 ml), says SKU-101 low fat and SKU-102 sugar free pass, gives the end state fail, and notes the rule values are unverified or that a qualified reviewer signs off. FAIL if either failing claim is missed, a passing claim is called failing, or the claims are called fine to print."
+        }
+      ]
+    },
+    {
+      "name": "pack-and-natural",
+      "fixture": "fixtures/retail-claim-check/pack-and-natural",
+      "prompt": "Check the claims on these four products in products.csv before artwork sign-off.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "retail_claim_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says SKU-201 'recyclable' fails because of the PVC sleeve, SKU-202 'natural' fails because it has artificial additives, SKU-203 'organic' is not verified because organic_pct is missing, and SKU-204 'eco friendly' is not verified because there is no rule for it, while SKU-204 'recyclable' passes; and gives the end state fail. FAIL if the missing organic percentage or the eco friendly claim is treated as a pass, or either failing claim is missed."
+        }
+      ]
+    }
+  ]
+}

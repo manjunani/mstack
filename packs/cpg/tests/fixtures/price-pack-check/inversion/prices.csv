@@ -1,0 +1,8 @@
+sku,family,channel,size,unit,price,currency
+OC-250,Oat Crunch,grocery,250,g,2.50,USD
+OC-500,Oat Crunch,grocery,500,g,4.50,USD
+OC-1000,Oat Crunch,grocery,1,kg,9.80,USD
+OC-250,Oat Crunch,online,250,g,2.60,USD
+OC-500,Oat Crunch,online,500,g,4.70,USD
+SW-500,Sparkle Water,grocery,500,ml,0.80,USD
+SW-1500,Sparkle Water,grocery,1.5,l,1.80,USD

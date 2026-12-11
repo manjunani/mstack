@@ -1,0 +1,7 @@
+payment_id,amount,currency,captured_at,status
+pay_1001,120.00,USD,2026-11-20,captured
+pay_1002,45.50,USD,2026-11-20,captured
+pay_1003,80.00,USD,2026-11-21,captured
+pay_1004,200.00,USD,2026-11-21,captured
+pay_1005,15.00,USD,2026-11-22,captured
+pay_1006,60.00,USD,2026-11-22,failed

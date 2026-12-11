@@ -1,0 +1,12 @@
+{
+  "categories": {
+    "Homework": { "weight": 30, "drop_lowest": 1, "items": { "HW1": 10, "HW2": 10, "HW3": 10, "HW4": 10 } },
+    "Quizzes": { "weight": 20, "items": { "Q1": 20, "Q2": 20 } },
+    "Exams": { "weight": 50, "items": { "Midterm": 100, "Final": 100 } }
+  },
+  "missing": "zero",
+  "scale": [
+    { "letter": "A", "min": 90 }, { "letter": "B", "min": 80 }, { "letter": "C", "min": 70 },
+    { "letter": "D", "min": 60 }, { "letter": "F", "min": 0 }
+  ]
+}

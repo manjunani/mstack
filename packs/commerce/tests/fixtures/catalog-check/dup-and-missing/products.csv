@@ -1,0 +1,8 @@
+sku,title,price,image_url,stock,category
+TEE-001,Classic Tee White,19.99,https://cdn.example.com/img/tee-white.jpg,40,Apparel
+TEE-002,Classic Tee Black,19.99,https://cdn.example.com/img/tee-black.jpg,25,Apparel
+TEE-002,Classic Tee Navy,19.99,https://cdn.example.com/img/tee-navy.jpg,12,Apparel
+MUG-001,Enamel Camp Mug,14.50,,30,Kitchen
+CAP-001,Canvas Cap,24.00,https://cdn.example.com/img/cap.jpg,-3,Accessories
+BAG-001,Market Tote,twelve,https://cdn.example.com/img/tote.jpg,8,Bags
+BTL-001,Steel Bottle,18.00,https://cdn.example.com/img/bottle.jpg,0,Kitchen

@@ -1,0 +1,4 @@
+study_id,visit_year,age,diagnosis_code,zip,length_of_stay
+S-101,2025,44,E11.9,303,2
+S-102,2025,90+,I10,303,5
+S-103,2024,61,J45.909,941,1

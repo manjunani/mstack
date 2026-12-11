@@ -1,0 +1,17 @@
+{
+  "name": "mstack-publishing",
+  "description": "Publishing and media rights checks: licences and rights that expire or overlap, and ISBN, ISRC and ISSN identifiers with valid check digits.",
+  "version": "0.6.0",
+  "author": {
+    "name": "manjunani"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/manjunani/mstack",
+  "keywords": [
+    "publishing",
+    "rights",
+    "licensing",
+    "isbn",
+    "metadata"
+  ]
+}

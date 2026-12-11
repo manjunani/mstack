@@ -1,0 +1,7 @@
+Hi {{ticket.requester.first_name}},
+
+We are sorry your parcel is late. As an apology we have added a store credit of $50.00 to your account.
+We guarantee your next order will arrive on time.
+
+Best,
+The Support Team

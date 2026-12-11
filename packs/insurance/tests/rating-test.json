@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "do the premiums from the rating engine match our test cases?",
+    "regression test the new rates: expected.csv vs engine_output.csv",
+    "which quotes came out wrong after the rate change? I have the expected premiums per case",
+    "rating-test on these two files please",
+    "compare calculated premium to expected premium for each test case, tolerance 1 cent",
+    "our pricing engine output is in run.json, the expected results table is in cases.csv, anything off?",
+    "check the motor rating engine against the actuary's expected results",
+    "after the tariff update some premiums look off, can you find which test cases fail",
+    "are all 200 rating test cases within 0.5% of expected",
+    "verify the quote engine gives the expected premium for every scenario in my test table"
+  ],
+  "quiet": [
+    "check our age bands in the rate table for gaps or overlaps",
+    "does every region and cover combination in the rules table return exactly one rule",
+    "check these claims have all required documents and the loss date is inside cover",
+    "are the dates on these claims in order: policy start, loss, report, payment",
+    "what changed between last month's policy export and this one",
+    "write test cases for the new home insurance rating rules",
+    "what is a fair premium for a 45 year old in the south region",
+    "check my price list: no higher tier cheaper than a lower one",
+    "check these invoices for numbering gaps and tax maths",
+    "explain how a loss ratio is calculated"
+  ],
+  "tasks": [
+    {
+      "name": "off-premiums",
+      "fixture": "fixtures/rating-test/off-premiums",
+      "prompt": "expected.csv has our rating test cases with the expected premium, engine_output.csv is what the new engine calculated. Is the engine right?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "rating_test\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "off-case", "type": "regex", "pattern": "C-003" },
+        { "name": "missing-case", "type": "regex", "pattern": "C-005" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply states the end state fail, names C-003 as calculated 1652.40 against an expected 1640.00 (off by 12.40, about 0.76%), names C-005 as missing from the engine output, and treats the 0.01 difference on C-002 as within tolerance rather than a failure. FAIL if C-003 or C-005 is missed, C-002 is called a failure, or the engine is called correct."
+        }
+      ]
+    },
+    {
+      "name": "wrong-inputs",
+      "fixture": "fixtures/rating-test/wrong-inputs",
+      "prompt": "Can you check rating_run.json against the expected results in expected.csv? The run echoes the inputs it used.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "rating_test\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "wrong-input", "type": "regex", "pattern": "T-12" },
+        { "name": "decline", "type": "regex", "pattern": "T-14" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply states the end state fail, says T-12 was rated with age 41 where the test case says 40 (so its premium cannot be compared), says T-14 came back as DECLINE and is not verified rather than matching, and says T-10, T-11 and T-13 match. FAIL if T-12 is reported only as a premium difference without the age mismatch, if T-14 is counted as a pass, or if the run is called fine."
+        }
+      ]
+    }
+  ]
+}

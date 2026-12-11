@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "can you check my essay rubric before I hand it out to the class",
+    "do the criterion weights in rubric.csv add up to 100?",
+    "rubric check on lab-report-rubric.json please",
+    "my scoring guide is supposed to be out of 20 but I think the points don't add up",
+    "some levels in this grading rubric might have the same description, can you find them",
+    "is this marking scheme consistent? exemplary should always score more than proficient",
+    "go through the folder of assignment rubrics and tell me which ones have problems",
+    "check the rubric json our LMS exported, levels and points",
+    "a colleague says two of the performance levels give the same marks, can u verify",
+    "before moderation I want every criterion checked: levels in order, descriptions filled in, weights ok"
+  ],
+  "quiet": [
+    "recompute each student's final grade from the gradebook with the category weights",
+    "which students have missing scores or marks above the maximum in grades.csv",
+    "do the images in our course pages have alt text and do the videos have captions",
+    "check the headings and link text in the module 3 html for accessibility",
+    "write me a rubric for a year 10 persuasive essay",
+    "mark this student's essay against the rubric",
+    "check this csv: student_id must be unique and email not null",
+    "what changed between last term's export and this one",
+    "check this Excel gradebook for broken formulas",
+    "turn the rubric into a nicely formatted PDF handout"
+  ],
+  "tasks": [
+    {
+      "name": "essay-weights",
+      "fixture": "fixtures/rubric-check/essay-weights",
+      "prompt": "essay-rubric.csv is the rubric I'm giving my class next week. Is it all in order?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "rubric_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|not in order)\\b" },
+        { "name": "weights", "type": "regex", "pattern": "105" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the weights add up to 105 percent rather than 100 (Evidence carries 30 while the other three carry 25), says the Mechanics criterion gives the same description to its Beginning and Developing levels, gives the end state fail, and does not claim to have edited the file. The total of 16 matching the stated maximum may be reported as fine. FAIL if either problem is missed, the rubric is called fine, or a corrected file is claimed."
+        }
+      ]
+    },
+    {
+      "name": "lab-order",
+      "fixture": "fixtures/rubric-check/lab-order",
+      "prompt": "Can you check lab-report-rubric.json? It should be out of 20 and higher levels should always be worth more.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "rubric_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "results", "type": "regex", "pattern": "Results" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names all three problems: in Results the Exemplary level gives 3 points, fewer than Proficient's 4; in Discussion the Developing level has no description; the highest points add up to 16, not the stated 20. It gives the end state fail and does not claim to have fixed the file. FAIL if any of the three is missed, a different total is invented, or the rubric is called fine."
+        }
+      ]
+    }
+  ]
+}

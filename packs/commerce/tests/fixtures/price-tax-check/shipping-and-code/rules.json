@@ -1,0 +1,11 @@
+{
+  "about": "Made-up store rules for a test fixture. Not real rates or policies.",
+  "prices_include_tax": { "value": false, "source": "made-up", "checked": "2026-12-10", "verified": false },
+  "tax_rounding": { "value": "line", "source": "made-up", "checked": "2026-12-10", "verified": false },
+  "discount_before_tax": { "value": true, "source": "made-up", "checked": "2026-12-10", "verified": false },
+  "tax_on_shipping": { "value": false, "source": "made-up", "checked": "2026-12-10", "verified": false },
+  "tax_rates": { "value": { "standard": "10" }, "source": "made-up", "checked": "2026-12-10", "verified": false },
+  "free_shipping_basis": { "value": "after_order_discount", "source": "made-up", "checked": "2026-12-10", "verified": false },
+  "shipping": { "value": { "STANDARD": { "price": "5.00", "free_over": "50.00" } }, "source": "made-up", "checked": "2026-12-10", "verified": false },
+  "discount_codes": { "value": { "SAVE10": { "percent": "10", "min_subtotal": "40.00" }, "FIVEOFF": { "amount": "5.00" } }, "source": "made-up", "checked": "2026-12-10", "verified": false }
+}

@@ -1,0 +1,92 @@
+{
+  "labels": [
+    {
+      "name": "Honey Oat Bar",
+      "dv_table": "US-2016-adult",
+      "serving": "1 bar (40 g)",
+      "declared": {
+        "calories": 180,
+        "total_fat": 7,
+        "saturated_fat": 1,
+        "trans_fat": 0,
+        "cholesterol": 0,
+        "sodium": 95,
+        "total_carbohydrate": 26,
+        "dietary_fiber": 3,
+        "total_sugars": 10,
+        "added_sugars": 8,
+        "protein": 4
+      },
+      "percent_dv": {
+        "total_fat": 9,
+        "saturated_fat": 5,
+        "sodium": 4,
+        "total_carbohydrate": 9,
+        "dietary_fiber": 11,
+        "added_sugars": 16
+      },
+      "ingredients": "Whole grain oats, honey, sunflower oil, brown rice syrup, almonds, salt, natural flavour",
+      "contains": [
+        "tree nuts"
+      ]
+    },
+    {
+      "name": "Cocoa Crunch Bar",
+      "dv_table": "US-2016-adult",
+      "serving": "1 bar (45 g)",
+      "declared": {
+        "calories": 150,
+        "total_fat": 9,
+        "saturated_fat": 5,
+        "trans_fat": 0,
+        "cholesterol": 0,
+        "sodium": 120,
+        "total_carbohydrate": 30,
+        "dietary_fiber": 2,
+        "total_sugars": 14,
+        "added_sugars": 12,
+        "protein": 3
+      },
+      "percent_dv": {
+        "total_fat": 12,
+        "saturated_fat": 25,
+        "sodium": 5,
+        "total_carbohydrate": 11,
+        "dietary_fiber": 7,
+        "added_sugars": 24
+      },
+      "ingredients": "Rice crisps (rice, sugar, salt), cocoa butter, sugar, cocoa powder, sunflower lecithin, vanilla extract",
+      "contains": []
+    },
+    {
+      "name": "Peanut Crisp Bar",
+      "dv_table": "US-2016-adult",
+      "serving": "1 bar (40 g)",
+      "declared": {
+        "calories": 200,
+        "total_fat": 10,
+        "saturated_fat": 2,
+        "trans_fat": 0,
+        "cholesterol": 0,
+        "sodium": 140,
+        "total_carbohydrate": 20,
+        "dietary_fiber": 2,
+        "total_sugars": 9,
+        "added_sugars": 7,
+        "protein": 7
+      },
+      "percent_dv": {
+        "total_fat": 13,
+        "saturated_fat": 10,
+        "sodium": 6,
+        "total_carbohydrate": 7,
+        "dietary_fiber": 7,
+        "added_sugars": 14
+      },
+      "ingredients": "Peanuts, glucose syrup, whey powder, rice crisps (rice, sugar, salt), sea salt",
+      "contains": [
+        "peanuts"
+      ]
+    }
+  ]
+}

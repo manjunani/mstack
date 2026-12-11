@@ -1,0 +1,5 @@
+sku,name,market,form,claims,artificial_additives,organic_pct,materials
+SKU-201,Sparkling water 750ml,EU-EXAMPLE,liquid,recyclable,no,,bottle=PET;cap=PP;sleeve=PVC
+SKU-202,Fruit gums 150g,EU-EXAMPLE,solid,natural,yes,,bag=paper
+SKU-203,Granola 400g,EU-EXAMPLE,solid,organic,no,,box=cardboard
+SKU-204,Pasta 500g,EU-EXAMPLE,solid,recyclable;eco friendly,no,,bag=paper

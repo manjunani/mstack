@@ -1,0 +1,60 @@
+{
+  "fire": [
+    "go through our meeting notes folder and tell me which action items have no owner",
+    "which actions from the ops syncs are overdue? today is 2026-12-10",
+    "some tasks keep showing up in every weekly meeting and never get done, can you count them",
+    "check the action items in notes/*.md: owner and due date on each",
+    "meeting actions check on last month's standup notes please",
+    "before tomorrow's sync, list the follow-ups from the last three meetings that are still open",
+    "who owns what from these meeting minutes, and is anything missing a deadline",
+    "our running notes doc has a section per week, find carried-over todos",
+    "is every next step in these retro notes assigned with a date?",
+    "pull the open AIs out of the leadership meeting notes and flag the late ones"
+  ],
+  "quiet": [
+    "check our OKRs have measurable key results and owners",
+    "recompute the progress percentages on our Q1 goals from the metrics file",
+    "does every number in this weekly report tie to the source csvs",
+    "which of our SaaS subscriptions renew in the next 30 days",
+    "write a handoff file for the next session with the next steps",
+    "summarise these user interview notes into themes",
+    "schedule a meeting with the design team next Tuesday",
+    "take notes from this meeting transcript and write minutes",
+    "plan the tasks to build the new billing page",
+    "check this csv: owner column must not be empty"
+  ],
+  "tasks": [
+    {
+      "name": "owners-and-dates",
+      "fixture": "fixtures/meeting-actions/owners-and-dates",
+      "prompt": "ops-sync-2026-12-01.md has the notes from our last ops sync. Today is 2026-12-10. Are the action items in good shape, or is something slipping?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "meeting_actions\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail and names all three findings: 'Send the Q1 budget draft' has no owner; Ravi's offsite venue booking has no real due date ('by next week'); Dana's pricing page update is overdue (due 2026-12-05, 5 days late on 2026-12-10). It does not flag Mei's done licence renewal or her hiring plan (due 2026-12-20), and does not claim to have edited the notes or assigned owners. FAIL if any of the three is missed, an extra item is flagged as failing, or the notes are called fine."
+        }
+      ]
+    },
+    {
+      "name": "carried-over",
+      "fixture": "fixtures/meeting-actions/carried-over",
+      "prompt": "notes/ has our last three weekly meetings. As of 2026-12-10, which action items keep getting carried over without being closed?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "meeting_actions\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail and says the onboarding email typo fix (Ravi) is open in all 3 meetings (2026-11-24, 2026-12-01, 2026-12-08), says the laptop quotes item (Mei) is open in 2 meetings as a warning, and says the company domain renewal was closed in the 2026-12-08 meeting so it is not carried over. FAIL if the typo item is missed, the domain renewal is listed as still open, or nothing is said to be carried over."
+        }
+      ]
+    }
+  ]
+}

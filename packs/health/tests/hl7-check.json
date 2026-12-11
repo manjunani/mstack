@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "is this HL7 message valid? adt.hl7",
+    "the interface engine keeps rejecting our ADT A04 messages, can you see why",
+    "check the lab result messages in results/ before we send them to the partner lab",
+    "hl7 check on feed.hl7 please",
+    "are the segments in the right order in these ORU R01 messages",
+    "our receiving system says MSH-7 is a bad timestamp, which messages have it wrong",
+    "validate these HL7 v2 files, I think PID-3 is empty on some",
+    "go through the folder of .hl7 exports and tell me which messages are broken",
+    "does this message parse? the field separator looks odd to me",
+    "before go-live I want every ADT and ORM test message checked for missing required fields"
+  ],
+  "quiet": [
+    "validate this FHIR Patient bundle, the references might not resolve",
+    "scan this csv for patient names and dates of birth before I share it",
+    "are the ICD-10 codes in diagnoses.csv real codes from the 2026 list",
+    "check that the LOINC codes in lab_results.csv exist in our code list",
+    "convert these HL7 v2 messages to FHIR",
+    "write me an HL7 ADT A01 message for a test patient",
+    "check this csv: id unique and date not null",
+    "what does the OBX segment mean in HL7",
+    "check this Observation resource has the required fields",
+    "set up Mirth Connect to receive messages on port 6661"
+  ],
+  "tasks": [
+    {
+      "name": "adt-feed",
+      "fixture": "fixtures/hl7-check/adt-feed",
+      "prompt": "adt_batch.hl7 is a batch from our registration system. The receiving EHR rejected some of it. Which messages are wrong and why?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "hl7_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "order", "type": "regex", "pattern": "MSG0002" },
+        { "name": "fields", "type": "regex", "pattern": "MSG0003" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says MSG0001 is fine, MSG0002 has PID before EVN (segments out of order for ADT^A04 / ADT_A01), and MSG0003 has an empty required PID-3 and an MSH-7 timestamp '2026-12-01T09:30' that is not in HL7 format; gives the end state fail; does not claim to have edited the file; and does not print patient names or dates of birth. FAIL if any of the three findings is missed, MSG0001 is called wrong, or the batch is called fine."
+        }
+      ]
+    },
+    {
+      "name": "lab-results",
+      "fixture": "fixtures/hl7-check/lab-results",
+      "prompt": "Can you check the HL7 messages in this folder before they go to the partner lab?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "hl7_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "bad-message", "type": "regex", "pattern": "LAB0002" },
+        { "name": "unknown-type", "type": "regex", "pattern": "MFN\\^M02" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says LAB0002 (oru_bad.hl7) has an empty required OBX-11 result status and an OBX-14 that is not an HL7 timestamp (a 12/01/2026 style date), that LAB0001 is fine, and that LAB0003 (MFN^M02 in mfn.hl7) could not have its segment order checked (not verified) rather than calling it fine; and gives the end state fail. FAIL if it misses either LAB0002 problem, calls the MFN message verified or fine, or calls the folder fine."
+        }
+      ]
+    }
+  ]
+}

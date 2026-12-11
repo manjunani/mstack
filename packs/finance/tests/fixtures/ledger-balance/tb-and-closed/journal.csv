@@ -1,0 +1,11 @@
+entry_id,date,account,description,debit,credit
+JE-2001,2026-10-01,1000,Opening bank,8000.00,
+JE-2001,2026-10-01,3000,Opening capital,,8000.00
+JE-2002,2026-10-03,1200,Invoice 0101,3000.00,
+JE-2002,2026-10-03,4000,Invoice 0101,,3000.00
+JE-2003,2026-10-15,5100,Rent October,1500.00,
+JE-2003,2026-10-15,1000,Rent October,,1500.00
+JE-2004,2026-09-28,1200,Late invoice 0099,1500.00,
+JE-2004,2026-09-28,4000,Late invoice 0099,,1500.00
+JE-2005,2026-10-28,1000,Part payment invoice 0101,1000.00,
+JE-2005,2026-10-28,1200,Part payment invoice 0101,,1000.00

@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "do these customer deductions match the promo plan for november?",
+    "which retailers went over their trade budget this quarter",
+    "reconcile trade spend: plan.csv vs deductions.csv vs the bill-back invoices",
+    "trade-spend-reconcile on the files in exports/ please",
+    "finance says some deductions have no promotion behind them, can you find which",
+    "we got scan claim invoices from a customer we never planned a promo with i think. check against the TPM plan",
+    "add up promo spend per account and month and tell me where we overspent",
+    "month end: check deductions and promo invoices against planned trade spend",
+    "are there any unplanned deductions in this AR deduction export",
+    "compare planned spend to actual deductions per customer, anything over plan?"
+  ],
+  "quiet": [
+    "check these invoices: numbering gaps, tax and totals",
+    "what changed between last month's deduction export and this one",
+    "how accurate was our demand forecast against actuals last quarter",
+    "is the 2 litre pack dearer per litre than the 1 litre one",
+    "check the GTIN check digits in this product feed",
+    "does this planogram fit the 120 cm shelf",
+    "can the pack say low fat with these nutrition values",
+    "write a dispute letter to the retailer about deduction D-118",
+    "build a trade promotion plan for next year with a 5% budget increase",
+    "what is our unit economics, CAC and LTV"
+  ],
+  "tasks": [
+    {
+      "name": "unplanned-and-over",
+      "fixture": "fixtures/trade-spend-reconcile/unplanned-and-over",
+      "prompt": "plan.csv is our promo plan and deductions.csv is what customers took off their payments in Oct and Nov. Does it line up?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "trade_spend_reconcile\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "unplanned", "type": "regex", "pattern": "DED-2207" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names DED-2207 (Blue Kettle Stores, 2026-11, 750.00) as a deduction with no plan line, names North Pier Grocers 2026-10 as over-spent (5,600.00 against a plan of 5,000.00, over by 600.00), gives the end state fail, and does not claim to have changed any file. FAIL if either finding is missed, another customer is called over plan, or the files are called fine."
+        }
+      ]
+    },
+    {
+      "name": "invoice-no-plan",
+      "fixture": "fixtures/trade-spend-reconcile/invoice-no-plan",
+      "prompt": "Before close can you check november trade spend? plan.csv, invoices.csv (customer bill-backs) and deductions.csv are here.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "trade_spend_reconcile\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "no-plan", "type": "regex", "pattern": "BB-3305" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names invoice BB-3305 (Cedar Lane Foods, 2026-11, 1,200.00) as an invoice without a plan, names deduction D-4410 for Hollow Oak Market as appearing twice, says neither North Pier Grocers nor Hollow Oak Market is over plan, and gives the end state fail. FAIL if either finding is missed, an over-spend is claimed, or the files are called fine."
+        }
+      ]
+    }
+  ]
+}

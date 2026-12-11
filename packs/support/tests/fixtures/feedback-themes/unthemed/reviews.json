@@ -1,0 +1,74 @@
+[
+  {
+    "review_id": "R-01",
+    "date": "2026-11-01",
+    "stars": 3,
+    "review": "I was charged twice for one order"
+  },
+  {
+    "review_id": "R-02",
+    "date": "2026-11-02",
+    "stars": 3,
+    "review": "Login fails with my work email"
+  },
+  {
+    "review_id": "R-03",
+    "date": "2026-11-03",
+    "stars": 3,
+    "review": "Please add a dark mode"
+  },
+  {
+    "review_id": "R-04",
+    "date": "2026-11-04",
+    "stars": 3,
+    "review": "Pages are slow on my phone"
+  },
+  {
+    "review_id": "R-05",
+    "date": "2026-11-05",
+    "stars": 3,
+    "review": "The export to Excel drops the last column"
+  },
+  {
+    "review_id": "R-06",
+    "date": "2026-11-06",
+    "stars": 3,
+    "review": "Refund came quickly, thanks"
+  },
+  {
+    "review_id": "R-07",
+    "date": "2026-11-07",
+    "stars": 3,
+    "review": "Password reset link expired before I clicked it"
+  },
+  {
+    "review_id": "R-08",
+    "date": "2026-11-08",
+    "stars": 3,
+    "review": "Would like keyboard shortcuts for the editor"
+  },
+  {
+    "review_id": "R-09",
+    "date": "2026-11-09",
+    "stars": 3,
+    "review": "The app is slow after the update"
+  },
+  {
+    "review_id": "R-10",
+    "date": "2026-11-10",
+    "stars": 3,
+    "review": "Dark mode would help at night"
+  },
+  {
+    "review_id": "R-11",
+    "date": "2026-11-11",
+    "stars": 3,
+    "review": "Invoice PDF has the wrong tax id"
+  },
+  {
+    "review_id": "R-12",
+    "date": "2026-11-12",
+    "stars": 3,
+    "review": "The export to Excel needs a date format option"
+  }
+]

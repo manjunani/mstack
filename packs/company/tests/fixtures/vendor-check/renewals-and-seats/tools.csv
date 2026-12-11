@@ -1,0 +1,6 @@
+tool,category,price,billing_period,pricing,seats,renewal_date,currency,owner
+Quillmark Docs,docs,8.00,month,per seat,12,2027-03-01,USD,ops@example.com
+Brindle Chat,chat,1200.00,year,flat,25,2026-12-20,USD,ops@example.com
+Pebblecast Design,design,15.00,month,per seat,10,2027-05-15,USD,design@example.com
+Tallyfern Books,accounting,540.00,year,flat,,2027-08-01,USD,finance@example.com
+Cobalt Kanban,project tracking,90.00,quarter,flat,,2027-01-31,USD,ops@example.com

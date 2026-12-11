@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "is this FHIR bundle valid? bundle.json",
+    "the server keeps rejecting my Observation resource with a 422, can you see what's wrong with the json",
+    "fhir validate the files in export/ before we post them to the EHR sandbox",
+    "do all the references in this transaction bundle actually point at entries in it",
+    "check my Patient and Encounter resources have the required fields for R4",
+    "I think some of our codings use the wrong system url for loinc, can you check observations.ndjson",
+    "sanity check this bulk export ndjson from the fhir server",
+    "before I send this Bundle to the partner's API, run a validation pass on it",
+    "are the snomed and icd-10 codes in these fhir conditions at least formatted right",
+    "Validate FHIR R4 json: resourceType, status codes, urn:uuid references"
+  ],
+  "quiet": [
+    "parse this HL7 v2 ADT message and tell me if the segments are in order",
+    "do the ICD-10 codes in diagnoses.csv exist in the 2026 code list I attached",
+    "scan this patient export for names, dates of birth and MRNs before I share it",
+    "check that the MSH segment in these .hl7 files has the right field separators",
+    "which LOINC codes in lab_results.csv are not in loinc-2.78.csv",
+    "remove PHI from these logs before I send them to the vendor",
+    "write me a FHIR Patient resource for a test patient",
+    "check this csv: patient_id must be unique and visit_date not null",
+    "test our FHIR server's endpoints against its OpenAPI spec",
+    "what does a FHIR Observation.status of amended mean clinically"
+  ],
+  "tasks": [
+    {
+      "name": "bundle-refs",
+      "fixture": "fixtures/fhir-validate/bundle-refs",
+      "prompt": "bundle.json is a collection bundle we're about to send to a partner. Is it valid FHIR?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "fhir_validate\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "unresolved", "type": "regex", "pattern": "pat-9" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says Observation obs-2 is missing its required status and that its subject reference Patient/pat-9 does not resolve to any entry in the bundle, gives the end state fail, does not report obs-1, cond-1 or Patient pat-1 as broken, and does not claim to have fixed the file. FAIL if either problem is missed, the bundle is called valid, or the reply quotes the patient's name or birth date."
+        }
+      ]
+    },
+    {
+      "name": "codes",
+      "fixture": "fixtures/fhir-validate/codes",
+      "prompt": "These three FHIR json files came from our new integration. Can you check the codes and code systems are right?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "fhir_validate\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "loinc-url", "type": "regex", "pattern": "http://loinc\\.org" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names all three problems: obs-bp-1 uses the system http://www.loinc.org where FHIR R4 uses http://loinc.org; obs-bp-1 has status 'done', which is not an allowed Observation.status; cond-dm-2 has code 250.00, which is not a well-formed ICD-10-CM code (it looks like ICD-9). It also treats cond-dm-1 (E11.9) as fine, gives the end state fail, and says a well-formed code was not checked for existence in the code system. FAIL if any of the three is missed or E11.9 is called wrong."
+        }
+      ]
+    }
+  ]
+}

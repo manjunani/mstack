@@ -1,0 +1,6 @@
+email,name,job_role,status,end_date
+a.field@example.com,Ana Field,Engineer,active,
+b.moss@example.com,Ben Moss,Engineer,active,
+c.reyes@example.com,Cara Reyes,Sales,active,
+d.lund@example.com,Dev Lund,Engineer,leaver,2026-11-14
+e.park@example.com,Eli Park,IT Admin,active,

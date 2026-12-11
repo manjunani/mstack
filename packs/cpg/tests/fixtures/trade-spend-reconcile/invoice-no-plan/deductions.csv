@@ -1,0 +1,4 @@
+deduction_id,customer,date,promo_id,amount,currency
+D-4408,North Pier Grocers,2026-11-10,P-301,1200.00,USD
+D-4410,Hollow Oak Market,2026-11-18,P-302,600.00,USD
+D-4410,Hollow Oak Market,2026-11-25,P-302,600.00,USD

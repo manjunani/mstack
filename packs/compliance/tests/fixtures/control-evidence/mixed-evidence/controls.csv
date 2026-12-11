@@ -1,0 +1,7 @@
+control_id,framework,title,owner,frequency,evidence
+CC6.1,SOC 2,Logical access is restricted,it-lead@example.com,quarterly,evidence/access-review-2026-10-15.txt
+CC6.2,SOC 2,New users are approved before access,it-lead@example.com,annual,evidence/onboarding
+CC7.2,SOC 2,Security events are monitored,secops@example.com,monthly,evidence/siem-alerts-2026-09-30.txt
+CC8.1,SOC 2,Changes are authorised and tested,eng-lead@example.com,quarterly,
+A.8.13,ISO 27001,Information backup,ops@example.com,weekly,evidence/backup-log-2026-12-08.txt
+A.5.15,ISO 27001,Access control,it-lead@example.com,quarterly,evidence/access-policy-signoff-2026-11-02.txt

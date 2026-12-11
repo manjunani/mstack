@@ -1,0 +1,7 @@
+booking_ref,passenger,currency,base_fare,tax_airport,fee_service,passenger_total,booking_total,fx_rate,charged_currency,charged_amount,paid,refund
+RF1A2B,Alex Example,EUR,400.00,60.00,40.00,500.00,500.00,1.0850,USD,542.50,542.50,
+RF3C4D,Bea Sample,EUR,250.00,30.00,20.00,300.00,600.00,1.0850,USD,553.00,553.00,
+RF3C4D,Cam Testcase,EUR,250.00,30.00,20.00,300.00,600.00,1.0850,USD,553.00,553.00,
+RF5E6F,Dee Placeholder,GBP,180.00,25.00,15.00,220.00,220.00,,GBP,220.00,220.00,240.00
+RF7G8H,Eli Fixture,GBP,120.00,20.00,10.00,150.00,300.00,,GBP,300.00,300.00,150.00
+RF7G8H,Fay Dummy,GBP,120.00,20.00,10.00,150.00,300.00,,GBP,300.00,300.00,

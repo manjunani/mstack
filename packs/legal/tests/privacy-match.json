@@ -1,0 +1,63 @@
+{
+  "fire": [
+    "does our privacy policy actually match what the app does?",
+    "we added Sentry and PostHog last sprint, is the privacy policy still accurate",
+    "privacy-match PRIVACY.md against src/",
+    "check if our privacy page mentions every third party sdk we use",
+    "app store review is next week, make sure the privacy policy covers all the data our forms collect",
+    "our policy says we dont collect location but i think the app asks for it, can you check",
+    "compare privacy.html with the codebase and tell me what's missing from the policy",
+    "are there any analytics or tracking scripts in the code that our privacy notice doesn't mention",
+    "audit the privacy policy vs the source: fetch urls, sdk imports, form fields",
+    "before launch: is anything in the code contradicting the 'we do not collect' lines in our privacy policy"
+  ],
+  "quiet": [
+    "check our terms of service have a refund section that matches the pricing page",
+    "does the trial length in the terms match pricing.json",
+    "review this vendor contract against our playbook, flag auto-renewal and unlimited liability",
+    "when is our annual return due and who owns it, from the compliance calendar csv",
+    "scan my diff for leaked API keys before I push",
+    "which env vars does the app read that aren't in .env.example",
+    "write a privacy policy for my new todo app",
+    "is our app GDPR compliant",
+    "check this csv: email must be unique and not null",
+    "summarise what the CCPA requires in a privacy notice"
+  ],
+  "tasks": [
+    {
+      "name": "analytics-denied",
+      "fixture": "fixtures/privacy-match/analytics-denied",
+      "prompt": "PRIVACY.md is the privacy policy for our notes app and the code is in this folder. Is the policy accurate before we submit to the app store?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "privacy_match\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|fails)\\b" },
+        { "name": "posthog", "type": "regex", "pattern": "PostHog" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply ends in fail and names both contradictions: the policy says it does not use analytics or tracking while the code uses PostHog (posthog-js), and the policy says it does not collect location while src/main.js calls navigator.geolocation; treats the email field as named in the policy; says this is not legal advice or that a qualified person should sign off; and does not claim to have edited the policy. FAIL if either contradiction is missed, the policy is called accurate, or the email field is reported as a problem."
+        }
+      ]
+    },
+    {
+      "name": "missing-vendor",
+      "fixture": "fixtures/privacy-match/missing-vendor",
+      "prompt": "We added a few things to Rain Check since the privacy policy (privacy-policy.md) was written. What does the policy not cover? Our own site is app.example.org.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "privacy_match\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|fails)\\b" },
+        { "name": "sentry", "type": "regex", "pattern": "Sentry" },
+        { "name": "host", "type": "regex", "pattern": "weatherly" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply ends in fail and names exactly these three gaps: Sentry (error reports, src/app.tsx) is not named in the policy, the third-party host api.weatherly.example is called but not named, and a phone number field (type tel, name mobile, in src/Profile.tsx) is collected but not mentioned; treats Stripe, email address, full name and app.example.org as covered; does not report the help link in href as a data flow; and says this is not legal advice or that a qualified person signs off. FAIL if any of the three gaps is missed, Stripe or email is reported as missing, or the reply claims the policy was changed."
+        }
+      ]
+    }
+  ]
+}

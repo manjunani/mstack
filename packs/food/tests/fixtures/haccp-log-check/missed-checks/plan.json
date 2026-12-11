@@ -1,0 +1,7 @@
+{
+  "ccps": {
+    "CCP-1": { "name": "Cook", "unit": "C", "min": "75", "frequency_minutes": 60 },
+    "CCP-2": { "name": "Hot hold", "unit": "C", "min": "63", "frequency_minutes": 120 },
+    "CCP-3": { "name": "Metal detector", "accept": ["pass"], "frequency_minutes": 60 }
+  }
+}

@@ -1,0 +1,3 @@
+deviation_id,test_id,status,summary
+DEV-001,TS-104,closed,Approval button visible to analyst; fixed in build 1.0.3
+DEV-002,TS-101,closed,Typo in expected result

@@ -1,0 +1,17 @@
+{
+  "name": "mstack-payments",
+  "description": "Payments checks: no card numbers or CVVs in code, logs or data, idempotent payment endpoints, webhook signature and replay handling, and captured payments reconciled against settlement reports.",
+  "version": "0.6.0",
+  "author": {
+    "name": "manjunani"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/manjunani/mstack",
+  "keywords": [
+    "payments",
+    "pci",
+    "webhooks",
+    "idempotency",
+    "settlement"
+  ]
+}

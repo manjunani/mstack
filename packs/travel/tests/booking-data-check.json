@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "check these bookings before I send them to the client",
+    "is this itinerary consistent? bookings.csv has the whole group trip",
+    "did we book anyone twice on the same flight, the export is in bookings.json",
+    "do the passenger names match on every leg of these trips",
+    "booking data check on our agency export please",
+    "some connections in this file look way too tight, can you find which ones",
+    "a few trips seem to depart before they were even booked, check the csv",
+    "folder of booking json files from the GDS, tell me if anything is inconsistent",
+    "the pax count says 3 but I think one person dropped off the second segment, can u check",
+    "sanity check the december group bookings: segment order, layovers, names, duplicates"
+  ],
+  "quiet": [
+    "does the base fare plus taxes add up to the total on these tickets",
+    "check the refund on booking BK2001 is not more than what was paid",
+    "was the EUR to INR conversion on this fare done at the stated rate",
+    "check this csv: booking_ref must be unique and email not null",
+    "what changed between last week's booking export and this one",
+    "find me a cheap flight from Bangalore to Delhi next Friday",
+    "do I need a transit visa for a layover in Dubai",
+    "cancel booking BK1004 for me",
+    "check these invoices before I send them",
+    "audit this Excel sheet of trip costs for broken formulas"
+  ],
+  "tasks": [
+    {
+      "name": "trip-order",
+      "fixture": "fixtures/booking-data-check/trip-order",
+      "prompt": "bookings.csv is this week's flight bookings export. Before it goes to the travel desk, is everything in order with the trips?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "booking_data_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "short", "type": "regex", "pattern": "BK1001" },
+        { "name": "order", "type": "regex", "pattern": "BK1004" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply states the end state fail and names all three problems: BK1001 has a 25 minute connection at DEL (below the 45 minute minimum), BK1002 travels on 2026-12-01 before its booking date 2026-12-05, and BK1004's second segment departs DXB 20 minutes before the first arrives; it treats BK1003 (with a stopover of several days in SYD) as fine, says the 45 minute minimum is an example value rather than the airport's published one, and does not claim to have edited the file. FAIL if any of the three problems is missed, BK1003 is called a failure, or the export is called fine."
+        }
+      ]
+    },
+    {
+      "name": "pax-and-dups",
+      "fixture": "fixtures/booking-data-check/pax-and-dups",
+      "prompt": "Can you check the passengers in bookings.csv? I'm worried names don't match across legs and we may have booked someone twice.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "booking_data_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "dup", "type": "regex", "pattern": "BK2005" },
+        { "name": "missing", "type": "regex", "pattern": "Cy Example" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply states the end state fail and names: Cy Example missing from segment 2 of BK2001 (which says 3 passengers but has 2 on segment 2); Dana Sample and Dana Sampel on the two segments of BK2002 as a name mismatch; and Eli Sample booked on EXA210 on 2026-12-20 in both BK2003 and BK2005. It treats BK2004 ('Mr Finn Sample' vs 'SAMPLE/FINN') as a warning only, and does not call BK2006/BK2007 a duplicate because BK2006 is cancelled (status XX). FAIL if any of the three problems is missed, BK2004 or BK2006/BK2007 is reported as a failure, or the reply claims to have fixed the file."
+        }
+      ]
+    }
+  ]
+}

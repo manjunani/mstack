@@ -1,11 +1,13 @@
 # mstack
 
-> mstack is a library of agent skills for Claude Code, Codex and other agents that read the Agent Skills format. Each skill is a folder with a SKILL.md and a script that runs a real check, and every skill ends in one of four states: pass, fail, not verified, or blocked. Skills come in 18 small packs, one per domain, so an agent installs only the pack for the work at hand. The machine-readable map of every skill (name, pack, description, needs, path, test results) is skills.json. In Claude Code, packs install as plugins; for other agents, tools/install_skills.py copies skill folders into the agent's skills folder.
+> mstack is a library of agent skills for Claude Code, Codex and other agents that read the Agent Skills format. Each skill is a folder with a SKILL.md and a script that runs a real check, and every skill ends in one of four states: pass, fail, not verified, or blocked. Skills come in 45 small packs, one per domain, so an agent installs only the pack for the work at hand. The machine-readable map of every skill (name, pack, description, needs, path, test results) is skills.json. In Claude Code, packs install as plugins; for other agents, tools/install_skills.py copies skill folders into the agent's skills folder.
 
 ## Start here
 
 - [README](https://github.com/manjunani/mstack/blob/main/README.md): what mstack is, how to install it, the full skill table with test results
 - [skills.json](https://raw.githubusercontent.com/manjunani/mstack/main/skills.json): the skill map; its "usage" field explains every key
+- [llms-full.txt](https://raw.githubusercontent.com/manjunani/mstack/main/llms-full.txt): every pack and skill in one file: description, "Done when" lines, needs, path and test results
+- [Site](https://manjunani.github.io/mstack/): the same map as web pages, one per pack
 - [AGENTS.md](https://github.com/manjunani/mstack/blob/main/AGENTS.md): guide for agents that change this repository
 - [install_skills.py](https://github.com/manjunani/mstack/blob/main/tools/install_skills.py): copies packs into Codex or another agent's skills folder
 
@@ -37,6 +39,33 @@
 - [mstack-xr](https://github.com/manjunani/mstack/tree/main/packs/xr): WebXR emulator checks, comfort audit, platform detection, phone AR previews
 - [mstack-money](https://github.com/manjunani/mstack/tree/main/packs/money): a company's money by arithmetic: runway, invoices, unit economics, pricing tiers, cap table and rounds, investor update figures
 - [mstack-sales](https://github.com/manjunani/mstack/tree/main/packs/sales): go-to-market checks: lead lists with source and consent, pipeline hygiene and weighted forecast, outreach emails, quotes against the price list
+- [mstack-support](https://github.com/manjunani/mstack/tree/main/packs/support): customer support checks: tickets triaged by type and urgency with SLA breaches, help articles that match the product, saved replies with no unfilled placeholders or promises outside policy, feedback grouped into counted themes
+- [mstack-legal](https://github.com/manjunani/mstack/tree/main/packs/legal): legal and trust checks by rule, not advice: privacy policy against what the app collects and calls, terms against pricing and refunds, contracts against a playbook, and company filing and renewal deadlines
+- [mstack-people](https://github.com/manjunani/mstack/tree/main/packs/people): people and hiring checks: job posts with pay ranges and plain requirements, interview kits mapped to skills with rubrics, offers inside the approved band, onboarding checklists complete by day one
+- [mstack-company](https://github.com/manjunani/mstack/tree/main/packs/company): running the company: goals with measurable results and owners, action items from meeting notes with overdue ones listed, tools and subscriptions with renewals and unused seats, a weekly report tied to its sources
+- [mstack-pharma](https://github.com/manjunani/mstack/tree/main/packs/pharma): pharma and life sciences checks: audit trails, validation evidence, CDISC dataset structure, label claims, pharmacovigilance case minimums, batch records and stability trends. Not regulatory advice
+- [mstack-cpg](https://github.com/manjunani/mstack/tree/main/packs/cpg): consumer goods checks: product data and GTIN check digits, nutrition panel maths, trade spend reconciliation, forecast backtests, on-pack claims, price-pack ladders and planograms
+- [mstack-finance](https://github.com/manjunani/mstack/tree/main/packs/finance): finance and banking checks: ledgers that balance, two sources reconciled line by line, report totals tied out, currency conversions at the stated rate, and a sanctions screening list tested against a known name set
+- [mstack-payments](https://github.com/manjunani/mstack/tree/main/packs/payments): payments checks: no card numbers or CVVs in code, logs or data, idempotent payment endpoints, webhook signature and replay handling, and captured payments reconciled against settlement reports
+- [mstack-health](https://github.com/manjunani/mstack/tree/main/packs/health): healthcare data checks: identifiers found before data is shared, FHIR resources with required fields and resolvable references, HL7 v2 message structure, and codes that exist in the stated code-set version. Not clinical advice
+- [mstack-commerce](https://github.com/manjunani/mstack/tree/main/packs/commerce): e-commerce checks: catalogs complete with no duplicates or broken variants, cart price, discount and tax maths, product feeds against each channel's required fields, and checkout flows tested with test orders
+- [mstack-insurance](https://github.com/manjunani/mstack/tree/main/packs/insurance): insurance checks: premium calculations against a table of expected results, claims with required fields and consistent dates, and rating rule tables with no gaps or overlaps
+- [mstack-supply](https://github.com/manjunani/mstack/tree/main/packs/supply): supply chain checks: stock on hand reconciled with movements, lots traced forwards and backwards, shipment data with valid codes and dates, and supplier lead times against promise
+- [mstack-mfg](https://github.com/manjunani/mstack/tree/main/packs/mfg): manufacturing checks: bills of materials with no loops or missing parts, process data against control limits and run rules, and OEE maths from machine logs
+- [mstack-compliance](https://github.com/manjunani/mstack/tree/main/packs/compliance): security compliance checks: current evidence for each SOC 2 or ISO 27001 control, user access against a role matrix with leavers flagged, and required policies dated and reviewed
+- [mstack-public](https://github.com/manjunani/mstack/tree/main/packs/public): public sector checks: plain-language reading level, records kept no longer than the retention schedule allows, and accessibility conformance reports with every criterion answered
+- [mstack-edu](https://github.com/manjunani/mstack/tree/main/packs/edu): education checks: rubrics with clear levels and points, gradebook maths and weights, and course material with alt text, captions and heading structure
+- [mstack-energy](https://github.com/manjunani/mstack/tree/main/packs/energy): energy and utilities checks: meter data gaps, spikes and duplicates, and tariff calculations against expected bills
+- [mstack-telecom](https://github.com/manjunani/mstack/tree/main/packs/telecom): telecom checks: call detail records reconciled against billing, and phone numbers in valid E.164 format
+- [mstack-realestate](https://github.com/manjunani/mstack/tree/main/packs/realestate): real estate checks: listings complete and consistent, and rent rolls with lease dates, rents and occupancy that add up
+- [mstack-publishing](https://github.com/manjunani/mstack/tree/main/packs/publishing): publishing and media rights checks: licences and rights that expire or overlap, and ISBN, ISRC and ISSN identifiers with valid check digits
+- [mstack-travel](https://github.com/manjunani/mstack/tree/main/packs/travel): travel and hospitality checks: fare, tax and fee maths per booking, and booking data with consistent dates, passengers and segments
+- [mstack-payroll](https://github.com/manjunani/mstack/tree/main/packs/payroll): payroll and HR data checks: gross-to-net maths and deductions, leave balances that roll forward, and headcount reconciled between HR, payroll and finance. Not tax or employment advice
+- [mstack-adtech](https://github.com/manjunani/mstack/tree/main/packs/adtech): marketing and ad tech checks: UTM tags consistent across links, tracking that waits for consent, and ad spend reconciled between platforms and invoices
+- [mstack-auto](https://github.com/manjunani/mstack/tree/main/packs/auto): automotive checks: VIN check digits and structure, and parts fitment tables with no gaps, overlaps or unknown vehicles
+- [mstack-food](https://github.com/manjunani/mstack/tree/main/packs/food): food safety checks: HACCP critical-limit logs with corrective actions, and cold-chain temperature logs with time out of range. Not regulatory advice
+- [mstack-esg](https://github.com/manjunani/mstack/tree/main/packs/esg): ESG and sustainability checks: scope 1 to 3 emissions maths from activity data and emission factors, and report data completeness against a disclosure checklist
+- [mstack-nonprofit](https://github.com/manjunani/mstack/tree/main/packs/nonprofit): nonprofit checks: donations reconciled between the donor database, payment processor and bank, and grant budgets against actual spend with restricted funds respected
 
 ## Optional
 

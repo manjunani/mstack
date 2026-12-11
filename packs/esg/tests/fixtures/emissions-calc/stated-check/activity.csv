@@ -1,0 +1,6 @@
+id,site,period,scope,category,activity,quantity,unit,stated_tco2e
+B1,Example Works,2025,1,Stationary combustion,natural-gas,25000,kWh,5.000
+B2,Example Works,2025,1,Mobile combustion,diesel,2000,L,5.400
+B3,Example Works,2025,2,Purchased electricity,grid-electricity,50,MWh,0.020
+B4,Example Works,2025,3,6,business-travel-air,10000,pmi,1.500
+B5,Example Works,2025,3,1,purchased-goods-spend,8000,USD,4.000

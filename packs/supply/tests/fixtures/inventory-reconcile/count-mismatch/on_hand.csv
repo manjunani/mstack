@@ -1,0 +1,5 @@
+sku,location,on_hand,unit_cost
+SKU-100,WH-A,47,4.50
+SKU-200,WH-B,0,12.00
+SKU-300,WH-A,18,3.00
+SKU-400,WH-B,0,8.25

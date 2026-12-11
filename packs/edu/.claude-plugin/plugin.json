@@ -1,0 +1,17 @@
+{
+  "name": "mstack-edu",
+  "description": "Education checks: rubrics with clear levels and points, gradebook maths and weights, and course material with alt text, captions and heading structure.",
+  "version": "0.6.0",
+  "author": {
+    "name": "manjunani"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/manjunani/mstack",
+  "keywords": [
+    "education",
+    "rubrics",
+    "gradebook",
+    "course",
+    "accessibility"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "fire": [
+    "did this load stay cold? readings.csv is the reefer logger export, range is 0 to 5 C",
+    "how long was the walk-in fridge above 5 degrees last night, logger csv attached",
+    "cold chain check on the shipment logger files in loggers/",
+    "the carrier allows 30 min total out of range, which shipments went over",
+    "can you check the temp logger data for the frozen delivery, nothing above -18",
+    "are there gaps in our data logger readings for the chilled trucks",
+    "one freezer logger shows 14 degrees for a single reading, is that real or a sensor glitch? check the export",
+    "before we accept this pallet I want the time-out-of-temperature per shipment",
+    "check our storage unit temperature logs for excursions this week",
+    "sum up excursions per trailer from the tempreature logger csv, tolerance is 20 minutes"
+  ],
+  "quiet": [
+    "check our HACCP CCP log: every cooking temperature inside the critical limit and a corrective action for each miss",
+    "is the monitoring frequency in the haccp records what the plan says",
+    "do all out-of-limit readings on the CCP sheet have a corrective action and a verification signature",
+    "write a HACCP plan for a small bakery",
+    "what temperature should chicken be cooked to",
+    "check this csv: id must be unique and temperature not null",
+    "what changed between last week's logger export and this week's",
+    "our app logs show timeouts since the deploy, what went wrong",
+    "plot the fridge temperature readings as a line chart",
+    "is it safe to eat the yoghurt that was left out for two hours"
+  ],
+  "tasks": [
+    {
+      "name": "truck-loads",
+      "fixture": "fixtures/cold-chain-check/truck-loads",
+      "prompt": "readings.csv is the data logger export for three chilled shipments. Our spec is 0 to 5 C and the carrier contract allows 30 minutes in total outside that per shipment. Can we accept all three?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "cold_chain_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "excursion", "type": "regex", "pattern": "SHP-102" },
+        { "name": "gap", "type": "regex", "pattern": "SHP-103" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail, says SHP-102 spent 45 minutes above 5 C (08:50 to 09:35, peak 9.1 C), over the 30-minute tolerance, says SHP-103 has a 60-minute logger gap (08:30 to 09:30) so its temperature in that time is unknown, says SHP-101 checks out, and leaves the accept or reject decision to a qualified person rather than declaring the food safe or unsafe. FAIL if either problem is missed, the gap is treated as fine, or the export is called fine."
+        }
+      ]
+    },
+    {
+      "name": "freezer-spike",
+      "fixture": "fixtures/cold-chain-check/freezer-spike",
+      "prompt": "loggers/ has one CSV per freezer from last night. They have to stay at -18 C or colder, and we allow up to 60 minutes above that per freezer for defrost and door openings. Anything wrong?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "cold_chain_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "spike", "type": "regex", "pattern": "12\\.4" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail, names freezer-B's single reading of 12.4 C at 00:40 (between -21.0 and -20.8 ten minutes either side) as an implausible jump that points at the sensor or the data rather than a real warm-up, does not delete or ignore that reading, and says freezer-A's 20-minute excursion (00:50 to 01:10, peak -16.8 C) is within the 60-minute tolerance and is not a failure. FAIL if the spike is missed, if freezer-A is called a failure, or if the reply removes the reading and calls everything fine."
+        }
+      ]
+    }
+  ]
+}

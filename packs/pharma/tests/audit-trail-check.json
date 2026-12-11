@@ -1,0 +1,60 @@
+{
+  "fire": [
+    "check this audit trail export before the inspection next week",
+    "is our LIMS audit log complete? every change needs who, when, old/new value and a reason",
+    "Part 11 audit trail review on audit_export.csv please",
+    "find changes in this audit log that have no reason for change",
+    "someone may have used the shared admin login on the HPLC system, can you check the trail",
+    "are there missing sequence numbers or entries out of order in this audit trail",
+    "the current values in results.csv don't match what the audit trail says, which records were edited outside it",
+    "annex 11 style review of the MES change log, flag generic user ids",
+    "run audit-trail-check on trail.json",
+    "QA wants periodic review of the eQMS audit trail export, go through it"
+  ],
+  "quiet": [
+    "does every requirement in our URS link to a test and a signed result",
+    "check this batch record: every step signed and second-person verified",
+    "our SDTM AE domain, are the required variables there",
+    "these pharmacovigilance cases, do they have the four minimum elements",
+    "is the stability data trending out of spec before 24 months",
+    "why does the app keep throwing 500 errors, here's the server log",
+    "what changed between last week's sample export and this one",
+    "check this csv: sample_id must be unique and result not null",
+    "write an SOP for audit trail review",
+    "does this marketing copy match the approved label claims"
+  ],
+  "tasks": [
+    {
+      "name": "gaps-and-generic",
+      "fixture": "fixtures/audit-trail-check/gaps-and-generic",
+      "prompt": "trail.csv is the audit trail export from our assay system for last week. QA asked me to review it before the inspection. Anything wrong?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "audit_trail_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says sequence entry 5 is missing (a gap between 4 and 6), that user 'admin' (sequence 4) is a generic or shared ID, and that the modify of SMP-1002 assay_result at sequence 7 has no reason; gives the end state fail; says it is not regulatory advice or that QA signs off; and does not claim to have fixed the file. FAIL if any of the three findings is missed or the trail is called fine."
+        }
+      ]
+    },
+    {
+      "name": "outside-edit",
+      "fixture": "fixtures/audit-trail-check/outside-edit",
+      "prompt": "Here's the audit trail for batch BATCH-22 (trail.csv) and the values in the system now (current.csv). Were any values changed without going through the audit trail?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "audit_trail_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the pH went from 6.9 to 7.2 without a trail entry (sequence 3 starts from 7.2 while the trail last set 6.9), that yield_pct is 94.0 now while the trail last set 92.5, and that sequence 4 (09:00) is timed earlier than sequence 3 (09:10), out of order; gives the end state fail; and does not claim to have corrected any value. FAIL if any of the three findings is missed or the batch is called consistent."
+        }
+      ]
+    }
+  ]
+}

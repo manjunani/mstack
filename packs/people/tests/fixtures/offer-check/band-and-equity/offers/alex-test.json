@@ -1,0 +1,12 @@
+{
+  "candidate": "Alex Test",
+  "title": "Staff Engineer",
+  "level": "L4",
+  "location": "Example Town B",
+  "currency": "USD",
+  "base_salary": "150000",
+  "base_salary_words": "one hundred fifty thousand US dollars",
+  "equity": "6000 options",
+  "start_date": "2027-10-04",
+  "signing_date": "2027-09-10"
+}

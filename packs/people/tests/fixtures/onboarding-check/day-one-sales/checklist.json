@@ -1,0 +1,14 @@
+{
+  "hire": {"name": "Test Hire B", "role": "sales", "start_date": "2026-12-14", "email": "hire.b@example.com"},
+  "items": [
+    {"item": "Email account", "category": "accounts", "owner": "IT Desk", "due_date": "2026-12-11", "status": "done", "done_date": "2026-12-10"},
+    {"item": "CRM account", "category": "accounts", "owner": "Sales Ops", "due_date": "2026-12-14", "status": "pending"},
+    {"item": "Laptop", "category": "equipment", "owner": "IT Desk", "due_date": "2026-12-12", "status": "delivered", "done_date": "2026-12-12"},
+    {"item": "Phone", "category": "equipment", "owner": "IT Desk", "due_date": "2026-12-12", "status": "delivered", "done_date": "2026-12-11"},
+    {"item": "Signed employment contract", "category": "documents", "owner": "HR Ops", "due_date": "2026-12-18", "status": "pending"},
+    {"item": "Tax form", "category": "documents", "owner": "HR Ops", "due_date": "2026-12-14", "status": "received", "done_date": "2026-12-14"},
+    {"item": "Code of conduct training", "category": "trainings", "owner": "HR Ops", "due_date": "2026-12-18", "status": "pending"},
+    {"item": "Product training", "category": "trainings", "owner": "Sales Enablement", "due_date": "2026-12-23", "status": "pending"},
+    {"item": "Parking permit", "category": "equipment", "owner": "Facilities", "due_date": "2026-12-16", "status": "pending"}
+  ]
+}

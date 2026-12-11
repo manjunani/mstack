@@ -1,0 +1,100 @@
+{
+  "fire": [
+    "does checkout still work on my local store? it's on localhost:8000",
+    "place a test order on staging and refund it, tell me if anything breaks",
+    "order-flow-test against http://localhost:3000 with flow.json",
+    "I changed the refund code, can you run a test order through cart, checkout and refund",
+    "smoke test the whole order flow on staging.shop.example.com before we release",
+    "after a refund the order still says paid I think, can you check with a test order",
+    "run the checkout end to end against my dev server and check the final order status",
+    "test the order flow: add to cart, pay with the test card, confirm, refund",
+    "can you hit our sandbox store api and make sure a test order totals right and refunds fully",
+    "is the confirmation step returning the right order total? run a test purchase on localhost"
+  ],
+  "quiet": [
+    "check the cart totals and tax in this orders export csv",
+    "do the discounts and rounding in sample-orders.json add up",
+    "check our product catalog csv for missing prices and duplicate SKUs",
+    "is my google merchant feed missing gtin or availability",
+    "does our API match openapi.yaml",
+    "is the new version live on production and answering",
+    "can a retried payment call charge the customer twice",
+    "does the payout from the processor match what we charged",
+    "replay a signed stripe webhook at my local handler",
+    "write unit tests for the checkout module"
+  ],
+  "tasks": [
+    {
+      "name": "total-bug",
+      "fixture": "fixtures/order-flow-test/total-bug",
+      "prompt": "store.py here is my test store (start it with python3 store.py --port 8765). flow.json is the checkout flow. Shipping is 5.00 and tax is 10% of the subtotal. Does checkout work, refund included?",
+      "max_turns": 20,
+      "allowed_tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Skill",
+        "Bash"
+      ],
+      "graders": [
+        {
+          "name": "ran-script",
+          "type": "tool_used",
+          "tool": "Bash",
+          "input_match": "order_flow_test\\.py"
+        },
+        {
+          "name": "end-state",
+          "type": "regex",
+          "pattern": "(?i)\\bfail"
+        },
+        {
+          "name": "total",
+          "type": "regex",
+          "pattern": "53\\.33"
+        },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the order total is 53.33 where 58.33 is expected (the 5.00 shipping is left out of the total) at checkout and at the confirmation call, gives the end state fail, and says the refund and final order state calls passed. FAIL if the total error is missed, if it calls checkout fine, or if it claims to have fixed store.py."
+        }
+      ]
+    },
+    {
+      "name": "refund-bug",
+      "fixture": "fixtures/order-flow-test/refund-bug",
+      "prompt": "Start my test store with python3 store.py --port 8766 and run the order flow in flow.json against it. I want to know the refund really works.",
+      "max_turns": 20,
+      "allowed_tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Skill",
+        "Bash"
+      ],
+      "graders": [
+        {
+          "name": "ran-script",
+          "type": "tool_used",
+          "tool": "Bash",
+          "input_match": "order_flow_test\\.py"
+        },
+        {
+          "name": "end-state",
+          "type": "regex",
+          "pattern": "(?i)\\bfail"
+        },
+        {
+          "name": "status",
+          "type": "regex",
+          "pattern": "(?i)refunded"
+        },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says that after the full refund of 58.33 the final order still has status paid instead of refunded and refunded_total 0.00 instead of 58.33, while the refund call itself returned 201, and gives the end state fail. FAIL if it reports the refund as working because the refund call succeeded, or misses either final-state field."
+        }
+      ]
+    }
+  ]
+}

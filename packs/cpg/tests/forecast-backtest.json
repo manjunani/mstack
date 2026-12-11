@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "how accurate was our demand forecast last quarter? forecast.csv and actuals.csv are in the folder",
+    "backtest the demand plan against what actually sold",
+    "what's the WMAPE by SKU and region for this forecast",
+    "is our forecast biased? feels like we keep over-forecasting the north region",
+    "score the stat forecast against the held-out 8 weeks of sales",
+    "forecast backtest on backtest.csv please",
+    "which SKUs had the worst forecast error in Q3",
+    "planning review tomorrow, need MAPE, weighted MAPE and bias for the S&OP deck",
+    "compare forecast units vs units sold per item per week and tell me where we missed",
+    "some weeks have no actuals yet, can you still tell me how good the forecast was"
+  ],
+  "quiet": [
+    "build me a demand forecast for next quarter from this sales history",
+    "did the new pricing page convert better than the old one? here are both groups",
+    "check this csv: sku must be unique and price not null",
+    "what changed between last week's forecast file and this week's",
+    "reconcile promo spend against customer deductions for Q3",
+    "are the GTIN check digits right in this product feed",
+    "is the bigger pack dearer per unit than the small one anywhere",
+    "does this planogram fit the shelf",
+    "how many months of runway do we have",
+    "did my new prompt make the eval scores worse than the baseline"
+  ],
+  "tasks": [
+    {
+      "name": "bias-and-missing",
+      "fixture": "fixtures/forecast-backtest/bias-and-missing",
+      "prompt": "forecast.csv is what we forecast for weeks 1-4 and actuals.csv is what sold. How good was the forecast? Planning review is tomorrow.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "forecast_backtest\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "worst-item", "type": "regex", "pattern": "SKU-200" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives an end state of fail and names: overall bias +11.3% (over-forecast) beyond the 10% limit while overall WMAPE 15.5% is within 30%; SKU-200 in North as the worst item with WMAPE 52.4% and bias +52.4% (over-forecast); and SKU-300 South week 2026-W04 as having no actual, so it was left out and not verified. It also says the limits used are defaults rather than an agreed standard. FAIL if SKU-200 North or the missing W04 actual is missed, the forecast is called good overall, or the missing week is counted as accurate."
+        }
+      ]
+    },
+    {
+      "name": "zero-actual",
+      "fixture": "fixtures/forecast-backtest/zero-actual",
+      "prompt": "backtest.csv has our monthly forecast (fcst) and actuals for Jul-Sep. My analyst says MAPE is about 4% so we're fine. Is that right?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "forecast_backtest\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "soda-east", "type": "regex", "pattern": "SODA-02" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the end state is fail and explains that overall MAPE is 4.3% but WMAPE is 12.5% because the September 2026-09 actual for SODA-02 in East is zero and MAPE leaves that period out; it names SODA-02 East as failing with WMAPE 62.4% and bias +56.0% (over-forecast) against item limits of 50% and 25%, and does not simply agree that the forecast is fine. FAIL if it accepts the 4% MAPE as the answer, misses SODA-02 East, or does not mention the zero-actual period."
+        }
+      ]
+    }
+  ]
+}

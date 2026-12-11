@@ -1,0 +1,9 @@
+{
+  "resourceType": "Observation",
+  "id": "obs-bp-1",
+  "status": "done",
+  "code": { "coding": [{ "system": "http://www.loinc.org", "code": "8480-6", "display": "Systolic blood pressure" }] },
+  "subject": { "reference": "Patient/pat-1" },
+  "effectiveDateTime": "2026-11-03T08:00:00Z",
+  "valueQuantity": { "value": 128, "unit": "mmHg", "system": "http://unitsofmeasure.org", "code": "mm[Hg]" }
+}

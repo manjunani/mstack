@@ -1,0 +1,6 @@
+claim_id,claim_type,policy_number,policy_start,policy_end,loss_date,report_date,payment_date,claimed_amount,paid_amount,vehicle_reg,property_address,country_of_loss,documents
+CLM-2001,property-water,POL-601,2026-01-01,2026-12-31,2026-02-10,2026-02-11,2026-03-15,3100.00,3000.00,,2 Sample Road,,claim form; photos; repair quote
+CLM-2002,motor-accident,POL-602,2025-06-01,2026-05-31,2026-06-14,2026-06-15,,2700.00,,TEST-333,,,claim form; police report; repair estimate
+CLM-2003,motor-accident,POL-603,2026-01-01,2026-12-31,2026-04-20,2026-04-18,,1500.00,,TEST-444,,,claim form; police report; repair estimate
+CLM-2004,travel-medical,POL-604,2026-08-01,2026-08-31,2026-08-09,2026-08-12,2026-08-05,620.00,600.00,,,Exampleland,claim form; medical report; receipts
+CLM-2005,pet-vet,POL-605,2026-01-01,2026-12-31,2026-09-01,2026-09-02,,300.00,,,,,claim form; vet invoice

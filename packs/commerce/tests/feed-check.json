@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "will google merchant center reject my product feed? products.csv attached",
+    "half my items are disapproved in Merchant Center, can you find what's wrong in the feed",
+    "check my facebook catalog feed before I upload it",
+    "feed-check on feed.xml for meta please",
+    "is the price column in my shopping feed in the right format, I think the currency is missing",
+    "validate this product feed xml against the google shopping required attributes",
+    "are my GTINs valid in the feed? some barcodes look off",
+    "the marketplace keeps bouncing my listing upload file, which rows break their rules",
+    "titles too long for google shopping? check the export before I submit it",
+    "sanity check the instagram shop product feed: availability values, image links, required fields"
+  ],
+  "quiet": [
+    "find duplicate SKUs and products with no price or image in my store catalog",
+    "do all variants in catalog.csv share a parent and differ in size or colour",
+    "the cart total is off by a cent with the discount and tax, check these orders",
+    "test the checkout on my staging store with a test order and a refund",
+    "check every product link on my site for 404s",
+    "is the schema.org Product markup on my product pages valid",
+    "check this csv: id must be unique and email not null",
+    "write product descriptions for my new mugs",
+    "set up a Google Merchant Center account for my shop",
+    "what changed between last week's product export and this one"
+  ],
+  "tasks": [
+    {
+      "name": "google-csv",
+      "fixture": "fixtures/feed-check/google-csv",
+      "prompt": "products.csv is the feed I'm about to upload to Google Merchant Center. Will it go through?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "feed_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "items", "type": "regex", "pattern": "SKU-003[\\s\\S]*SKU-006|SKU-006[\\s\\S]*SKU-003" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives an end state of fail and names all four problems: SKU-003 price 19.99 has no currency code, SKU-004 availability 'In Stock' is not a Google value (in_stock), SKU-005 image_link images/dripper.jpg is not an absolute URL, and SKU-006 GTIN 2000000000061 has a wrong check digit; says SKU-001 and SKU-002 have no failures; mentions that the rule set is a dated, unverified subset or that links were not fetched; and does not claim to have edited the file. FAIL if any of the four is missed, another item is called wrong, or the feed is called ready."
+        }
+      ]
+    },
+    {
+      "name": "meta-xml",
+      "fixture": "fixtures/feed-check/meta-xml",
+      "prompt": "Can you check feed.xml before it goes into our Facebook and Instagram catalog?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "feed_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "items", "type": "regex", "pattern": "M-2[\\s\\S]*M-4|M-4[\\s\\S]*M-2" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives an end state of fail and names all three problems: M-2 title is 218 characters over Meta's 200 limit, M-3 has no brand (required by Meta), and M-4 sale price 19.00 EUR is not below its price 16.00 EUR; treats 'in stock' as a valid Meta availability value; says M-1 has no failures; and does not claim the feed was fixed. FAIL if any of the three is missed, 'in stock' is called wrong for Meta, or the feed is called fine."
+        }
+      ]
+    }
+  ]
+}

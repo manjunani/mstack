@@ -1,0 +1,6 @@
+order_id,currency,sku,qty,unit_price,line_discount,line_total,tax_class,subtotal,discount_code,order_discount,shipping_method,shipping,tax_total,total
+ORD-1001,USD,MUG-BLUE,2,20.00,0.00,40.00,standard,40.00,,0.00,STANDARD,5.00,4.00,49.00
+ORD-1002,USD,MUG-BLUE,3,20.00,0.00,60.00,standard,60.00,,0.00,STANDARD,5.00,6.00,71.00
+ORD-1003,USD,MUG-RED,4,20.00,0.00,80.00,standard,80.00,SAVE10,10.00,STANDARD,0.00,7.00,77.00
+ORD-1004,USD,TEAPOT-S,1,30.00,0.00,30.00,standard,40.00,FIVEOFF,5.00,STANDARD,5.00,3.51,43.51
+ORD-1004,USD,COASTER-4,1,15.00,5.00,10.00,standard,40.00,FIVEOFF,5.00,STANDARD,5.00,3.51,43.51

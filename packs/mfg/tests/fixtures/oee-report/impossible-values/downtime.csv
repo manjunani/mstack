@@ -1,0 +1,7 @@
+machine,start,end,reason,planned
+PRESS-1,2026-11-03 09:10,2026-11-03 09:55,die jam,no
+PRESS-1,2026-11-03 17:00,2026-11-03 17:20,coil change,no
+PRESS-1,2026-11-04 01:00,2026-11-04 01:30,sensor fault,no
+PRESS-2,2026-11-03 10:00,2026-11-03 10:30,hydraulic leak,no
+PRESS-2,2026-11-03 15:00,2026-11-03 15:40,die change,yes
+PRESS-2,2026-11-03 23:00,2026-11-03 23:25,no material,no

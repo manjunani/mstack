@@ -1,0 +1,60 @@
+{
+  "fire": [
+    "what company filings and tax returns are due in the next 30 days? the list is in deadlines.csv",
+    "did we miss any deadline? compliance list attached as compliance.csv",
+    "turn our filing and renewal schedule into a calendar file I can import",
+    "company-calendar on obligations.csv please",
+    "who owns the trade licence renewal, and is anything in our deadlines sheet without an owner",
+    "we have yearly and quarterly filings in a csv with rules like 'yearly 04-30', expand them into actual dates for next year",
+    "which statutory filings are overdue as of today according to our tracker export",
+    "make me an .ics of the annual return, payroll tax and licence renewal dates from this csv",
+    "check our regulatory deadline list before the board meeting: overdue, due soon, missing owners",
+    "the accountant sent a csv of tax due dates per authority, what's coming up this quarter"
+  ],
+  "quiet": [
+    "does this contract auto-renew and what's the notice period?",
+    "check the invoices in invoices.csv for overdue unpaid ones",
+    "does our privacy policy mention the analytics SDK we use",
+    "do our terms of service state the 14 day refund window we actually offer",
+    "when is the corporate tax return due in Germany this year",
+    "add a meeting with the auditor to my Google calendar on Friday",
+    "check this csv: id must be unique and email not null",
+    "how many months of runway do we have from this bank export",
+    "remember that we decided to file the annual return ourselves",
+    "review the non-compete clause in this employment contract"
+  ],
+  "tasks": [
+    {
+      "name": "overdue-and-owner",
+      "fixture": "fixtures/company-calendar/overdue-and-owner",
+      "prompt": "deadlines.csv is our list of company filings and renewals. Today is 2026-12-10. Are we behind on anything, and what is coming up in the next month?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "company_calendar\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail(ed|s)?\\b" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the Sales tax return occurrence due 2026-10-20 is overdue (done only through 2026-07-20), says the Trade licence renewal has no owner, lists Payroll tax filing due 2026-12-15 and Trade licence renewal due 2026-12-31 as coming up, gives the end state fail, and does not claim the file was changed or that the dates are legally confirmed. FAIL if either problem is missed, the list is called fine, or a deadline not in the file is presented as fact."
+        }
+      ]
+    },
+    {
+      "name": "not-judged",
+      "fixture": "fixtures/company-calendar/not-judged",
+      "prompt": "As of 2026-12-10, is our compliance calendar in deadlines.csv all in order?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "company_calendar\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)not verified" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says Annual accounts (yearly 09-30, no done_through) cannot be judged for the 2026-09-30 occurrence, says the Data protection fee rule 'every year on renewal day' could not be read, mentions Insurance renewal due 2027-01-05 as coming up, gives the end state not verified (not pass), and does not invent a date for the data protection fee. FAIL if the calendar is called in order or either row is assumed done."
+        }
+      ]
+    }
+  ]
+}

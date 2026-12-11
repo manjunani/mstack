@@ -1,0 +1,7 @@
+licence_id,asset,licensee,territory,media,start,end,exclusive,status
+R-201,Copper Kite,Example Press Ltd,GB,print,2023-01-01,2026-06-30,yes,live
+R-202,Copper Kite,Example Press Ltd,GB,print,2026-07-01,2029-06-30,yes,live
+R-203,Quiet Orchard,Sample Books Inc,US,ebook,2024-02-01,2027-01-20,no,live
+R-204,Quiet Orchard,Example Press Ltd,GB,ebook,2024-02-01,2028-01-31,no,live
+R-205,Morning Ferry,Example Audio Co,WORLD,audio,2025-09-01,2027-08-31,yes,live
+R-206,Morning Ferry,Example Press Ltd,WORLD,print,2025-09-01,2027-08-31,no,live

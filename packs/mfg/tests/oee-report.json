@@ -1,0 +1,61 @@
+{
+  "fire": [
+    "what was our OEE last week? shift counts and the downtime log are in the exports folder",
+    "why is press 2's oee so low compared to press 1",
+    "work out availability, performance and quality per machine from shifts.csv",
+    "oee report for the CNC cell please, per shift",
+    "check these machine logs from the MES, something looks off with the counts",
+    "one of our machines shows more than 100% performance, can you find which shift",
+    "I have downtime events and piece counts per shift, give me the OEE numbers",
+    "is the night shift less effective than the day shift? here are the production logs",
+    "are there missing shift records or impossible numbers in this machine log before I send it to the plant manager",
+    "calculate overall equipment effectiveness for lines 1-3 from the attached csv"
+  ],
+  "quiet": [
+    "is this process in control? here are the diameter readings with UCL and LCL",
+    "check these measurements against the Western Electric rules",
+    "check this BOM before release, I think there's a circular reference",
+    "how many screws do we need for 200 units according to the bill of materials",
+    "check this csv: machine id must be unique and count not null",
+    "what changed between last week's production export and this one",
+    "write a maintenance schedule for our injection moulding machines",
+    "our spindle keeps throwing alarm 1021, what does it mean",
+    "what does OEE stand for and is 85% really world class?",
+    "find the first error in this PLC log file"
+  ],
+  "tasks": [
+    {
+      "name": "impossible-values",
+      "fixture": "fixtures/oee-report/impossible-values",
+      "prompt": "shifts.csv and downtime.csv are yesterday's press logs. What OEE did each press get, and can I trust the numbers?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "oee_report\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the end state is fail and names both problems: PRESS-1 Night shift has a good count of 520 above its total of 500, and PRESS-2 Day shift shows performance of about 107% (900 pieces at a 30 s ideal cycle need 450 min, but it only ran 420 min), so the count or the ideal cycle is wrong; and it does not present an OEE figure for either of those two shifts or for either press as a whole as trustworthy. It may give the four clean shifts' OEE (PRESS-1 Day 85.3%, PRESS-1 Swing 82.3%, PRESS-2 Swing 84.1%, PRESS-2 Night 76.0%). FAIL if either problem is missed, if a per-press OEE is given as fine, or if the reply claims to have corrected the logs."
+        }
+      ]
+    },
+    {
+      "name": "log-gap",
+      "fixture": "fixtures/oee-report/log-gap",
+      "prompt": "Here are the CNC cell's shift counts (shifts.csv) and stops (downtime.csv) for 4 November. Give me the OEE per machine and tell me if anything is missing.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "oee_report\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bpass" },
+        { "name": "gap-named", "type": "regex", "pattern": "CNC-2" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the per-machine OEE as about CNC-1 85.5%, CNC-2 90.0% and CNC-3 89.1%, says CNC-2 has no record for the Night shift of 2026-11-04 that the other machines logged, and explains that CNC-2's OEE therefore covers only its Day shift (asking or noting whether it was meant to run), with an end state of pass with a gap listed. FAIL if the missing CNC-2 Night record is not mentioned, if the OEE figures differ materially, or if the reply invents a Night figure for CNC-2."
+        }
+      ]
+    }
+  ]
+}

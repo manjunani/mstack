@@ -1,0 +1,8 @@
+listing_id,address,city,price,size_sqft,beds,baths,type,photos
+L-201,1 Harbour View Unit 2,Example City,520000,1300,2,2,apartment,12
+L-202,1 Harbour View Unit 5,Example City,540000,1350,2,2,apartment,11
+L-203,15 Quay Street,Example City,480000,1150,2,1,apartment,9
+L-204,22 Market Place Apt 3,Example City,45000,1000,2,1,apartment,8
+L-205,8 Mill Lane Flat 1,Example City,410000,1000,1,1,apartment,7
+L-206,30 River Road,Example City,500000,12,2,2,apartment,10
+L-207,5 Station Road,Example City,610000,1500,3,2,apartment,14

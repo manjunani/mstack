@@ -1,0 +1,6 @@
+item,authority,due_date,owner,status,done_through
+Annual return,Companies registry (example),yearly 06-30,ops@example.com,,2026-06-30
+Sales tax return,Tax office (example),quarterly 1/20,finance@example.com,,2026-07-20
+Payroll tax filing,Tax office (example),monthly 15,payroll@example.com,,2026-11-15
+Trade licence renewal,City licensing office (example),2026-12-31,,open,
+Fire safety certificate,Fire department (example),every 12 months from 2024-02-01,ops@example.com,,2026-02-01

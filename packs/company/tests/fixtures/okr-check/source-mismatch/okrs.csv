@@ -1,0 +1,5 @@
+objective,key_result,owner,due_date,start,target,current,unit,progress,metric
+Reach default alive,KR1 Grow MRR to 50000 USD,Ana (finance),2026-12-31,30000,50000,42000,USD,60%,mrr
+Reach default alive,KR2 Keep burn under 80000 USD a month,Ana (finance),2026-12-31,95000,80000,86000,USD,60%,net_burn
+Hire the core team,KR3 Hire 5 engineers,Ravi (people),2026-11-30,0,5,3,hires,60%,engineers_hired
+Hire the core team,KR4 Run 20 candidate interviews a week,Ravi (people),2026-12-31,5,20,14,interviews,60%,interviews_per_week

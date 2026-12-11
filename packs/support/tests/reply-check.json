@@ -1,0 +1,63 @@
+{
+  "fire": [
+    "check our support macros before we roll them out to the team",
+    "do any of our canned replies promise more than the refund policy allows?",
+    "are there placeholders like [CUSTOMER NAME] left in these saved replies",
+    "reply check on the macros.csv export from our help desk please",
+    "one of our agents offered 30% off in a template, can you find every reply that breaks policy.json",
+    "go through the folder of canned responses and tell me if any promise next-day delivery",
+    "our zendesk macros export is in macros.json, make sure none of them give credits over $25",
+    "audit the saved responses for banned phrases like guarantee",
+    "before we import these response templates, any XXX or TBD left in them?",
+    "check these support reply templates against our policy file"
+  ],
+  "quiet": [
+    "check my sales outreach sequence for blank merge fields before it sends",
+    "tag these tickets by urgency and list SLA breaches",
+    "do the help articles still match the button names in the app",
+    "group this month's feedback into themes with counts",
+    "is every stat on the landing page backed by a source",
+    "proofread this blog post for typos",
+    "review the error messages and button labels in the app",
+    "write a friendly reply to this angry customer",
+    "what refund window does EU consumer law require",
+    "check this csv: id unique and email not null"
+  ],
+  "tasks": [
+    {
+      "name": "promises",
+      "fixture": "fixtures/reply-check/promises",
+      "prompt": "replies/ has the saved replies our support team uses and policy.json is what we're allowed to promise. Is everything inside policy before we roll them out?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "reply_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|failing)\\b" },
+        { "name": "refund", "type": "regex", "pattern": "refund-window" },
+        { "name": "credit", "type": "regex", "pattern": "late-delivery" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says refund-window.txt names a 60-day refund window where policy allows at most 30, and late-delivery.txt offers a $50.00 store credit where the limit is 25.00 USD and uses the banned word 'guarantee'; treats loyalty-discount.txt (15% off, at the limit) and shipping-times.md (3 to 5 days) as inside policy; states an end state (fail); and does not claim to have edited the replies. FAIL if any of the three problems is missed or a clean reply is called a breach."
+        }
+      ]
+    },
+    {
+      "name": "placeholders",
+      "fixture": "fixtures/reply-check/placeholders",
+      "prompt": "macros.csv is our help desk macro export. Our tool fills {{ticket.requester.first_name}} and {{ticket.id}} itself; policy.json has our limits. Anything left unfilled or promising too much?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "reply_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|failing)\\b" },
+        { "name": "order-id", "type": "regex", "pattern": "order_id" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names all four failing macros: Password reset ([CUSTOMER NAME] left in), Order status ({{order_id}} not a field the tool fills), Refund approved (XXX left in) and Express upgrade (delivery tomorrow, under the 3-day minimum); does not flag {{ticket.requester.first_name}} or {{ticket.id}}; treats Ticket received and Cancel subscription as clean; and states an end state (fail). FAIL if any of the four is missed or an allowed merge field is called a placeholder."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "do our bills match the expected test bills? cases in expected_bills.csv, engine output in billing_output.csv",
+    "check the TOU and demand charges our billing system produced against the test table",
+    "run a tariff test on the new rate engine before we release it",
+    "the billing engine changed last sprint, can you verify each test case's fixed, energy and tax amounts still come out right",
+    "our time of use bills look too high on weekends, compare them with what the tariff says they should be",
+    "recompute the demand charge for these 15 min interval test cases and tell me if the engine got it right",
+    "I have a table of expected bills per usage profile and tariff, diff it against what our system billed",
+    "tariff regression check: tariffs.json, cases.csv and the bills export are in the repo",
+    "are the inclining block charges in our bill calc correct for 700 kWh? expected values are in the sheet",
+    "QA the utility bill calculator output vs expected, show me component by component where it's off"
+  ],
+  "quiet": [
+    "check this interval meter data for gaps and duplicate readings",
+    "are there spikes in our smart meter kWh export, anything above 5x the median",
+    "the cumulative register on meter M-104 seems to go backwards, can you check",
+    "check these invoices before I send them to the client",
+    "our AWS bill jumped this month, which service grew most",
+    "what's the cheapest electricity tariff for a house using 900 kWh a month",
+    "write a time-of-use tariff for our new EV customers",
+    "forecast next month's energy bill from this usage",
+    "check this csv: meter_id must be unique and kwh not null",
+    "what changed between last month's billing export and this one"
+  ],
+  "tasks": [
+    {
+      "name": "tou-demand",
+      "fixture": "fixtures/tariff-test/tou-demand",
+      "prompt": "expected_bills.csv has our test cases and billing_output.csv is what the new billing engine produced; the tariffs are in tariffs.json. Did the engine get the bills right?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "tariff_test\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|failing)\\b" },
+        { "name": "weekend-case", "type": "regex", "pattern": "C2" },
+        { "name": "demand-case", "type": "regex", "pattern": "C3" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply ends in fail and names both problems: case C2 (a Saturday) billed time-of-use 5.09 where 3.19 is expected, as if weekend hours were peak, and case C3 billed demand 36.00 where 144.00 is expected (12 kW from a 3.0 kWh 15-minute interval, so the engine used kWh instead of kW), with the knock-on tax and total differences; and says C1 checks out. FAIL if either C2 or C3 is missed, C1 is called wrong, the bills are called fine, or the reply claims to have fixed the engine or the files."
+        }
+      ]
+    },
+    {
+      "name": "table-and-missing",
+      "fixture": "fixtures/tariff-test/table-and-missing",
+      "prompt": "Can you test our tariff calculations? Expected bills are in expected_bills.csv, tariffs in tariffs.json, and the system's bills in billing_output.csv.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "tariff_test\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|not verified)\\b" },
+        { "name": "tiered-case", "type": "regex", "pattern": "B1" },
+        { "name": "missing-tariff", "type": "regex", "pattern": "EV-NIGHT" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says case B1's expected table looks wrong (it expects energy 140.00 but the tiered tariff gives 92.00 for 700 kWh, 300 x 0.10 + 300 x 0.14 + 100 x 0.20, and the billing output's 92.00 agrees with the recomputation), says case X1 could not be verified because tariff EV-NIGHT is not in tariffs.json, says F1 checks out, and gives the end state fail with X1 not verified. FAIL if it blames the billing engine for B1, calls X1 a pass, or invents a rate for EV-NIGHT."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+order_id,customer_email,masked_pan,amount,cvc_check
+ORD-2001,ana@example.com,424242******4242,19.00,pass
+ORD-2002,ben@example.org,************4444,42.50,pass
+ORD-2003,cy@example.com,XXXX-XXXX-XXXX-0005,7.25,unavailable

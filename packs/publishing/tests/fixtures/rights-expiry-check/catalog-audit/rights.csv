@@ -1,0 +1,8 @@
+licence_id,asset,licensee,territory,media,start,end,exclusive,status
+L-101,The Lantern Keeper,Example Press Ltd,GB;IE,ebook,2024-01-01,2026-12-31,yes,live
+L-102,Salt Road Atlas,Sample Books Inc,US,print,2023-11-01,2026-10-31,no,live
+L-103,Glass Harbour,Example Audio Co,WORLD,audio,2025-01-01,2027-12-31,yes,live
+L-104,Glass Harbour,Sample Sound GmbH,DE,audio,2026-06-01,2028-05-31,yes,live
+L-105,Glass Harbour,Example Press Ltd,WORLD,print,2025-01-01,2029-12-31,no,live
+L-106,Winter Ledger,Example Press Ltd,WORLD,print;ebook,2022-03-01,perpetual,no,live
+L-107,North Pier Stories,Sample Books Inc,US;CA,print,2021-05-01,2025-04-30,no,withdrawn

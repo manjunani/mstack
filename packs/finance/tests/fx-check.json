@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "did we convert these EUR invoices to USD at the right rate? rates.csv has our daily rates",
+    "fx check on conversions.csv against the treasury rates file",
+    "check the converted amounts in this export, we round half-even to 2 decimals",
+    "some of our GBP to USD amounts look off by a cent, can you find which ones",
+    "are any of these conversions using an old exchange rate? the rate file is attached",
+    "verify each transaction used the rate for its own date from rates.json",
+    "before month end close I want the foreign currency conversions in fx.csv checked against our rate table",
+    "which conversions in this file don't have a rate in the rates sheet",
+    "recompute the yen amounts in conversions.csv with our rates and tell me what doesn't match",
+    "our weekend transactions use friday's rate, check they're all right and nothing older was used"
+  ],
+  "quiet": [
+    "match the bank statement to our books for november and list what doesn't match",
+    "do the debits equal the credits in this journal export",
+    "tie the totals in this P&L table back to the trial balance",
+    "screen this customer list against the sanctions file",
+    "what's the EUR to USD rate today",
+    "check this csv: id must be unique and amount not null",
+    "how many months of runway do we have at this burn",
+    "check these invoices for numbering gaps and wrong tax",
+    "should we use the average rate or the closing rate for the income statement under IFRS",
+    "convert 500 euros to dollars for me"
+  ],
+  "tasks": [
+    {
+      "name": "wrong-amounts",
+      "fixture": "fixtures/fx-check/wrong-amounts",
+      "prompt": "conversions.csv is our November FX log and rates.csv is the rate table treasury gave us. Did every conversion use the right rate and get the amount right? We round half-up.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "fx_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "wrong-rate", "type": "regex", "pattern": "FX-003" },
+        { "name": "wrong-amount", "type": "regex", "pattern": "FX-005" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says FX-003 used the 2026-11-02 rate 1.0850 where the rates file gives 1.0870 for 2026-11-03 (so 1304.40 USD is expected, not 1302.00), says FX-005 should be 100.95 USD not 100.96, gives the end state fail, and does not claim the files were changed. FAIL if either conversion is missed, another conversion is called wrong, or the log is called fine."
+        }
+      ]
+    },
+    {
+      "name": "missing-stale",
+      "fixture": "fixtures/fx-check/missing-stale",
+      "prompt": "Check conversions.csv against rates.csv. Our policy lets a rate carry forward up to 3 days for weekends and holidays, nothing older.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "fx_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)not verified" },
+        { "name": "stale", "type": "regex", "pattern": "FX-103" },
+        { "name": "missing", "type": "regex", "pattern": "FX-104" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says FX-103 (GBP/USD) has only a rate from 2026-10-30, 10 days old and past the 3-day limit, says FX-104 (USD/CHF) has no rate at all, treats FX-101's Friday rate carried to Sunday as allowed, gives the end state not verified (not pass), and does not invent or look up a rate for FX-103 or FX-104. FAIL if either is missed, the run is called a pass, or a rate is made up."
+        }
+      ]
+    }
+  ]
+}

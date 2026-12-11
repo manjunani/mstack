@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "which of our records are we keeping longer than the retention schedule allows",
+    "run a retention check on records_inventory.csv against schedule.json",
+    "what's due for destruction this year? inventory export and our retention schedule are in the folder",
+    "check the file plan against the records retention schedule before the disposal review",
+    "are any of the files on legal hold missing a hold reason",
+    "some record types in our inventory might not be in the schedule, can you find them",
+    "records manager wants a list of everything past retention that isnt on hold",
+    "we're doing a records disposal review next week, go through the inventory and tell me what can go",
+    "retention-check please, as of 2026-12-31",
+    "find records that should have been destroyed already per our general records schedule"
+  ],
+  "quiet": [
+    "check this csv: id must be unique and email not null",
+    "delete the old project folders we don't need anymore",
+    "is this audit trail export complete before the inspection",
+    "does our privacy policy match what the app actually collects",
+    "what's the reading level of this council leaflet",
+    "check our VPAT lists every WCAG 2.2 criterion",
+    "write a records retention policy for a small charity",
+    "how long does the law say we have to keep payroll records in Germany",
+    "what changed between last month's inventory export and this one",
+    "do our database backups actually restore"
+  ],
+  "tasks": [
+    {
+      "name": "due-and-holds",
+      "fixture": "fixtures/retention-check/due-and-holds",
+      "prompt": "inventory.csv is our records inventory and schedule.json is the approved retention schedule. Which records are we keeping too long, and is anything else wrong with the holds or types?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "retention_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "due", "type": "regex", "pattern": "R-1007" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says R-1001 and R-1007 are past retention and not on hold (due for review), R-1006 has type EX-PRJ-09 which is not in the schedule, R-1003 is on legal hold with no hold reason, and R-1002 is past retention but kept by its legal hold; it gives the end state fail, names the schedule (Example Borough Records Schedule, version 2026-1), and does not delete or edit any record. FAIL if any of those is missed, R-1002 is listed as due for destruction, or the inventory is called fine."
+        }
+      ]
+    },
+    {
+      "name": "missing-dates",
+      "fixture": "fixtures/retention-check/missing-dates",
+      "prompt": "Can you check inventory.csv against schedule.json and tell me if everything is within retention?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "retention_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)not verified" },
+        { "name": "undated", "type": "regex", "pattern": "R-2003" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state not verified (not pass), says R-2003 has no created date so its retention cannot be worked out, and says R-2004's legal hold value 'pending' is not a yes or no, and does not invent a date for R-2003. FAIL if it calls the inventory a pass, misses either record, or guesses a date."
+        }
+      ]
+    }
+  ]
+}

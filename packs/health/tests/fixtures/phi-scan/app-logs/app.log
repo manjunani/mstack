@@ -1,0 +1,7 @@
+2026-12-01T09:00:01Z INFO server started on port 8080
+2026-12-01T09:00:05Z INFO GET /health 200
+2026-12-01T09:01:12Z ERROR lookup failed for mrn=A1234567
+2026-12-01T09:01:13Z WARN retry from client 192.0.2.44
+2026-12-01T09:02:40Z INFO sent reminder to riley.example@example.org
+2026-12-01T09:03:00Z ERROR payload rejected: ssn 123-45-6789 in free text field
+2026-12-01T09:04:00Z INFO job done in 1203 ms

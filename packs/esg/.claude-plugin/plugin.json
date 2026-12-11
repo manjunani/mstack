@@ -1,0 +1,17 @@
+{
+  "name": "mstack-esg",
+  "description": "ESG and sustainability checks: scope 1 to 3 emissions maths from activity data and emission factors, and report data completeness against a disclosure checklist.",
+  "version": "0.6.0",
+  "author": {
+    "name": "manjunani"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/manjunani/mstack",
+  "keywords": [
+    "esg",
+    "emissions",
+    "sustainability",
+    "ghg",
+    "reporting"
+  ]
+}

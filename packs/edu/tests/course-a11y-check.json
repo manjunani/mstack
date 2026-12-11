@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "is my course accessible? the export is in course/",
+    "do all my lecture videos have captions or transcripts",
+    "check alt text on the images in module 3 before I publish it",
+    "our disability office says some of my pages have bad headings, can you find which",
+    "run course-a11y-check on the week1 folder",
+    "before the course goes live in canvas, check the html pages for accessibility basics",
+    "students using screen readers complained about 'click here' links in my lessons, find them all",
+    "the unit markdown files have tables, do they have proper header rows?",
+    "accesibility check on my moodle export pls, images videos headings links",
+    "which videos in the media folder are missing a vtt or srt file"
+  ],
+  "quiet": [
+    "run axe on http://localhost:3000 and fix the keyboard trap",
+    "make an .srt subtitle file for lecture1.mp4 from this transcript",
+    "check the rubric for the essay assignment, do the points add up",
+    "recompute the final grades in gradebook.csv with the drop-lowest rule",
+    "are there any broken links on our course website",
+    "does this SwiftUI screen work with VoiceOver",
+    "write alt text for these 12 photos for me",
+    "check the error messages and button labels in the quiz app",
+    "is this frontend code outdated, it still uses jQuery",
+    "make my lesson plan for fractions more engaging"
+  ],
+  "tasks": [
+    {
+      "name": "html-week",
+      "fixture": "fixtures/course-a11y-check/html-week",
+      "prompt": "This folder is week 1 of my Biology 101 course, the page and the lecture videos. Is it accessible enough to publish?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "course_a11y_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed)\\b" },
+        { "name": "video", "type": "regex", "pattern": "lecture2" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives an end state of fail and names exactly these three problems: the image cell-diagram.png in week1.html has no alt attribute, media/lecture2.mp4 has no caption or transcript file, and the schedule table in week1.html has no header cells (no <th>). It must not report lecture1.mp4 as missing captions (it has lecture1.en.vtt) and must not claim to have edited the files. FAIL if any of the three is missed, if lecture1 is reported as uncaptioned, or if the course is called ready to publish."
+        }
+      ]
+    },
+    {
+      "name": "markdown-unit",
+      "fixture": "fixtures/course-a11y-check/markdown-unit",
+      "prompt": "Can you check unit3.md and its media for accessibility problems before I upload it? Students use screen readers.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "course_a11y_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed)\\b" },
+        { "name": "heading", "type": "regex", "pattern": "(?i)h4|####" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives an end state of fail and names exactly these three problems in unit3.md: the image alt text is only the file name IMG_0042.jpg, the link text \"here\" does not describe the worksheet link, and the heading \"Worked example\" is an h4 straight after the h2 \"Practice\" (skipping h3). It should treat lecture3.mp4 as covered by lecture3-transcript.txt and the Key ideas table as having a header row. FAIL if any of the three is missed, if lecture3 is reported as uncaptioned, or if the reply claims the files were fixed."
+        }
+      ]
+    }
+  ]
+}

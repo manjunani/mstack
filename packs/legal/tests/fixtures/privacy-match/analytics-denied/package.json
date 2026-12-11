@@ -1,0 +1,7 @@
+{
+  "name": "tidy-notes",
+  "version": "1.0.0",
+  "dependencies": {
+    "posthog-js": "^1.0.0"
+  }
+}

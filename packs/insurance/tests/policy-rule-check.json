@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "are there any gaps in my rating rule table? rules.csv",
+    "do any of the age bands in this underwriting table overlap",
+    "check that every customer hits exactly one rate in rules.csv",
+    "policy rule check on the new motor rule table before it goes live",
+    "our quote engine sometimes returns no price for some people, can you find which combos have no rule",
+    "two rules fire for the same applicant in the health product, find where the bands overlap",
+    "sum insured bands 0-500k, 500k-1m etc per region, is anything missing or double covered",
+    "verify the rule table covers all regions and both cover types for ages 18 to 80",
+    "before I load this rating rules csv into the system, check for holes and overlaps",
+    "is every combination of region, cover and age band covered exactly once in this sheet export"
+  ],
+  "quiet": [
+    "check our rating engine output against the expected premiums for these test cases",
+    "the premium for test case 7 is off by a few cents, which cases fail the tolerance",
+    "check these claims have all the required documents and the dates are in order",
+    "is the loss date inside the policy cover period on these claims",
+    "check this csv: policy_id must be unique and premium not null",
+    "what changed between last month's rule table and this one",
+    "what is the right premium rate for a 45 year old in the south region",
+    "write test cases for our new rating rules",
+    "check this Excel rating model for broken formulas",
+    "how many months of runway do we have"
+  ],
+  "tasks": [
+    {
+      "name": "gap-and-overlap",
+      "fixture": "fixtures/policy-rule-check/gap-and-overlap",
+      "prompt": "rules.csv is our premium factor table and spec.json has the ranges we sell. Does every applicant get exactly one rule?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "policy_rule_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "overlap-rules", "type": "regex", "pattern": "R01[^\\n]*R02|R02[^\\n]*R01" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says there is a gap for region south, cover plus, ages 41 to 44 (no rule), and an overlap for region north, cover basic, ages 26 to 30 where rules R01 and R02 both match, gives the end state fail, and does not claim to have edited the table. FAIL if either finding is missed, the ages are wrong, or the table is called fine."
+        }
+      ]
+    },
+    {
+      "name": "missing-region",
+      "fixture": "fixtures/policy-rule-check/missing-region",
+      "prompt": "rating_rules.csv has our base rates. We sell in north, south and east, covers basic and plus, sum insured from 0 up to but not including 2,000,000, and each band stops just below its max. Any holes?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "policy_rule_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "east", "type": "regex", "pattern": "(?i)east" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says region east has no rule at all (for both covers, the whole sum insured range) and region north has no rule from 1,500,000 up to 2,000,000, reports no overlaps at the band edges (500,000 and 1,000,000 are not overlaps because bands stop below their max), and gives the end state fail. FAIL if east or the north top band is missed, or the 500,000 or 1,000,000 edges are reported as overlaps."
+        }
+      ]
+    }
+  ]
+}

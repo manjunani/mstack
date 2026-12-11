@@ -1,0 +1,10 @@
+employee_id,status,hire_date,termination_date,cost_centre
+E1001,active,2021-03-01,,CC-ENG
+E1002,active,2022-06-15,,CC-ENG
+E1003,active,2023-01-09,,CC-SALES
+E1004,active,2024-02-01,,CC-SALES
+E1005,on_leave,2020-08-01,,CC-OPS
+E1006,terminated,2019-05-01,2026-11-14,CC-OPS
+E1007,terminated,2022-04-01,2026-09-30,CC-ENG
+E1008,active,2026-12-07,,CC-SALES
+E1009,unpaid_leave,2021-10-01,,CC-OPS

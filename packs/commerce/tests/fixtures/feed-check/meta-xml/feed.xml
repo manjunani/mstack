@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Example Textiles catalog</title>
+    <link>https://shop.example.org</link>
+    <description>Test feed</description>
+    <item>
+      <g:id>M-1</g:id>
+      <g:title>Cotton Cushion Cover, Ochre</g:title>
+      <g:description>Woven cotton home textile.</g:description>
+      <g:link>https://shop.example.org/m-1</g:link>
+      <g:image_link>https://cdn.example.org/m-1.jpg</g:image_link>
+      <g:availability>in stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>18.00 EUR</g:price>
+      <g:brand>Example Textiles</g:brand>
+    </item>
+    <item>
+      <g:id>M-2</g:id>
+      <g:title>Handwoven Cotton Throw Blanket in Ochre with Fringed Edges, Machine Washable, Large Size for Sofa, Bed or Armchair, Made from Recycled Cotton Yarn by Small Workshop, Gift Boxed with Care Card and Spare Tassels Included</g:title>
+      <g:description>Woven cotton home textile.</g:description>
+      <g:link>https://shop.example.org/m-2</g:link>
+      <g:image_link>https://cdn.example.org/m-2.jpg</g:image_link>
+      <g:availability>in stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>89.00 EUR</g:price>
+      <g:brand>Example Textiles</g:brand>
+    </item>
+    <item>
+      <g:id>M-3</g:id>
+      <g:title>Cotton Table Runner</g:title>
+      <g:description>Woven cotton home textile.</g:description>
+      <g:link>https://shop.example.org/m-3</g:link>
+      <g:image_link>https://cdn.example.org/m-3.jpg</g:image_link>
+      <g:availability>in stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>22.00 EUR</g:price>
+    </item>
+    <item>
+      <g:id>M-4</g:id>
+      <g:title>Cotton Napkins, Set of 4</g:title>
+      <g:description>Woven cotton home textile.</g:description>
+      <g:link>https://shop.example.org/m-4</g:link>
+      <g:image_link>https://cdn.example.org/m-4.jpg</g:image_link>
+      <g:availability>in stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>16.00 EUR</g:price>
+      <g:brand>Example Textiles</g:brand>
+      <g:sale_price>19.00 EUR</g:sale_price>
+    </item>
+  </channel>
+</rss>

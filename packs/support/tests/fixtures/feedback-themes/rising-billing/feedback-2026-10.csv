@@ -1,0 +1,11 @@
+id,date,source,feedback
+F-101,2026-10-02,ticket,I was charged for a plan I cancelled
+F-102,2026-10-04,survey,The invoice shows the wrong company address
+F-103,2026-10-06,ticket,Password reset email never arrives
+F-104,2026-10-08,review,Login page keeps spinning on my tablet
+F-105,2026-10-11,ticket,Cannot sign in after the update
+F-106,2026-10-13,survey,Forgot my password and the link expired
+F-107,2026-10-17,review,Dashboard is slow in the morning
+F-108,2026-10-20,survey,Reports take ages loading
+F-109,2026-10-24,ticket,Search feels slow with big projects
+F-110,2026-10-28,survey,Would love a calendar view

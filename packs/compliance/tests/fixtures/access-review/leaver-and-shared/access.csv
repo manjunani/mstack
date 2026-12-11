@@ -1,0 +1,8 @@
+system,user,entitlement,status,approved_by,last_login
+github,a.field@example.com,write,enabled,,2026-12-01
+github,b.moss@example.com,write,enabled,,2026-12-02
+github,d.lund@example.com,write,enabled,,2026-11-10
+aws,a.field@example.com,DeveloperAccess,enabled,,2026-12-03
+aws,e.park@example.com,AdministratorAccess,enabled,Security lead 2026-09-01,2026-12-04
+aws,ops-shared@example.com,PowerUserAccess,enabled,,2026-12-05
+crm,c.reyes@example.com,user,enabled,,2026-12-06

@@ -1,0 +1,47 @@
+{
+  "tariffs": {
+    "RES-TIERED": {
+      "fixed": {
+        "per_bill": "8.00"
+      },
+      "energy": {
+        "blocks": [
+          {
+            "up_to": "300",
+            "rate": "0.10"
+          },
+          {
+            "up_to": "600",
+            "rate": "0.14"
+          },
+          {
+            "rate": "0.20"
+          }
+        ]
+      },
+      "taxes": [
+        {
+          "name": "levy",
+          "percent": "2",
+          "on": [
+            "energy"
+          ]
+        }
+      ]
+    },
+    "RES-FLAT": {
+      "fixed": {
+        "per_day": "0.50"
+      },
+      "energy": {
+        "rate": "0.12"
+      },
+      "taxes": [
+        {
+          "name": "sales tax",
+          "percent": "5"
+        }
+      ]
+    }
+  }
+}

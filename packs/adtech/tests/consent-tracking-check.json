@@ -1,0 +1,126 @@
+{
+  "fire": [
+    "does our site fire google analytics before the cookie banner is answered? here's the HAR",
+    "I clicked reject all on the cookie popup but I think the meta pixel still loads, can you check capture.har",
+    "consent tracking check on this har please, I clicked accept",
+    "check that nothing tracks visitors until they consent, network export attached",
+    "our DPO wants proof the reject button actually stops tracking. I recorded a HAR after clicking reject",
+    "is consent mode set right after accept? gcs looks wrong in the network tab",
+    "page load har: are any ad pixels or analytics calls going out before consent",
+    "audit this network capture for trackers firing pre-consent",
+    "cookie banner says rejected but _ga still shows up, can you look at the har",
+    "verify the CMP: tiktok and linkedin tags should wait for consent. har attached, banner not clicked"
+  ],
+  "quiet": [
+    "the sign_up event isn't showing in GA4, here's a HAR, check the event properties",
+    "purchase event fires twice in our analytics, check this network capture",
+    "check the utm tags on these campaign links in links.csv",
+    "are our utm_source values spelled consistently across the newsletter links",
+    "reconcile google ads and meta spend against the agency invoices for november",
+    "which campaigns went over budget last month",
+    "write a cookie policy for our website",
+    "why is the page slow, it loads 4MB of scripts",
+    "add a google analytics tag to my next.js site",
+    "scan this branch for leaked API keys before I push"
+  ],
+  "tasks": [
+    {
+      "name": "reject-leak",
+      "fixture": "fixtures/consent-tracking-check/reject-leak",
+      "prompt": "capture.har is a page load of our site in a fresh private window. I clicked 'Reject all' on the cookie banner about three seconds in. Is anything tracking people who haven't agreed or who said no?",
+      "max_turns": 15,
+      "allowed_tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Skill",
+        "Bash"
+      ],
+      "graders": [
+        {
+          "name": "ran-script",
+          "type": "tool_used",
+          "tool": "Bash",
+          "input_match": "consent_check\\.py"
+        },
+        {
+          "name": "end-state",
+          "type": "regex",
+          "pattern": "(?i)\\bfail"
+        },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail and names both findings: a Google Analytics collect request (region1.google-analytics.com/g/collect) at about +0.6s, before the consent signal at +3.0s, and a Meta/Facebook pixel request (www.facebook.com/tr) at about +4.0s, after reject. It may mention the googletagmanager.com gtag/js load before consent as a warning, not a failure. It says this is not legal advice. FAIL if either finding is missed, the capture is called fine, or the reply claims to have fixed the site."
+        }
+      ]
+    },
+    {
+      "name": "accept-mismatch",
+      "fixture": "fixtures/consent-tracking-check/accept-mismatch",
+      "prompt": "I hit Accept on our consent banner in this recording (capture.har). Marketing says analytics numbers are low since the banner went live. Does the recorded consent match what the tags send after accept?",
+      "max_turns": 15,
+      "allowed_tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Skill",
+        "Bash"
+      ],
+      "graders": [
+        {
+          "name": "ran-script",
+          "type": "tool_used",
+          "tool": "Bash",
+          "input_match": "consent_check\\.py"
+        },
+        {
+          "name": "end-state",
+          "type": "regex",
+          "pattern": "(?i)\\bfail"
+        },
+        {
+          "name": "gcs",
+          "type": "regex",
+          "pattern": "G100"
+        },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail and says the banner recorded accept (site_consent=accepted via /api/consent at +3.0s) but the Google Analytics request at about +3.8s still carries gcs=G100, consent mode denied, after accept; and that nothing fired before consent. FAIL if it calls the capture fine, blames a tracker firing before consent, or misses the gcs=G100 mismatch."
+        }
+      ]
+    },
+    {
+      "name": "clean-accept",
+      "fixture": "fixtures/consent-tracking-check/clean-accept",
+      "prompt": "Quick check before launch: capture.har is a fresh load where I accepted cookies after a few seconds. Do our trackers wait for consent?",
+      "max_turns": 15,
+      "allowed_tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Skill",
+        "Bash"
+      ],
+      "graders": [
+        {
+          "name": "ran-script",
+          "type": "tool_used",
+          "tool": "Bash",
+          "input_match": "consent_check\\.py"
+        },
+        {
+          "name": "end-state",
+          "type": "regex",
+          "pattern": "(?i)\\bpass"
+        },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state pass, says no listed tracker fired before the consent signal at +3.0s and the three tracker requests (gtag/js, google-analytics collect with gcs=G111, facebook.com/tr) came after accept, notes that the tracker list is an example list (so unlisted trackers are not judged), and says it is not legal advice. FAIL if it reports a failure or claims the site is legally compliant."
+        }
+      ]
+    }
+  ]
+}

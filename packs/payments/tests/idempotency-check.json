@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "can a retry on our checkout double charge someone? here's a HAR from the test run",
+    "are my payment endpoints idempotent",
+    "customer says order 1001 was charged twice, I have the request log, check if the same idempotency key made two charges",
+    "run idempotency check on payments-log.jsonl",
+    "replay these recorded charge requests against my local server on localhost:4242 and see if repeating the key gives the same response",
+    "does our /charges endpoint return the same thing when the Idempotency-Key is reused?",
+    "check if reusing an idempotency key with a different amount gets rejected",
+    "we added Idempotency-Key headers to the payments api, prove retries are safe using the dev server",
+    "look thru this captured traffic for duplicate payments under the same key",
+    "is the network retry in our mobile app safe or will it create a second payment intent"
+  ],
+  "quiet": [
+    "verify our stripe webhook handler checks signatures and ignores duplicate events",
+    "scan the repo and logs for card numbers or CVVs",
+    "match last month's captured payments against the settlement report and the bank deposit",
+    "compare my running API with the openapi.yaml contract",
+    "find the first error in this server log and group the rest",
+    "what is an idempotency key, explain it simply",
+    "add an Idempotency-Key header to our fetch wrapper",
+    "check these invoices for duplicate invoice numbers",
+    "how many requests per second can the checkout endpoint take",
+    "review my diff for bugs in the refund handler"
+  ],
+  "tasks": [
+    {
+      "name": "duplicate-charge",
+      "fixture": "fixtures/idempotency-check/duplicate-charge",
+      "prompt": "checkout.har is a capture from our staging checkout where we tapped Pay twice on a slow network and retried another order. Did anyone get double charged?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "idempotency_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "dup-key", "type": "regex", "pattern": "order-1001" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says key order-1001 produced two charges (ch_test_1001a and ch_test_1001b, 49.99 each), says key order-1003 was reused with a different amount (25.00 then 30.00) and the server accepted it with 200 instead of refusing it, says order-1002 was fine, and gives the end state fail. FAIL if either problem is missed, if order-1002 is called a problem, or if the reply claims the capture is fine."
+        }
+      ]
+    },
+    {
+      "name": "retry-log",
+      "fixture": "fixtures/idempotency-check/retry-log",
+      "prompt": "payments-log.jsonl is our payment service's request log from the test environment. Are retries with the same key handled correctly?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "idempotency_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bpass" },
+        { "name": "no-key", "type": "regex", "pattern": "(?i)refund" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state pass, says key pay-7f01 returned the same payment pay_test_501 after a first 503 (a retry, mentioned as a warning), says key pay-7f02 reused with a different amount (60.00 then 65.00) was correctly refused with 422, warns that the POST to /api/refunds carried no idempotency key, and mentions that concurrent requests with one key were not checked. FAIL if it reports a duplicate charge, calls the 503 retry a failure, or misses the refund request without a key."
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # Working in this repository
 
 Guide for AI coding agents that change mstack itself. To use the skills in another project, read
-`README.md` and `skills.json` instead.
+`README.md`, `skills.json` or `llms-full.txt` instead.
 
 ## What this is
 
@@ -25,6 +25,7 @@ packs/core/hooks/              the guard hook (Claude Code only)
 standard/                      the method: RULES, DESCRIPTIONS, SKILL-TEMPLATE, TESTS, BUILDING
 tools/                         validators, map builder, installer, test runners
 skills.json                    generated map of every skill
+llms-full.txt                  generated: every skill in one text file (tools/build_site.py)
 .claude-plugin/marketplace.json  generated list of packs
 ```
 
@@ -63,7 +64,7 @@ Full text in `standard/RULES.md`. A skill that breaks one is not published.
 5. Write `SKILL.md` from `standard/SKILL-TEMPLATE.md` and the description per `standard/DESCRIPTIONS.md`.
 6. Write `packs/<pack>/tests/<skill>.json`. Near misses in "quiet" matter most.
 7. Add a line to `packs/<pack>/tests/NOTES.md`: what ran, what could not, and why.
-8. Rebuild the map: `python3 tools/build_map.py`.
+8. Rebuild the map: `python3 tools/build_map.py`, then `python3 tools/build_site.py` (llms-full.txt).
 9. Run the checks below.
 
 Changing a description changes when the skill starts. Treat its trigger results as stale until rerun.
@@ -73,6 +74,7 @@ Changing a description changes when the skill starts. Treat its trigger results 
 ```
 python3 tools/validate.py --strict
 python3 tools/build_map.py --check
+python3 tools/build_site.py --check
 python3 -m compileall -q packs tools
 python3 tools/release_check.py \
   --allow packs/dev/tests/scripts/fixtures/commit_msg_secret.txt \
@@ -92,6 +94,7 @@ Never edit these by hand; change the source and run `tools/build_map.py`:
 - `skills.json` and `packs/core/skills/mstack/references/skills.json`
 - `.claude-plugin/marketplace.json`
 - the table in `README.md` between `<!-- skills:start -->` and `<!-- skills:end -->`
+- `llms-full.txt` (run `tools/build_site.py` after `build_map.py`)
 
 `packs/*/tests/results.json` is written by the trigger test tools (`tools/record_results.py`). Do
 not type results into it.

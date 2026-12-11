@@ -1,0 +1,5 @@
+rule_id,region,cover,sum_insured_min,sum_insured_max,base_rate
+H1,north,*,0,500000,0.0040
+H2,north,*,500000,1500000,0.0035
+H3,south,*,0,1000000,0.0042
+H4,south,*,1000000,2000000,0.0038

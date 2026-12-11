@@ -1,0 +1,9 @@
+booking_ref,passenger,currency,base_fare,tax_airport,tax_yq,fee_seat,taxes,passenger_total,booking_total
+QX7K2M,Alex Example,USD,200.00,35.50,60.00,12.00,95.50,307.50,603.00
+QX7K2M,Bea Sample,USD,200.00,35.50,60.00,,95.50,295.50,603.00
+LM4P8R,Cam Testcase,USD,150.00,22.40,40.00,,62.40,212.40,424.80
+LM4P8R,Dee Placeholder,USD,150.00,22.40,40.00,15.00,62.40,212.40,424.80
+ZT9W3N,Eli Fixture,USD,99.00,18.25,25.00,,43.25,142.25,436.75
+ZT9W3N,Fay Dummy,USD,99.00,18.25,25.00,,43.25,142.25,436.75
+ZT9W3N,Gus Mockup,USD,99.00,18.25,25.00,,43.25,142.25,436.75
+HB2C6D,Hal Sample,USD,310.00,41.10,55.00,8.00,96.10,414.10,414.10

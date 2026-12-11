@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "check this payroll before it gets paid on friday",
+    "is the net pay right for everyone in register.csv?",
+    "payroll check on this month's pay run export with our deductions file",
+    "the pension deductions look too high for a couple of people, can you check them against our rules",
+    "do the totals at the bottom of the payroll register actually add up to the employee rows",
+    "verify gross pay from hourly rate x hours incl overtime at 1.5 for the weekly payroll",
+    "our accountant says net pay doesnt equal gross minus deductions for someone, find who",
+    "sanity check salaries, deductions and take home pay in pay_run_nov.csv",
+    "before I approve the pay run can you make sure every deduction follows the rules.json caps",
+    "run payroll-check on the december register"
+  ],
+  "quiet": [
+    "check everyone's leave balances roll forward correctly from last month",
+    "how many vacation days can Sam carry over under our policy file",
+    "who is on the HR roster but not on the payroll register this month",
+    "is anyone who left in october still being paid? compare HR and payroll lists",
+    "the finance cost centre headcount doesn't match HR, find the difference",
+    "what is the income tax rate for someone earning 60k in the UK",
+    "check these invoices before I send them to the client",
+    "check this csv: employee_id must be unique and email not null",
+    "draft an offer letter for a senior engineer at 140k",
+    "how many months of runway do we have with current payroll costs"
+  ],
+  "tasks": [
+    {
+      "name": "deduction-errors",
+      "fixture": "fixtures/payroll-check/deduction-errors",
+      "prompt": "register.csv is this month's payroll and rules.json has our deduction rules. Is it ok to pay?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "payroll_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|fails)\\b" },
+        { "name": "pension", "type": "regex", "pattern": "E002" },
+        { "name": "net", "type": "regex", "pattern": "E004" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail, names E002 (pension 300.00 where the 250 cap gives 250.00) and E004 (net 2625.00 where 3000.00 - 475.00 = 2525.00), says the TOTAL row ties but does not make the rows right, does not claim to have fixed the file, and says it is not tax advice or that a qualified person signs off. FAIL if either problem is missed, the payroll is called fine to pay, or a figure other than those is reported as wrong."
+        }
+      ]
+    },
+    {
+      "name": "register-tie",
+      "fixture": "fixtures/payroll-check/register-tie",
+      "prompt": "Can you check the weekly payroll in register.csv against rules.json? Overtime is time and a half. I mostly want to know the totals line is right.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "payroll_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|fails)\\b" },
+        { "name": "gross", "type": "regex", "pattern": "E103" },
+        { "name": "total-net", "type": "regex", "pattern": "4730\\.60" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail, names E103 (gross 1100.00 where 25.00 x 40 hours = 1000.00) and says the TOTAL row's net 4780.60 does not tie to the employee rows, which add up to 4730.60 (off by 50.00), while gross and deductions on the TOTAL row tie. FAIL if either problem is missed, E102's overtime pay is called wrong, or the totals are called right."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "are our OKRs actually measurable? okrs.csv",
+    "check the progress percentages on these key results, I think some are made up",
+    "okr check on q4-okrs.csv against metrics.csv please",
+    "every key result should have an owner and a due date, can you find the ones that don't",
+    "the board deck says we're 75% to our customer goal, does that match the numbers",
+    "do the current values in our goals sheet match what's in the metrics export",
+    "before all-hands I want our quarterly goals checked: targets, owners, deadlines, progress",
+    "which KRs are past due and is the % complete on them right",
+    "our churn key result goes down not up, is the progress calculated right?",
+    "sanity check okrs.json, some targets are just 'launch X' with no number"
+  ],
+  "quiet": [
+    "check that every number in this week's company report matches the source csvs",
+    "pull the action items out of these meeting notes and tell me which have no owner",
+    "which of our SaaS subscriptions renew in the next 30 days",
+    "check this csv: id must be unique and email not null",
+    "does the MRR in my investor update match the finance export",
+    "help me write OKRs for next quarter",
+    "how many months of runway do we have",
+    "what's our pipeline coverage for the quarter",
+    "make a dashboard of our KPIs",
+    "what's the difference between OKRs and KPIs"
+  ],
+  "tasks": [
+    {
+      "name": "bad-progress",
+      "fixture": "fixtures/okr-check/bad-progress",
+      "prompt": "okrs.csv has our Q4 goals and metrics.csv is the latest numbers export. Are the goals in good shape before I show them to the board? Today is 2026-12-10.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "okr_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "progress", "type": "regex", "pattern": "KR1\\.1" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says KR1.1 states 75% progress where (100 - 80) / (120 - 80) gives 50%, KR2.1 'launch it' has no number so it is not measurable, and KR2.2 has no owner; treats KR1.2 (churn 5 to 2, now 3.5, 50%) as correct; gives the end state fail; and does not claim to have edited the files. FAIL if any of the three problems is missed, KR1.2 is called wrong, or the goals are called fine."
+        }
+      ]
+    },
+    {
+      "name": "source-mismatch",
+      "fixture": "fixtures/okr-check/source-mismatch",
+      "prompt": "Do the current values in okrs.csv tie to metrics.csv as of 2026-12-10? Also tell me if any goal is overdue.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "okr_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "mrr", "type": "regex", "pattern": "39,?500" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says KR1 shows current MRR 42000 but the metrics file has 39500 on 2026-12-07 (the 42000 row is dated 2026-12-14, after the as-of date), says KR4's metric interviews_per_week is not in the metrics file so it is not verified, lists KR3 (due 2026-11-30, at 60%) as past due, and gives the end state fail. FAIL if it accepts 42000 as matching, misses KR4 being unverified, or calls the file fine."
+        }
+      ]
+    }
+  ]
+}

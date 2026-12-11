@@ -1,0 +1,12 @@
+date,sku,location,type,qty
+2026-11-01,SKU-100,WH-A,opening,40
+2026-11-01,SKU-200,WH-B,opening,10
+2026-11-01,SKU-300,WH-A,opening,25
+2026-11-01,SKU-400,WH-B,opening,0
+2026-11-04,SKU-100,WH-A,receipt,30
+2026-11-05,SKU-300,WH-A,shipment,5
+2026-11-06,SKU-100,WH-A,shipment,20
+2026-11-08,SKU-200,WH-B,shipment,15
+2026-11-10,SKU-300,WH-A,adjustment,-2
+2026-11-12,SKU-400,WH-B,receipt,12
+2026-11-20,SKU-400,WH-B,shipment,12

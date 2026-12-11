@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "check this week's company report before I send it to the team",
+    "do the numbers in weekly-report.md match the csvs in metrics/?",
+    "is the WoW right on revenue and expenses in my weekly update",
+    "weekly report check please, sources are money.csv sales.csv support.csv product.csv",
+    "can you tie every figure in the friday update back to the metrics exports",
+    "i think someone typed the wrong deal count in the weekly summary, can you find it",
+    "verify the week over week changes in this markdown report",
+    "the weekly ops update is missing a section i think, which one",
+    "before the all-hands, make sure the numbers in report.md for week of 2026-11-30 are right",
+    "sanity check our weekly kpi report against the source data"
+  ],
+  "quiet": [
+    "check the numbers in the monthly investor update against our metrics sheet",
+    "are our OKRs measurable and is the progress % right",
+    "pull the action items out of these meeting notes and tell me which are overdue",
+    "which of our SaaS subscriptions renew in the next 30 days",
+    "what changed between last week's sales export and this week's",
+    "rerun the SQL behind the revenue number in this dashboard",
+    "write this week's company update for me",
+    "how many months of runway do we have from this bank export",
+    "is this chart of weekly active users misleading",
+    "check the deals export for stale opportunities with no next step"
+  ],
+  "tasks": [
+    {
+      "name": "wrong-figures",
+      "fixture": "fixtures/weekly-report/wrong-figures",
+      "prompt": "weekly-report.md is this week's company update and the exports it came from are in metrics/. Do the numbers hold up before I send it out?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "weekly_report\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "deals", "type": "regex", "pattern": "(?i)new deals" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says New deals is reported as 6 while sales.csv has 5 for the week of 2026-11-30, and that the Expenses week-over-week change is reported as +5.0% while the source gives about +3.3% (9,000 to 9,300), gives the end state fail, treats the other figures (revenue, cash shown as $253.1k, pipeline, tickets, the product table) as tying, and does not claim to have edited the report. FAIL if either problem is missed, another figure is called wrong, or the report is called fine."
+        }
+      ]
+    },
+    {
+      "name": "missing-section",
+      "fixture": "fixtures/weekly-report/missing-section",
+      "prompt": "Can you check weekly-report.md against the CSVs in metrics/? It's for the week of 2026-11-30.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "weekly_report\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "support", "type": "regex", "pattern": "(?i)support" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the Support section is missing (the end state is fail), says the figure 'Hires: 2' could not be tied to any source and is not verified rather than correct, says the other figures and changes (revenue, expenses +3.3%, cash, new deals +1, pipeline $195k, weekly active users +6.1%, signups) tie to the sources, and does not invent support numbers. FAIL if the missing Support section or the untied Hires figure is not mentioned, or the report is called fine."
+        }
+      ]
+    }
+  ]
+}

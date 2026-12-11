@@ -1,0 +1,4 @@
+2026-12-01T10:00:01Z INFO checkout started order=ORD-1001 user=buyer@example.com
+2026-12-01T10:00:02Z DEBUG charge request amount=49.00 currency=USD card=4000 0000 0000 0077 exp=12/29 cvv=123
+2026-12-01T10:00:03Z INFO charge ok order=ORD-1001 card=400000******0077 cvc_check=pass
+2026-12-01T10:05:00Z INFO checkout started order=ORD-1002 user=reader@example.org

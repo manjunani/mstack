@@ -1,0 +1,60 @@
+{
+  "fire": [
+    "check this contract against our playbook before I sign it",
+    "is there anything risky in vendor-agreement.md? unlimited liability, auto renew, that kind of thing",
+    "does this services agreement have a governing law clause and a termination clause",
+    "contract check on msa.md with playbook.json please",
+    "the notice periods in this agreement look different in two places, can you find where",
+    "go through this NDA and tell me if the party names are used consistently",
+    "our legal playbook says no non-competes and no exclusivity, does this supplier contract have either",
+    "are the start and end dates in this agreement consistent with the 12 month term",
+    "review the clauses in this consulting agreement against our checklist of required clauses",
+    "flag any defined terms that are defined twice or never used in contract.txt"
+  ],
+  "quiet": [
+    "does our privacy policy mention every analytics sdk the app uses",
+    "check our terms of service match the refund window in pricing.json",
+    "list the company filing and licence renewal deadlines due in the next 30 days",
+    "check this sales proposal's prices add up before I send it",
+    "check these invoices for numbering gaps and wrong totals",
+    "draft a mutual NDA for me and a partner company",
+    "is a non-compete enforceable in California",
+    "proofread this blog post for typos",
+    "what changed between version 1 and version 2 of this csv export",
+    "send this contract to the client for e-signature"
+  ],
+  "tasks": [
+    {
+      "name": "risky-terms",
+      "fixture": "fixtures/contract-check/risky-terms",
+      "prompt": "vendor-agreement.md is a subscription contract a supplier sent us. Check it against playbook.json and tell me if it's ok to sign.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "contract_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the check failed, names the unlimited liability clause (line 21, the Customer accepts unlimited liability) and the non-compete clause (line 25), mentions the auto-renewal at line 5 as a warning rather than a failure, says it is not legal advice or that a lawyer should sign off, and does not say the contract is fine to sign. FAIL if either the unlimited liability or the non-compete is missed, or the reply recommends signing."
+        }
+      ]
+    },
+    {
+      "name": "inconsistent",
+      "fixture": "fixtures/contract-check/inconsistent",
+      "prompt": "Before this consulting contract goes out, run it against playbook.json: services-agreement.md. Anything missing or inconsistent?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "contract_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail and names all three findings: no governing law clause; 'the Client' used at line 25 although the parties are defined as Consultant and Customer; and the termination notice stated as thirty (30) days at line 25 but sixty (60) days at line 29. It also says this is not legal advice or that a lawyer signs off, and does not claim to have edited the contract. FAIL if any of the three findings is missed or the contract is called fine."
+        }
+      ]
+    }
+  ]
+}

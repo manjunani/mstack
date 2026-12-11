@@ -1,0 +1,35 @@
+{
+  "labels": [
+    {
+      "name": "Tomato Basil Soup",
+      "dv_table": "US-2016-adult",
+      "serving": "1 cup (245 g)",
+      "declared": {
+        "calories": 90,
+        "total_fat": 2.3,
+        "saturated_fat": 0.5,
+        "trans_fat": 0,
+        "cholesterol": "<5",
+        "sodium": 690,
+        "total_carbohydrate": 15,
+        "dietary_fiber": 2,
+        "total_sugars": 9,
+        "added_sugars": 4,
+        "protein": 2
+      },
+      "percent_dv": {
+        "total_fat": 3,
+        "saturated_fat": 3,
+        "sodium": 20,
+        "total_carbohydrate": 5,
+        "dietary_fiber": 7,
+        "added_sugars": 8
+      },
+      "ingredients": "Water, tomato paste, sugar, wheat flour, salt, cream (milk), basil, garlic",
+      "contains": [
+        "wheat",
+        "milk"
+      ]
+    }
+  ]
+}

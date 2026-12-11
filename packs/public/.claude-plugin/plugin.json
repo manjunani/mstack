@@ -1,0 +1,17 @@
+{
+  "name": "mstack-public",
+  "description": "Public sector checks: plain-language reading level, records kept no longer than the retention schedule allows, and accessibility conformance reports with every criterion answered.",
+  "version": "0.6.0",
+  "author": {
+    "name": "manjunani"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/manjunani/mstack",
+  "keywords": [
+    "public-sector",
+    "plain-language",
+    "records-retention",
+    "vpat",
+    "accessibility"
+  ]
+}

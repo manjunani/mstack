@@ -1,0 +1,21 @@
+date,account,description,debit,credit
+2026-01-31,4000,Product sales Q1,,100.00
+2026-01-31,1000,Bank Q1 sales,100.00,
+2026-04-30,4000,Product sales Q2,,120.00
+2026-04-30,1000,Bank Q2 sales,120.00,
+2026-07-31,4000,Product sales Q3,,110.00
+2026-07-31,1000,Bank Q3 sales,110.00,
+2026-10-31,4000,Product sales Q4,,130.00
+2026-10-31,1000,Bank Q4 sales,130.00,
+2026-03-31,4100,Service fees H1,,90.00
+2026-03-31,1000,Bank H1 fees,90.00,
+2026-09-30,4100,Service fees H2,,100.00
+2026-09-30,1000,Bank H2 fees,100.00,
+2026-06-30,6000,Staff costs H1,120.00,
+2026-06-30,1000,Bank H1 staff,,120.00
+2026-12-31,6000,Staff costs H2,135.00,
+2026-12-31,1000,Bank H2 staff,,135.00
+2026-06-30,6100,Office costs H1,55.00,
+2026-06-30,1000,Bank H1 office,,55.00
+2026-12-31,6100,Office costs H2,55.00,
+2026-12-31,1000,Bank H2 office,,55.00

@@ -1,0 +1,8 @@
+rule_id,region,cover,age_min,age_max,premium_factor
+R01,north,basic,18,30,1.10
+R02,north,basic,26,40,1.05
+R03,north,basic,41,80,1.30
+R04,north,plus,18,80,1.40
+R05,south,basic,18,80,1.00
+R06,south,plus,18,40,1.20
+R07,south,plus,45,80,1.50

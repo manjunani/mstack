@@ -1,0 +1,5 @@
+seq,timestamp,user,record_id,field,action,old_value,new_value,reason
+1,2026-11-03T08:00:00+00:00,m.ortiz,BATCH-22,ph,create,,6.8,
+2,2026-11-03T08:30:00+00:00,m.ortiz,BATCH-22,ph,modify,6.8,6.9,meter recalibrated
+3,2026-11-03T09:10:00+00:00,l.chen,BATCH-22,ph,modify,7.2,7.0,re-measured after drift
+4,2026-11-03T09:00:00+00:00,l.chen,BATCH-22,yield_pct,create,,92.5,

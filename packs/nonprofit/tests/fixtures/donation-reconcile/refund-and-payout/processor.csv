@@ -1,0 +1,7 @@
+id,created,type,amount,fee,net,payout_id,refund_of,currency
+ch_2001,2026-11-01,charge,120.00,3.78,116.22,po_2201,,usd
+ch_2002,2026-11-02,charge,250.00,7.55,242.45,po_2201,,usd
+ch_2003,2026-11-04,charge,60.00,2.04,57.96,po_2201,,usd
+re_2003,2026-11-08,refund,-60.00,0.00,-60.00,po_2202,ch_2003,usd
+ch_2004,2026-11-09,charge,80.00,2.62,77.38,po_2202,,usd
+ch_2005,2026-11-28,charge,400.00,11.90,388.10,,,usd

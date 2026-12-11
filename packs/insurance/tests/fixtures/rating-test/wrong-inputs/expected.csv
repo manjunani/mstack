@@ -1,0 +1,6 @@
+case_id,age,region,sum_insured,expected_premium
+T-10,25,north,100000,350.00
+T-11,33,south,200000,760.20
+T-12,40,east,300000,1325.60
+T-13,47,west,300000,1580.00
+T-14,70,north,500000,5120.00

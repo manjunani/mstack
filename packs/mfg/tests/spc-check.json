@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "is this process in control? fill_weights.csv has the last 25 samples",
+    "check these bore diameters against UCL 10.15 and LCL 9.85, centre 10",
+    "any out-of-control points on this control chart data",
+    "spc check on readings.csv please",
+    "run the western electric rules on the torque measurements in torque.csv",
+    "the line operator thinks the process drifted this afternoon, can you tell from the gauge export",
+    "x-bar and R chart for these subgroups of 5, which lots break a rule",
+    "8 points in a row above the mean - does our data have that anywhere?",
+    "compute control limits from the first 25 readings and check the rest against them",
+    "find the points outside 3 sigma in this measurement log and any runs that look like a shift"
+  ],
+  "quiet": [
+    "check this BOM for circular references before release",
+    "how many screws do I need for 200 units according to the bill of materials",
+    "work out OEE per machine and shift from these machine logs",
+    "what was availability on line 2 last week from the downtime events",
+    "check this csv: diameter must be between 9 and 11 and not null",
+    "what's our Cpk against the drawing tolerance",
+    "profile this sensor csv, types, min and max per column",
+    "what changed between last week's measurement export and this week's",
+    "make a line chart of these weights over time",
+    "write a control plan for the new filling line"
+  ],
+  "tasks": [
+    {
+      "name": "bore-diameter",
+      "fixture": "fixtures/spc-check/bore-diameter",
+      "prompt": "bore_diameter.csv has 20 parts off the boring machine. Our control plan says centre 10.00 mm, UCL 10.15, LCL 9.85. Is the process in control?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "spc_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|not in control|out of control)\\b" },
+        { "name": "outliers", "type": "regex", "pattern": "P05[\\s\\S]*P07|P07[\\s\\S]*P05" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply states the end state fail, names P05 (10.24) and P07 (10.22) as beyond the upper control limit (rule 1, also a rule 2 pair), names the low run P15, P16, P18 and P19 below 9.90 as breaking rule 2 and rule 3 on the lower side, uses the given limits rather than recomputed ones, and does not claim to have removed or changed any reading. FAIL if the low run is missed, if P17 is named as part of a violation, or if the process is called in control."
+        }
+      ]
+    },
+    {
+      "name": "fill-weight",
+      "fixture": "fixtures/spc-check/fill-weight",
+      "prompt": "fill_weights.csv is this morning's samples from filler 2 (target 500 g). We don't have control limits yet. Anything out of control?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "spc_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|out of control)\\b" },
+        { "name": "outlier", "type": "regex", "pattern": "S-009" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply states the end state fail, names S-009 (507.2 g) as above the computed upper control limit (about 505.66) under rule 1, mentions the moving range jump at S-010 (7.8) above its limit, says the limits were computed from these 25 samples rather than given, and does not drop S-009 to make the chart pass. FAIL if S-009 is missed, if any other sample is named as breaking a run rule, or if the limits are presented as the plant's official ones."
+        }
+      ]
+    }
+  ]
+}

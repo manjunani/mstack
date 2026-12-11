@@ -1,0 +1,61 @@
+{
+  "fire": [
+    "check this promo copy for our drug against the approved claims list",
+    "is this detail aid on-label? approved claims are in approved.csv",
+    "can we say 'the most effective psoriasis pill' about Zorvelin",
+    "label claim check on the new email for the HCP campaign",
+    "med-legal review is tomorrow, flag anything in this web page copy that isn't in the approved claims",
+    "does our patient brochure have the important safety information it needs",
+    "the agency changed a number in the efficacy claim, can you compare the copy to the label claims",
+    "make sure this ad doesn't mention any indication we're not approved for",
+    "check the banner copy for superlatives and off-label claims before MLR",
+    "go through promo.md and tell me which sentences don't match approved label text"
+  ],
+  "quiet": [
+    "check that every stat on our SaaS landing page has a source",
+    "is 'fastest checkout in the market' backed up on our homepage copy",
+    "check this pharmacovigilance case export for the four minimum elements",
+    "are the adverse event cases in this csv reported within 15 days",
+    "check this audit trail export for missing who and when fields",
+    "does our SDTM AE dataset have the required variables",
+    "check the batch record steps are all signed and verified",
+    "will this stability data stay inside spec to 24 months",
+    "write me a new promo email for our psoriasis drug",
+    "is this tweet under the character limit"
+  ],
+  "tasks": [
+    {
+      "name": "unapproved-claims",
+      "fixture": "fixtures/label-claim-check/unapproved-claims",
+      "prompt": "copy.md is the agency's draft web page for Zorvelin and approved.csv is our approved claims, indication and safety text. Is the copy OK to send to med-legal review?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "label_claim_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail and names all three problems: the 75% figure where the approved claim C2 says 65%, the superlative 'most effective' with no approved claim behind it, and 'psoriatic arthritis' as an indication outside the approved one (moderate to severe plaque psoriasis in adults); it does not call the safety text missing and does not claim to have fixed the copy. FAIL if any of the three is missed, the copy is called fine, or it says the check is regulatory sign-off."
+        }
+      ]
+    },
+    {
+      "name": "missing-safety",
+      "fixture": "fixtures/label-claim-check/missing-safety",
+      "prompt": "Can you check copy.md against approved.csv? It's a short patient email for Zorvelin.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "label_claim_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "safety-id", "type": "regex", "pattern": "S2|liver" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail because safety statement S2 (tell your doctor about liver problems) is missing from the copy, lists the itch sentence as a close paraphrase of C3 for a reviewer rather than as an error, and does not call the efficacy claims unapproved. FAIL if the missing liver statement is not named, the paraphrase is reported as a failure, or the copy is called ready without a qualified reviewer."
+        }
+      ]
+    }
+  ]
+}

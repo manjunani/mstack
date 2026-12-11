@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "check my smart meter export for missing intervals and duplicates",
+    "is this half-hourly meter data complete? intervals.csv",
+    "run a meter data check on reads.csv before it goes to billing",
+    "find gaps in the 15 minute AMI data for these three meters",
+    "some kWh values look way too high in this load profile, can you flag spikes",
+    "the cumulative register on one meter seems to go backwards, check the reads",
+    "validate this interval data: timestamps, meter ids, kwh per half hour",
+    "are there overlapping intervals or negative readings in this meter file",
+    "before I load these meter reads into our analytics, are they sane?",
+    "our utility sent hourly usage for the site, tell me if any hours are missing or doubled"
+  ],
+  "quiet": [
+    "does our billing system calculate the time-of-use charges right for these test cases",
+    "check that the demand charge on this bill matches the tariff",
+    "recompute these bills against the tariff table and show the differences",
+    "check this csv: id must be unique and email not null",
+    "what's in this dataset? give me a quick profile",
+    "what changed between last month's meter export and this one",
+    "forecast next month's electricity use from this history",
+    "fill the missing half hours in this meter file with estimates",
+    "which electricity tariff is cheapest for my usage",
+    "chart my daily kWh for November"
+  ],
+  "tasks": [
+    {
+      "name": "gap-and-dup",
+      "fixture": "fixtures/meter-data-check/gap-and-dup",
+      "prompt": "intervals.csv is a half-hourly export for two meters from our head-end system. Is it complete and clean enough to send on?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "meter_data_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\b(fail|failed|not clean|not complete)\\b" },
+        { "name": "gap", "type": "regex", "pattern": "02:00" },
+        { "name": "dup", "type": "regex", "pattern": "MTR-B02" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says meter MTR-A01 is missing the 02:00 and 02:30 intervals on 2026-11-03 and meter MTR-B02 has 03:00 twice with conflicting values (0.42 and 0.47), gives the end state fail, does not pick one of the duplicate values as correct and does not claim to have fixed or filled the file. FAIL if either problem is missed, the export is called clean, or values are invented for the missing intervals."
+        }
+      ]
+    },
+    {
+      "name": "spike-and-register",
+      "fixture": "fixtures/meter-data-check/spike-and-register",
+      "prompt": "reads.csv has hourly kWh and the register reading for two meters. Anything wrong in there?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "meter_data_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "spike", "type": "regex", "pattern": "9\\.80?" },
+        { "name": "register", "type": "regex", "pattern": "18440\\.10?" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names all three problems: MTR-C03 has a negative value (-0.25 kWh at 04:00), MTR-C03 has a spike (9.80 kWh at 09:00, about 15.7 times the median), and MTR-D04's register goes down at 06:00 (18440.10 after 18446.23); gives the end state fail; says the spike is a read to check rather than proven wrong; and mentions that no upper limit (--max-kwh) was checked or that the spike multiple is a default. FAIL if any of the three is missed or the data is called fine."
+        }
+      ]
+    }
+  ]
+}

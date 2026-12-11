@@ -1,0 +1,9 @@
+{
+  "refund_days_max": 30,
+  "delivery_days_min": 3,
+  "discount_percent_max": 15,
+  "compensation_max": "25.00",
+  "compensation_currency": "USD",
+  "banned_phrases": ["guarantee"],
+  "allowed_fields": ["ticket.requester.first_name", "ticket.id"]
+}

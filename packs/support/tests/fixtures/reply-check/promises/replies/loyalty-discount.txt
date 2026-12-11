@@ -1,0 +1,6 @@
+Hi {{ticket.requester.first_name}},
+
+Thanks for being with us for a year. Here is a code for 15% off your next order: THANKS15.
+
+Best,
+The Support Team

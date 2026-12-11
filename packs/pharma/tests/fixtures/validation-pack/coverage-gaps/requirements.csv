@@ -1,0 +1,6 @@
+req_id,description,risk
+URS-001,User logs in with a unique user name and password,high
+URS-002,System records every change to a batch status,high
+URS-003,Audit trail cannot be switched off by users,high
+URS-004,Report prints the batch number on every page,medium
+URS-005,Session locks after 15 minutes without activity,medium

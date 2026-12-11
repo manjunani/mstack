@@ -1,0 +1,6 @@
+{
+  "ccps": {
+    "CCP-1": { "name": "Cook chicken thighs", "unit": "C", "min": "75", "frequency_minutes": 60 },
+    "CCP-2": { "name": "Blast chill", "unit": "C", "max": "5", "frequency_minutes": 120 }
+  }
+}

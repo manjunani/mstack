@@ -1,0 +1,7 @@
+date,description,reference,amount
+2026-11-03,Customer payment INV-2201,INV-2201,1200.00
+2026-11-05,Cheque paid,CHQ1043,-350.00
+2026-11-10,Deposit batch,DEP-1110,900.00
+2026-11-14,Rent November,RENT-NOV,-2000.00
+2026-11-28,Monthly account fee,FEE-NOV,-15.00
+2026-11-29,Interest credited,INT-NOV,2.40

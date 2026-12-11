@@ -1,0 +1,14 @@
+{
+  "role": "Backend Engineer",
+  "skills": ["API design", "SQL", "Debugging", "System design"],
+  "questions": [
+    {"id": "Q1", "text": "Design a REST API for a library that lends books.", "skill": "API design", "interviewer": "Interviewer A",
+     "rubric": {"1": "Lists endpoints with no resources or errors", "2": "Clear resources, misses versioning or error codes", "3": "Clear resources, versioning, error codes and pagination"}},
+    {"id": "Q2", "text": "Write a query for the five customers with the most orders last month.", "skill": "SQL", "interviewer": "Interviewer B",
+     "rubric": {"1": "Query does not run", "2": "Runs but misses ties or the date filter", "3": "Correct grouping, date filter and tie handling"}},
+    {"id": "Q3", "text": "A test fails one run in ten. Walk me through finding why.", "skill": "Debugging", "interviewer": "Interviewer C",
+     "rubric": {"1": "Guesses a fix", "2": "Reproduces it but stops at the first cause", "3": "Reproduces, narrows, proves the cause"}},
+    {"id": "Q4", "text": "Write a query for the five customers with the most orders last month.", "skill": "SQL", "interviewer": "Interviewer C",
+     "rubric": {"1": "Query does not run", "2": "Runs but misses ties or the date filter", "3": "Correct grouping, date filter and tie handling"}}
+  ]
+}

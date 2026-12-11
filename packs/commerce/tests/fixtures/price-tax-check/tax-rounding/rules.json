@@ -1,0 +1,6 @@
+{
+  "about": "Made-up store rules for a test fixture. Not real rates or policies.",
+  "prices_include_tax": { "value": false, "source": "made-up", "checked": "2026-12-10", "verified": false },
+  "tax_rounding": { "value": "line", "source": "made-up: tax is rounded on each line", "checked": "2026-12-10", "verified": false },
+  "tax_rates": { "value": { "standard": "10", "reduced": "5" }, "source": "made-up", "checked": "2026-12-10", "verified": false }
+}

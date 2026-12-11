@@ -1,0 +1,8 @@
+{
+  "currency": "EUR",
+  "refund_window_days": 14,
+  "cancellation": "end_of_period",
+  "plans": [
+    {"name": "Team", "price": "20.00", "interval": "month"}
+  ]
+}

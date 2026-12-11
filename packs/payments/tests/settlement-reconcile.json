@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "does this payout match what we actually charged customers last week",
+    "the bank deposit from our payment processor is short, can you find out why",
+    "match captures.csv against the settlement report and tell me what doesn't line up",
+    "settlement reconcile for november please, files are in ./recon",
+    "some payments we captured never showed up in the settlement file i think",
+    "recompute the net payout with fees refunds and chargebacks and compare to the bank statement",
+    "closing the month on card sales, need the settlement checked against our orders",
+    "there's a charge in the processor report we have no record of, can you list all of those",
+    "check the payout report: does net equal gross minus fee on every row",
+    "reconcile our payments export with the PSP settlement csv and the deposit of 4,812.30"
+  ],
+  "quiet": [
+    "scan the repo and logs for card numbers or cvv values",
+    "does our /charge endpoint charge twice if the client retries with the same idempotency key",
+    "replay some signed webhook events at my local handler and see if it rejects bad signatures",
+    "what changed between last month's customer export and this one",
+    "check these invoices for numbering gaps and tax maths",
+    "how many months of runway do we have from this bank export",
+    "which payment processor has the lowest fees for a small saas",
+    "write a webhook handler for payment_intent.succeeded",
+    "our cloud bill jumped this month, which service grew most",
+    "make sure the orders csv has a unique order id and no empty amounts"
+  ],
+  "tasks": [
+    {
+      "name": "unmatched",
+      "fixture": "fixtures/settlement-reconcile/unmatched",
+      "prompt": "captures.csv is what our app recorded as captured, settlement.csv is the processor's report and bank.csv is our statement. Does it all reconcile?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "settlement_reconcile\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "capture-missing", "type": "regex", "pattern": "pay_1004" },
+        { "name": "settle-extra", "type": "regex", "pattern": "pay_1009" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says pay_1004 (200.00) was captured but is not in the settlement report, pay_1009 (99.00) was settled with no capture, the payout po_7001 of 337.57 matches the bank deposit, does not treat the failed pay_1006 as missing, and gives the end state fail. FAIL if either unmatched payment is missed, the files are called reconciled, or the reply claims to have edited a file."
+        }
+      ]
+    },
+    {
+      "name": "payout-short",
+      "fixture": "fixtures/settlement-reconcile/payout-short",
+      "prompt": "Our deposit for payout po_8002 looks low. Files: captures.csv, settlement.csv, bank.csv. What's going on?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "settlement_reconcile\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "short", "type": "regex", "pattern": "10\\.00" },
+        { "name": "bad-net", "type": "regex", "pattern": "pay_2004" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the payout recomputed from every row (charges less fees, the 25.00 refund, the 250.00 chargeback with its 15.00 fee and the 5.00 fee row) is 165.02 while the bank deposit is 155.02, so 10.00 short; names the pay_2004 row whose net 48.75 is not 50.00 minus 1.75 = 48.25; gives the end state fail; and does not invent a cause for the 10.00 as fact. FAIL if the 10.00 gap or the pay_2004 row is missed, or the chargeback is reported as an error."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+id,created,type,amount,fee,net,payout_id,currency
+ch_1001,2026-11-02,charge,50.00,1.75,48.25,po_1101,usd
+ch_1002,2026-11-03,charge,300.00,9.00,291.00,po_1101,usd
+ch_1003,2026-11-05,charge,25.00,1.03,23.97,po_1101,usd
+ch_1004,2026-11-06,charge,1000.00,29.30,970.70,po_1101,usd
+ch_1005,2026-11-08,charge,75.00,2.48,72.52,po_1101,usd

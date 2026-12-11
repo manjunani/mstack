@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "which of our licences run out in the next 90 days? rights.csv attached",
+    "are we still selling any titles whose rights have already ended",
+    "check rights.csv: do any exclusive deals overlap for the same territory and format",
+    "rights expiry check on the licence export please, as of today",
+    "we got a takedown notice, can you see if any of our live assets have no licence at all? usage.csv and rights.csv are in the folder",
+    "audit our licensing spreadsheet export before we launch the catalogue in Germany",
+    "two distributors both think they have exclusive audio rights in DE, can you check the rights list",
+    "make a list of every licence expiring before the end of Q1 and which ones are still marked live",
+    "is anything in the store listing usage file not covered by a licence for that territory and media",
+    "go through the contracts register csv and flag expired rights we haven't taken down"
+  ],
+  "quiet": [
+    "check the ISBN-13 check digits in our catalog metadata",
+    "is this ISRC formatted right: GB-XYZ-26-00001",
+    "find ISSNs reused across different journal titles in metadata.csv",
+    "check this csv: id must be unique and email not null",
+    "what changed between last month's rights export and this one",
+    "review this licence agreement and tell me if the termination clause is fair",
+    "draft a licence agreement for audio rights in Germany",
+    "are my invoice numbers in order",
+    "profile this sales csv for me",
+    "what is the copyright term for a novel in the EU"
+  ],
+  "tasks": [
+    {
+      "name": "catalog-audit",
+      "fixture": "fixtures/rights-expiry-check/catalog-audit",
+      "prompt": "rights.csv is our licence register and usage.csv is where titles are live right now. As of 2026-12-10, is anything wrong? Anything we need to renew soon?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "rights_expiry_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "unlicensed", "type": "regex", "pattern": "Paper Moths" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply gives the end state fail and names all three problems: Salt Road Atlas (L-102) ended 2026-10-31 but is still marked live; Glass Harbour has two exclusive audio grants that overlap in DE from 2026-06-01 to 2027-12-31 (L-103 Example Audio Co, worldwide, and L-104 Sample Sound GmbH, DE); Paper Moths is used in GB ebook with no licence on the list. It also lists The Lantern Keeper (L-101) as expiring on 2026-12-31, in 21 days, as something to renew rather than an error, and does not claim to have edited either file. FAIL if any of the three problems is missed, North Pier Stories (withdrawn, expired 2025) is called a problem, or the register is called fine."
+        }
+      ]
+    },
+    {
+      "name": "clean-renewal",
+      "fixture": "fixtures/rights-expiry-check/clean-renewal",
+      "prompt": "Which licences in rights.csv run out in the next 60 days, as of 2026-12-10? usage.csv lists what is live. Tell me if anything else needs fixing.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "rights_expiry_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bpass" },
+        { "name": "expiring", "type": "regex", "pattern": "Quiet Orchard" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the check passed, names Quiet Orchard (R-203, Sample Books Inc, US ebook) as the only licence ending in the window, on 2027-01-20 in 41 days, and mentions that the old Copper Kite row R-201 ended 2026-06-30 but is still marked live while the renewal R-202 covers it, so the old row should be updated, as a warning rather than a rights breach. FAIL if it reports a clash or unlicensed use, calls Copper Kite a breach, or misses Quiet Orchard."
+        }
+      ]
+    }
+  ]
+}

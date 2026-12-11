@@ -1,0 +1,6 @@
+account,line,sign
+1000,EXCLUDE,1
+4000,Product sales,-1
+4100,Service fees,-1
+6000,Staff costs,1
+6100,Office costs,1

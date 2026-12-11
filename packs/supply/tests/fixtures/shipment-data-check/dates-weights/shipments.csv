@@ -1,0 +1,7 @@
+shipment_id,order_date,ship_date,delivery_date,from_name,from_line1,from_city,from_postal,from_country,to_name,to_line1,to_city,to_postal,to_country,weight_kg,length_cm,width_cm,height_cm,hs_code,incoterm,mode
+SHP-2001,2026-11-01,2026-11-02,2026-11-05,Acme Testing Co,100 Sample Ave,Austin,78701,US,North Pier Books,8 Harbor St,Boston,02110,US,2.5,30,20,10,,,road
+SHP-2002,2026-11-02,2026-11-05,2026-11-03,Acme Testing Co,100 Sample Ave,Austin,78701,US,North Pier Books,8 Harbor St,Boston,02110,US,4.0,40,30,20,,,road
+SHP-2003,2026-11-03,2026-11-04,2026-11-08,Acme Testing Co,100 Sample Ave,Austin,78701,US,North Pier Books,8 Harbor St,Boston,02110,US,1.2,20,15,10,,,road
+SHP-2004,2026-11-04,2026-11-05,2026-11-09,Acme Testing Co,100 Sample Ave,Austin,78701,US,North Pier Books,8 Harbor St,Boston,02110,US,0,25,20,15,,,road
+SHP-2005,2026-11-05,2026-11-06,2026-11-11,Acme Testing Co,100 Sample Ave,Austin,78701,US,North Pier Books,8 Harbor St,Boston,02110,US,950,120,80,80,,,road
+SHP-2006,2026-11-06,2026-11-07,2026-11-12,Acme Testing Co,100 Sample Ave,Austin,78701,US,North Pier Books,8 Harbor St,Boston,02110,US,3.3,35,25,15,,,road

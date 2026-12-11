@@ -1,0 +1,4 @@
+invoice_number,platform,campaign,month,amount,currency
+AG-2026-118,google,Retargeting,2026-11,2350.00,USD
+AG-2026-118,google,Generic Search,2026-11,1204.80,USD
+AG-2026-119,facebook,Winter Promo,2026-11,3000.00,USD

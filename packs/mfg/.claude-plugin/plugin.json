@@ -1,0 +1,17 @@
+{
+  "name": "mstack-mfg",
+  "description": "Manufacturing checks: bills of materials with no loops or missing parts, process data against control limits and run rules, and OEE maths from machine logs.",
+  "version": "0.6.0",
+  "author": {
+    "name": "manjunani"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/manjunani/mstack",
+  "keywords": [
+    "manufacturing",
+    "bom",
+    "spc",
+    "oee",
+    "quality"
+  ]
+}

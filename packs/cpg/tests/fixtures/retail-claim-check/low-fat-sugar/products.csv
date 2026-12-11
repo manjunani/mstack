@@ -1,0 +1,4 @@
+sku,name,market,form,claims,fat_g,sugars_g
+SKU-101,Plain yogurt 500g,EU-EXAMPLE,solid,low fat,2.8,4.0
+SKU-102,Oat cookies 200g,EU-EXAMPLE,solid,low fat;sugar free,4.1,0.3
+SKU-103,Apple juice drink 1L,EU-EXAMPLE,liquid,low sugar,0.1,3.1

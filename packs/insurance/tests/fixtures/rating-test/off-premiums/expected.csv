@@ -1,0 +1,7 @@
+case_id,age,region,sum_insured,cover,expected_premium
+C-001,30,north,100000,basic,412.50
+C-002,45,south,250000,basic,1187.30
+C-003,52,east,250000,plus,1640.00
+C-004,28,west,50000,basic,198.75
+C-005,61,north,500000,plus,4210.90
+C-006,39,south,150000,plus,903.15

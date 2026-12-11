@@ -1,0 +1,8 @@
+record_id,title,record_type,created,last_action,legal_hold,hold_reason
+R-1001,Letters about street lighting,EX-COR-01,2014-01-10,2015-03-01,no,
+R-1002,Supplier invoices batch 12,EX-FIN-01,2012-05-01,2012-06-15,yes,Matter EX-2026-14 (example dispute)
+R-1003,Supplier invoices batch 7,EX-FIN-01,2011-02-01,2011-03-01,yes,
+R-1004,Council minutes 2001,EX-MIN-01,2001-09-12,2001-09-12,no,
+R-1005,Letters about the park cafe,EX-COR-01,2026-10-01,2026-11-01,no,
+R-1006,Riverside project working files,EX-PRJ-09,2016-04-01,2017-01-20,no,
+R-1007,Leaver file staff no. 4411,EX-PER-01,2009-01-05,2013-06-30,no,

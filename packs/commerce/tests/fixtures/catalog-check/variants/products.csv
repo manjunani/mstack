@@ -1,0 +1,8 @@
+sku,parent_sku,title,price,image_url,stock,category,size,color
+HOOD,,Trail Hoodie,,https://cdn.example.com/img/hoodie.jpg,,Apparel,,
+HOOD-S-BLK,HOOD,,49.00,,10,,S,Black
+HOOD-M-BLK,HOOD,,49.00,,8,,M,Black
+HOOD-M-BLK-2,HOOD,,49.00,,5,,M,Black
+HOOD-M-GRN,HOOD,,49.00,,6,,M,Green
+SOCK-L,SOCKS,Wool Socks,9.00,https://cdn.example.com/img/socks.jpg,20,Apparel,L,Grey
+BEANIE-1,,Trail Hoodie,22.00,https://cdn.example.com/img/beanie.jpg,15,Accessories,,

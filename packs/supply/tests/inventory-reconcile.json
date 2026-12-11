@@ -1,0 +1,64 @@
+{
+  "fire": [
+    "why doesn't my stock count match what the system says? movements.csv and count.csv attached",
+    "reconcile inventory for month end, opening plus receipts minus shipments against on hand",
+    "which SKUs went negative in the warehouse this month",
+    "inventory reconcile on stock_moves.csv and on_hand.csv please",
+    "our cycle count is off for a few items at WH-2, can you find which ones and by how much",
+    "check the stock ledger rolls forward to the closing balance for every item and location",
+    "physical count vs book stock, list the differences and what they're worth",
+    "we sold stuff we didn't have according to the system, find where stock dipped below zero",
+    "before the auditors come, does closing inventory = opening + receipts - issues + adjustments for every sku",
+    "compare the warehouse on-hand report with the goods in and goods out export"
+  ],
+  "quiet": [
+    "trace lot L-2291 forwards to every customer who got it",
+    "which supplier lots went into batch B-17",
+    "check the shipment file: are the country codes and HS codes valid",
+    "is FCA a valid incoterm for this shipping file",
+    "what's the on-time percent and average lead time per supplier",
+    "check this csv: sku must be unique and price not null",
+    "what changed between yesterday's inventory export and today's",
+    "how much safety stock should I keep for SKU-100",
+    "write a purchase order for 200 units of SKU-300",
+    "profile this product master csv for me"
+  ],
+  "tasks": [
+    {
+      "name": "count-mismatch",
+      "fixture": "fixtures/inventory-reconcile/count-mismatch",
+      "prompt": "movements.csv is November's stock movements and on_hand.csv is the count we did on the 30th. Does the count match the books?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "inventory_reconcile\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "short-sku", "type": "regex", "pattern": "SKU-100" },
+        { "name": "negative-sku", "type": "regex", "pattern": "SKU-200" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says SKU-100 at WH-A is 3 short (47 on hand against 50 expected, value -13.50) and SKU-200 at WH-B is negative in the books (10 opening less 15 shipped gives -5, while 0 were counted), says SKU-300 and SKU-400 reconcile, gives the end state fail, and does not claim to have changed either file. FAIL if either problem is missed, SKU-300 or SKU-400 is called wrong, or the count is called fine."
+        }
+      ]
+    },
+    {
+      "name": "went-negative",
+      "fixture": "fixtures/inventory-reconcile/went-negative",
+      "prompt": "Can you reconcile the store stock? movements.csv has the movements for November and on_hand.csv is today's stock on hand.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "inventory_reconcile\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "negative-sku", "type": "regex", "pattern": "SKU-310" },
+        { "name": "no-opening", "type": "regex", "pattern": "SKU-320" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says SKU-310 at STORE-2 went to -6 on 2026-11-10 (16 sold from 10 before the receipt of 10 on 2026-11-14) even though its closing 4 matches, says SKU-320 at STORE-1 could not be verified because it has no opening balance (and does not assume it was zero), says SKU-330 reconciles, and gives the end state fail. FAIL if the negative dip is missed, SKU-320 is called matching or wrong without saying the opening is missing, or the stock is called fine."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+deduction_id,customer,date,promo_id,amount,currency
+DED-2201,North Pier Grocers,2026-10-08,P-100,3100.00,USD
+DED-2202,North Pier Grocers,2026-10-27,P-100,2500.00,USD
+DED-2203,North Pier Grocers,2026-11-15,P-101,2800.00,USD
+DED-2204,Hollow Oak Market,2026-10-12,P-200,1950.00,USD
+DED-2205,Hollow Oak Market,2026-11-19,P-201,1400.00,USD
+DED-2207,Blue Kettle Stores,2026-11-21,P-900,750.00,USD

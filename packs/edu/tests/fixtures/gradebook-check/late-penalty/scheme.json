@@ -1,0 +1,12 @@
+{
+  "categories": {
+    "Labs": { "weight": 40, "items": { "Lab1": 20, "Lab2": 20, "Lab3": 20 } },
+    "Exam": { "weight": 60, "items": { "Exam": 50 } }
+  },
+  "missing": "zero",
+  "late_penalty": { "percent_per_day": 10, "max_percent": 30, "of": "score" },
+  "scale": [
+    { "letter": "A", "min": 90 }, { "letter": "B", "min": 80 }, { "letter": "C", "min": 70 },
+    { "letter": "D", "min": 60 }, { "letter": "F", "min": 0 }
+  ]
+}

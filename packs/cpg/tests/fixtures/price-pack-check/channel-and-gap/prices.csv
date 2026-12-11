@@ -1,0 +1,8 @@
+sku,family,channel,size,unit,price,currency
+TL-40,Tea Leaf,online,40,ct,3.00,USD
+TL-80,Tea Leaf,online,80,ct,5.49,USD
+TL-80,Tea Leaf,online,80,ct,5.99,USD
+TL-40,Tea Leaf,grocery,40,ct,3.10,USD
+TL-80,Tea Leaf,grocery,80,ct,5.60,USD
+SW-500,Sparkle Water,online,500,ml,1.00,USD
+SW-2000,Sparkle Water,online,2,l,2.40,USD

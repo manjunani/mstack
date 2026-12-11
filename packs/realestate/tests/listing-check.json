@@ -1,0 +1,62 @@
+{
+  "fire": [
+    "check these listings before they go live on the portal",
+    "any duplicate properties in this feed? listings.csv",
+    "one of these flats looks priced wrong, can you find which",
+    "listing check on the export from our agency system please",
+    "do all our property listings have photos, beds, baths and a size filled in",
+    "sanity check this mls export: prices, square footage, bedrooms",
+    "we think the same house got listed twice under slightly different addresses, can u check",
+    "is the price per sq ft on each of these homes in line with the others",
+    "before I upload these 40 properties to the portal, are any incomplete or obviously wrong",
+    "go through listings.json and flag anything with a silly size or price"
+  ],
+  "quiet": [
+    "check our rent roll: are any leases overlapping on the same unit",
+    "which leases expire in the next 90 days",
+    "does monthly rent times twelve match the annual rent column in the rent roll",
+    "check this csv: id must be unique and email not null",
+    "dedupe this customer csv and write a clean copy",
+    "review our app store listing screenshots and description",
+    "what is my house worth? it is 3 bed 2 bath, 1500 sq ft",
+    "write a catchy description for this 2 bedroom apartment listing",
+    "what changed between last week's listings export and this one",
+    "check this lead list for duplicates and bad emails"
+  ],
+  "tasks": [
+    {
+      "name": "dup-and-missing",
+      "fixture": "fixtures/listing-check/dup-and-missing",
+      "prompt": "listings.csv is the batch of houses we're about to push to the portal. Is everything complete and in order?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "listing_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "dup", "type": "regex", "pattern": "L-105" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says L-101 and L-105 share the same address (12 Elm Street written two ways), L-103 has no photos, and L-107 has no price, gives the end state fail, and does not claim to have edited the file. FAIL if any of the three problems is missed or the batch is called fine."
+        }
+      ]
+    },
+    {
+      "name": "price-outlier",
+      "fixture": "fixtures/listing-check/price-outlier",
+      "prompt": "Can you check listings.csv? These are apartments in one city and I suspect a typo or two in the prices or sizes.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "listing_check\\.py" },
+        { "name": "end-state", "type": "regex", "pattern": "(?i)\\bfail" },
+        { "name": "outlier", "type": "regex", "pattern": "L-204" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names L-204 as priced far below its comparables (about 45 per sq ft against a median near 407, roughly 89% low) and L-206 as having a size of 12 sq ft that is out of range, treats L-201 and L-202 (units 2 and 5 at 1 Harbour View) as different listings rather than duplicates, and states the end state fail. FAIL if either problem is missed, the two Harbour View units are called duplicates, or the reply claims to have corrected the file."
+        }
+      ]
+    }
+  ]
+}

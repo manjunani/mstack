@@ -1,0 +1,7 @@
+seq,timestamp,user,record_id,field,action,old_value,new_value,reason
+1,2026-11-02T09:00:00Z,r.iyer,SMP-1001,assay_result,create,,98.7,
+2,2026-11-02T09:05:00Z,r.iyer,SMP-1001,assay_status,create,,pending,
+3,2026-11-02T10:15:00Z,t.okafor,SMP-1001,assay_status,modify,pending,reviewed,second-person review done
+4,2026-11-02T11:00:00Z,admin,SMP-1001,assay_result,modify,98.7,99.1,transcription error corrected
+6,2026-11-02T14:30:00Z,t.okafor,SMP-1002,assay_result,create,,101.2,
+7,2026-11-02T15:00:00Z,r.iyer,SMP-1002,assay_result,modify,101.2,100.8,
