@@ -68,6 +68,8 @@ def main():
             print(f"{'ok  ' if r.returncode == 0 else 'BAD '} {key}: {last}")
             if r.returncode:
                 bad.append(key)
+                for line in (r.stdout + r.stderr).strip().splitlines()[-12:]:
+                    print(f"     | {line[:200]}")
     print(f"{n} case files, {len(bad)} failed" + (": " + ", ".join(bad) if bad else ""))
     return 1 if bad else 0
 

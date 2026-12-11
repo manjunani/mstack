@@ -52,5 +52,8 @@ jobs:
           sh packs/core/tests/scripts/remember_cases.sh "$PWD/packs/core/skills/remember/scripts/record.py" "$PWD/.testrun/remember"
           python3 packs/core/tests/scripts/scan_cases.py "$PWD/packs/core/skills/skill-check/scripts/scan.py" "$PWD/.testrun/scan"
 
+      - name: Tools the media and XR tests use
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+
       - name: Every pack's script tests
         run: python3 tools/run_case_tests.py .testrun/all-cases
