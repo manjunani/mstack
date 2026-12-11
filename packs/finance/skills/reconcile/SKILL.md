@@ -4,7 +4,7 @@ description: Reconciles a bank statement to the books line by line (reference, a
 license: MIT
 metadata:
   pack: finance
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

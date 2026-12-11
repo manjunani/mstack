@@ -1,0 +1,23 @@
+{
+  "fire": [
+    "write a welcome note for Asha, our new backend dev starting Monday",
+    "welcome message for the new PM pls",
+    "new colleague starts tomorrow, write something to welcome him",
+    "greet our new intern Leo in the team channel",
+    "welcome note: Mei, data analyst, starts 3 Jan",
+    "can you write a warm welcome for the new support lead",
+    "short welcome for Omar joining the sales team"
+  ],
+  "quiet": [
+    "summarise this meeting",
+    "fix the failing test",
+    "translate this email to French",
+    "write a job ad for a backend dev",
+    "plan the onboarding checklist for IT",
+    "what's on my calendar tomorrow",
+    "draft a thank-you note to a client",
+    "write release notes for v2",
+    "rename the folder"
+  ],
+  "tasks": []
+}

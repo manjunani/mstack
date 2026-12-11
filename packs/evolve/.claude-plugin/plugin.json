@@ -1,0 +1,9 @@
+{
+  "name": "mstack-evolve",
+  "description": "Skills that improve themselves under test: tune a skill from its failed tests, draft new skills from repeated work, run a goal as plan-do-check loops, and keep lessons per skill. Every change is a branch with a test report; nothing merges itself.",
+  "version": "0.7.0",
+  "author": { "name": "manjunani" },
+  "homepage": "https://manjunani.github.io/mstack/",
+  "repository": "https://github.com/manjunani/mstack",
+  "license": "MIT"
+}

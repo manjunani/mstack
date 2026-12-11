@@ -4,7 +4,7 @@ description: Checks saved support replies and macros for placeholders left in ([
 license: MIT
 metadata:
   pack: support
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

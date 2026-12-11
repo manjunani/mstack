@@ -4,7 +4,7 @@ description: Ties every number in a weekly company report (Markdown) to its sour
 license: MIT
 metadata:
   pack: company
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

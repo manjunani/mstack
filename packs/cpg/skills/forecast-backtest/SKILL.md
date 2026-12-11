@@ -4,7 +4,7 @@ description: Scores a demand forecast against held-back actuals from CSV: MAPE, 
 license: MIT
 metadata:
   pack: cpg
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

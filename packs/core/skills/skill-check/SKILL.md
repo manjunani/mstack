@@ -4,7 +4,7 @@ description: Reads a third-party skill, plugin or skills repository before insta
 license: MIT
 metadata:
   pack: core
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

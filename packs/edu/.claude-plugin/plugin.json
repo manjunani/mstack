@@ -1,7 +1,7 @@
 {
   "name": "mstack-edu",
   "description": "Education checks: rubrics with clear levels and points, gradebook maths and weights, and course material with alt text, captions and heading structure.",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "author": {
     "name": "manjunani"
   },

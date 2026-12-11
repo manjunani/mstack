@@ -4,7 +4,7 @@ description: Confirms that every quote and quoted claim in a document appears wo
 license: MIT
 metadata:
   pack: web
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

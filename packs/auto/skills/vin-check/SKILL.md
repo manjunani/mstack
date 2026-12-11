@@ -4,7 +4,7 @@ description: Checks VINs in a CSV, text file or typed list for 17 characters wit
 license: MIT
 metadata:
   pack: auto
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

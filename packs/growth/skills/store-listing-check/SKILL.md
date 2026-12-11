@@ -4,7 +4,7 @@ description: Checks an app store listing kept as a file (name, subtitle, descrip
 license: MIT
 metadata:
   pack: growth
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

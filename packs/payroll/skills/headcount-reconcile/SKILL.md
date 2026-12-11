@@ -4,7 +4,7 @@ description: Reconciles a period's HR roster, payroll register and finance cost 
 license: MIT
 metadata:
   pack: payroll
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

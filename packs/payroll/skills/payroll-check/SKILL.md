@@ -4,7 +4,7 @@ description: Checks a payroll register per employee: gross from rate and hours o
 license: MIT
 metadata:
   pack: payroll
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

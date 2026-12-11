@@ -4,7 +4,7 @@ description: Checks a rights and licences CSV for grants that expire within N da
 license: MIT
 metadata:
   pack: publishing
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

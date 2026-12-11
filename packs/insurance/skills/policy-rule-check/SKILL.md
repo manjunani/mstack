@@ -4,7 +4,7 @@ description: Checks a rating or underwriting rule table so every combination of 
 license: MIT
 metadata:
   pack: insurance
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

@@ -4,7 +4,7 @@ description: Looks up which mstack skill or pack fits a task, from the generated
 license: MIT
 metadata:
   pack: core
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

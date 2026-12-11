@@ -4,7 +4,7 @@ description: Checks booking prices in a CSV: fare plus each tax and fee against 
 license: MIT
 metadata:
   pack: travel
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

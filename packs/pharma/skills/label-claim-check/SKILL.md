@@ -4,7 +4,7 @@ description: Checks drug promo copy against approved label claims: flags claims 
 license: MIT
 metadata:
   pack: pharma
-  version: 0.6.1
+  version: 0.7.0
   needs: python3, the copy as .txt .md or .html, an approved claims file (.csv or .json)
 ---
 

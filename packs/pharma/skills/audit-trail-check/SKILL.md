@@ -4,7 +4,7 @@ description: Checks an audit trail export (CSV or JSON) for entries missing who,
 license: MIT
 metadata:
   pack: pharma
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

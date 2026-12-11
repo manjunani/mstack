@@ -4,7 +4,7 @@ description: Produces a wide list of options grounded in the project, cuts it wi
 license: MIT
 metadata:
   pack: product
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

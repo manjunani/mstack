@@ -1,7 +1,7 @@
 {
   "name": "mstack-insurance",
   "description": "Insurance checks: premium calculations against a table of expected results, claims with required fields and consistent dates, and rating rule tables with no gaps or overlaps.",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "author": {
     "name": "manjunani"
   },

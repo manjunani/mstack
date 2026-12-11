@@ -4,7 +4,7 @@ description: Checks orders exported from a store (CSV or JSON) for line prices, 
 license: MIT
 metadata:
   pack: commerce
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

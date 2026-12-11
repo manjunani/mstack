@@ -4,7 +4,7 @@ description: Writes a one-page spec in which every "done when" line has an id (R
 license: MIT
 metadata:
   pack: product
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

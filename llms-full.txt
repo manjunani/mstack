@@ -1,4 +1,4 @@
-# mstack 0.6.1
+# mstack 0.7.0
 
 > mstack is a library of agent skills for Claude Code, Codex and other agents that read the Agent Skills format. Each skill is a folder with a SKILL.md (when to start, what to do) and a Python script that runs a real check on the user's own files, so the verdict comes from the script, not from the model's opinion. Skills are grouped into small packs, one per domain; install only the pack the work needs. MIT licence.
 
@@ -32,7 +32,7 @@ Every skill ends in exactly one of four states, printed on the script's last lin
 
 Match the user's request against each skill's description. The description says what the skill checks, when to use it, and which skill to use instead ('Not for'). Skills need python3 unless 'Needs' says more. Rules and limits ship as dated example files marked unverified; the user's own rule files take their place.
 
-## Packs (45)
+## Packs (46)
 
 - mstack-3d: 3D models and scenes, proven by numbers and pixels: glTF gate, three.js render check, rig motion check, Blender jobs, text-to-3D acceptance. Install: /plugin install mstack-3d@mstack
 - mstack-adtech: Experimental: Marketing and ad tech checks: UTM tags consistent across links, tracking that waits for consent, and ad spend reconciled between platforms and invoices. Install: /plugin install mstack-adtech@mstack
@@ -50,6 +50,7 @@ Match the user's request against each skill's description. The description says 
 - mstack-edu: Experimental: Education checks: rubrics with clear levels and points, gradebook maths and weights, and course material with alt text, captions and heading structure. Install: /plugin install mstack-edu@mstack
 - mstack-energy: Experimental: Energy and utilities checks: meter data gaps, spikes and duplicates, and tariff calculations against expected bills. Install: /plugin install mstack-energy@mstack
 - mstack-esg: Experimental: ESG and sustainability checks: scope 1 to 3 emissions maths from activity data and emission factors, and report data completeness against a disclosure checklist. Install: /plugin install mstack-esg@mstack
+- mstack-evolve: Experimental: Skills that improve themselves under test: tune a skill from its failed tests, draft new skills from repeated work, run a goal as plan-do-check loops, and keep lessons per skill. Every change is a branch with a test report; nothing merges itself. Install: /plugin install mstack-evolve@mstack
 - mstack-finance: Experimental: Finance and banking checks: ledgers that balance, two sources reconciled line by line, report totals tied out, currency conversions at the stated rate, and a sanctions screening list tested against a known name set. Install: /plugin install mstack-finance@mstack
 - mstack-food: Experimental: Food safety checks: HACCP critical-limit logs with corrective actions, and cold-chain temperature logs with time out of range. Not regulatory advice. Install: /plugin install mstack-food@mstack
 - mstack-growth: Getting a product found and understood: site audit, structured data, launch pages, posts, claims, first screen, tracking, store listing, page comparison, mail domain records. Install: /plugin install mstack-growth@mstack
@@ -1417,6 +1418,70 @@ Done when:
 
 Needs: python3
 Path: packs/esg/skills/esg-data-completeness
+Tests: not tested
+
+
+## mstack-evolve
+
+Experimental: Skills that improve themselves under test: tune a skill from its failed tests, draft new skills from repeated work, run a goal as plan-do-check loops, and keep lessons per skill. Every change is a branch with a test report; nothing merges itself.
+
+Status: experimental
+Install: /plugin install mstack-evolve@mstack
+
+### goal-loop
+
+Carries one goal through plan, do, check and replan rounds until fixed done-checks pass or a round or replan limit stops it, with a ledger that records every step, failure and check result. Use when the user says keep going until the tests pass, loop until it's done, don't stop till X works, or hands over a goal with a command that proves it is finished. Not for writing a plan only (use plan), carrying out an approved plan task by task (use build), proving a done claim once (use verify) or finding why a check fails (use debug).
+
+Done when:
+- `loop.py check` ran the done-checks fixed at start, and its output, not the model's own judgement, decides whether the goal is done.
+- `loop.py report` prints the history and its last line is the end state quoted in the reply.
+- Every replan cites a failure the ledger recorded (a failed step's note or a failing done-check). End in exactly one state: **pass** (every done-check passed on the latest check; already passing at the baseline is a pass with "nothing to do"), **not verified** (a done-check failed or timed out and the loop has moves left; say which check and the next move), **blocked** (a round or replan limit was reached, the done-checks changed since start, or the user must decide something; the last failure is named), or **fail** (not used by the script: a failing done-check means "not done yet", which is not verified).
+
+Needs: python3, the commands that prove the goal is done
+Path: packs/evolve/skills/goal-loop
+Tests: not tested
+
+### lesson-log
+
+Records what went wrong in an mstack skill run as one short lesson per failure (kind, what, why, evidence) in .mstack/lessons.jsonl, counting repeats, so skill-evolve can improve that skill. Use when a skill gave a wrong verdict, did not start when it should have, started when it should not, stopped as blocked for no good reason, or the user corrects a skill's result ("runway got that wrong", "log this against verify"). Not for project decisions or standing rules (use remember), bugs in the user's own app (use bug-report) or changing the skill itself (use skill-evolve).
+
+Done when:
+- `scripts/lessons.py add` printed `RESULT pass` with the lesson id (new, or a repeat of an existing one), or nothing was written and the reply says why (not a real skill failure, or refused input).
+- `scripts/lessons.py check` passes on the file after the add.
+- The reply quotes the id, the skill, the kind and the file, as the script printed them. End in exactly one state: **pass** (lesson added or counted, check passes; a list or summary that read every line), **fail** (check found a bad line; its number is shown), **not verified** (no file to check, or lines that could not be read so a list or summary may be incomplete), or **blocked** (the text was refused, the file is inside a plugin folder, the file already has bad lines, or the user has to say what went wrong).
+
+Needs: python3
+Path: packs/evolve/skills/lesson-log
+Tests: not tested
+
+### skill-evolve
+
+Improves one mstack skill from its own failed tests under a ratchet. It makes one change to SKILL.md on a new branch and keeps it only if a rerun shows a score rose and none dropped. Use when a skill misses prompts it should catch, starts on the wrong ones or loses its benefit tasks, or someone asks to tune, fix or evolve a skill from its test results. Not for auditing a third-party skill (use skill-check), gating a model or prompt change on an eval (use eval-gate) or proving a test catches a bug (use prove-test).
+
+Done when:
+- `scripts/evolve.py baseline` wrote a new baseline file and printed the failing cases with their grader explanations.
+- The change is on its own branch, and `scripts/evolve.py guard` passed: the diff (commits, staged, unstaged and untracked files) touches only the skill's SKILL.md and prose .md files in its references/ that its scripts do not name, and none of them is a symbolic link.
+- `python3 tools/validate.py --strict` shows `ok` for the skill.
+- The skill's own fire, quiet and task tests ran again after the change, and `scripts/evolve.py compare` gave the verdict the reply quotes. End in exactly one state: **pass** (compare passed: at least one score rose and none dropped; the branch is ready for the owner), **fail** (a score dropped, none rose, guard found a change outside the skill, or the validator failed; the output is shown and the branch is left for the owner to delete), **not verified** (the rerun was partial, skipped or cut short by the cost ceiling; the change is unproven and is not called an improvement), or **blocked** (no results entry, a dirty working tree, git or the claude CLI missing, or no yes to the cost of the rerun). A skill with nothing failing is a pass with that reason.
+
+Needs: python3, git, claude CLI (for the reruns)
+Path: packs/evolve/skills/skill-evolve
+Tests: not tested
+
+### skill-forge
+
+Finds tasks the user keeps asking for in saved Claude Code sessions that no installed skill covers, then drafts a new mstack skill for one on its own branch and runs the validator on it. Use when the user asks "what do I keep doing by hand", "which of my repeated tasks needs a skill", "turn this chore I repeat into a skill" or wants a new skill drafted from past sessions. Not for finding an existing skill (use mstack), vetting someone else's skill before install (use skill-check) or tuning a skill that already exists (use skill-evolve).
+
+Done when:
+- `scripts/forge.py scan` ran on the transcripts, and the candidates quoted are its output, not a list typed by the model.
+- The user chose one candidate and a name; `scaffold` wrote it into a new folder on the new branch `forge/<name>`.
+- The draft's script and case script are written to `standard/BUILDING.md`, and the case script reports 0 wrong.
+- `scripts/forge.py check <skill folder>` ends `RESULT pass` (it runs `tools/validate.py --strict` and finds no to-do marker).
+- Trigger and silence tests ran after the user agreed to their cost, or are reported as not run.
+- The branch is left for the owner to review; nothing is merged or pushed. End in exactly one state: **pass** (scan ran; either no uncovered repeated task, which is nothing to do, or a draft on its branch passes check, its cases and, if run, its trigger tests), **fail** (check, the case script or the trigger tests fail on the draft; the failing lines are shown), **not verified** (scan found no readable requests, or the trigger tests were not run: say which), or **blocked** (no transcripts, no skill map, no mstack repository, no git, the user has not picked a candidate, or a folder already exists).
+
+Needs: python3, git
+Path: packs/evolve/skills/skill-forge
 Tests: not tested
 
 

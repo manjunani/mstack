@@ -4,7 +4,7 @@ description: Runs one SQL query read-only with the limits inside the runner, wit
 license: MIT
 metadata:
   pack: data
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

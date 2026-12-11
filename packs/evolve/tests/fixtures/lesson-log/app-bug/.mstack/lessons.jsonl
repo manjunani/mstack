@@ -1,0 +1,2 @@
+{"id": "L-0001", "date": "2026-12-02", "skill": "verify", "kind": "missed-trigger", "what": "I asked is it done and verify did not start", "why": "the description has no phrase like is it done", "evidence": "session 2026-12-02"}
+{"id": "L-0002", "date": "2026-12-05", "skill": "safe-delete", "kind": "blocked", "what": "it stopped as blocked asking for git when the folder was not a repo", "why": "probably the git check treats no repo as a missing tool"}

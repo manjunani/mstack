@@ -4,7 +4,7 @@ description: Reads a usage or billing export (CSV or JSON), sums it by service a
 license: MIT
 metadata:
   pack: ops
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

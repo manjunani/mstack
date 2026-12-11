@@ -4,7 +4,7 @@ description: Checks job posts for a pay range where a listed place expects one, 
 license: MIT
 metadata:
   pack: people
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

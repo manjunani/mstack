@@ -1,0 +1,2 @@
+{"type": "user", "message": {"role": "user", "content": "whats our runway and monthly burn from bank.csv"}, "sessionId": "e1", "uuid": "e1-1", "timestamp": "2026-11-02T09:01:00Z", "isSidechain": false}
+{"type": "user", "message": {"role": "user", "content": "write release notes for v2.0 from the git log"}, "sessionId": "e1", "uuid": "e1-2", "timestamp": "2026-11-02T09:02:00Z", "isSidechain": false}

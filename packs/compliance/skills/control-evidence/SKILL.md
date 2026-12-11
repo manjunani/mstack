@@ -4,7 +4,7 @@ description: Checks each SOC 2 or ISO 27001 control in a control list for eviden
 license: MIT
 metadata:
   pack: compliance
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

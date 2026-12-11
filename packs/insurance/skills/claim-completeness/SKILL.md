@@ -4,7 +4,7 @@ description: Checks a claims export (CSV or JSON) against a checklist of require
 license: MIT
 metadata:
   pack: insurance
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

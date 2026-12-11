@@ -4,7 +4,7 @@ description: Reconciles ad spend per platform, campaign and month across platfor
 license: MIT
 metadata:
   pack: adtech
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

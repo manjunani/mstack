@@ -4,7 +4,7 @@ description: Turns a saved log of a failed CI run into the first failing step, t
 license: MIT
 metadata:
   pack: ops
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

@@ -1,7 +1,7 @@
 {
   "name": "mstack-travel",
   "description": "Travel and hospitality checks: fare, tax and fee maths per booking, and booking data with consistent dates, passengers and segments.",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "author": {
     "name": "manjunani"
   },

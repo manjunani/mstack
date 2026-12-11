@@ -4,7 +4,7 @@ description: Checks a general ledger or journal export: every journal entry's de
 license: MIT
 metadata:
   pack: finance
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

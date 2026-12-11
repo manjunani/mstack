@@ -4,7 +4,7 @@ description: Checks sales email drafts and sequences before sending: placeholder
 license: MIT
 metadata:
   pack: sales
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

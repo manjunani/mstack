@@ -3,7 +3,7 @@ name: mstack
 description: "Finds which mstack skill or pack fits a task from a map of 223 agent skills in 45 packs, each of which runs a Python check on the user's own files and ends in pass, fail, not verified or blocked. Use when the user asks \"is there a skill for this?\", \"which mstack skill checks X?\", \"what can mstack do?\" or wants the list of packs. Not for doing the task itself: this names a skill and where to get it; it never runs one."
 license: MIT
 metadata:
-  version: "0.6.1"
+  version: "0.7.0"
 ---
 
 # mstack finder

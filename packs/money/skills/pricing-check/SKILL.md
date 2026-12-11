@@ -4,7 +4,7 @@ description: Checks a price list's plans and tiers against each other: no higher
 license: MIT
 metadata:
   pack: money
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

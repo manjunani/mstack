@@ -4,7 +4,7 @@ description: Measures the tokens and cost of an AI flow from its own usage log a
 license: MIT
 metadata:
   pack: ai
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

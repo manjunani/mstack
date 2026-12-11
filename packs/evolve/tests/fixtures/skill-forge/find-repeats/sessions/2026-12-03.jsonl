@@ -1,0 +1,2 @@
+{"type": "user", "message": {"role": "user", "content": "reconcile this months vendor statements with purchase orders, files in ~/Downloads/statements"}, "sessionId": "d4", "uuid": "d4-1", "timestamp": "2026-12-03T09:01:00Z", "isSidechain": false}
+{"type": "user", "message": {"role": "user", "content": "prove the export fix works"}, "sessionId": "d4", "uuid": "d4-2", "timestamp": "2026-12-03T09:02:00Z", "isSidechain": false}

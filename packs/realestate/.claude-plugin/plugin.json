@@ -1,7 +1,7 @@
 {
   "name": "mstack-realestate",
   "description": "Real estate checks: listings complete and consistent, and rent rolls with lease dates, rents and occupancy that add up.",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "author": {
     "name": "manjunani"
   },

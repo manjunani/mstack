@@ -4,7 +4,7 @@ description: Checks goals and key results (OKRs) in a CSV or JSON file for a num
 license: MIT
 metadata:
   pack: company
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

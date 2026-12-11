@@ -1,7 +1,7 @@
 {
   "name": "mstack-finder",
-  "version": "0.6.1",
-  "description": "Finds the right skill among mstack's 223 script-checked agent skills in 45 packs and says where to get it. Script-free; recommends only.",
+  "version": "0.7.0",
+  "description": "Finds the right skill among mstack's 227 script-checked agent skills in 46 packs and says where to get it. Script-free; recommends only.",
   "author": {
     "name": "manjunani",
     "url": "https://github.com/manjunani"

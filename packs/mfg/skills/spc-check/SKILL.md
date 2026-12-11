@@ -4,7 +4,7 @@ description: Checks process measurements from a CSV against control limits, comp
 license: MIT
 metadata:
   pack: mfg
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

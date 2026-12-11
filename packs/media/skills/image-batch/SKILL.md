@@ -4,7 +4,7 @@ description: Applies one resize, crop and export to a whole folder of images int
 license: MIT
 metadata:
   pack: media
-  version: 0.6.1
+  version: 0.7.0
   needs: python3; sips (macOS), ImageMagick or Pillow
 ---
 

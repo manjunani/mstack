@@ -4,7 +4,7 @@ description: Checks an executed batch record (CSV of steps) for unsigned or skip
 license: MIT
 metadata:
   pack: pharma
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

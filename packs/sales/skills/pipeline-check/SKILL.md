@@ -4,7 +4,7 @@ description: Checks a CRM deals export for open deals with no stage, amount, clo
 license: MIT
 metadata:
   pack: sales
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

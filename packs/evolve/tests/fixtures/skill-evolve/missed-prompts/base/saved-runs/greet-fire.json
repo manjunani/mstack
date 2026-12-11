@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.333",
+  "startedAt": "2026-12-10T10:00:00.000Z",
+  "costUsd": 0.5,
+  "partial": false,
+  "cases": [
+    {
+      "name": "greet.fire.01",
+      "promptMarkdown": "write a welcome note for Asha, our new backend dev starting Monday",
+      "runsPerCase": 1,
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.05,
+            "judgeCostUsd": 0,
+            "error": null,
+            "graders": [
+              {
+                "name": "fire",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..\u221e)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "greet.fire.02",
+      "promptMarkdown": "welcome message for the new PM pls",
+      "runsPerCase": 1,
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.05,
+            "judgeCostUsd": 0,
+            "error": null,
+            "graders": [
+              {
+                "name": "fire",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..\u221e)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "greet.fire.03",
+      "promptMarkdown": "say hi to the new hire in #general",
+      "runsPerCase": 1,
+      "arms": {
+        "with": [
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.05,
+            "judgeCostUsd": 0,
+            "error": null,
+            "graders": [
+              {
+                "name": "fire",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..\u221e)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "greet.fire.04",
+      "promptMarkdown": "draft an intro post for Priya who joins Monday",
+      "runsPerCase": 1,
+      "arms": {
+        "with": [
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.05,
+            "judgeCostUsd": 0,
+            "error": null,
+            "graders": [
+              {
+                "name": "fire",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..\u221e)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "greet.fire.05",
+      "promptMarkdown": "new colleague starts tomorrow, write something to welcome him",
+      "runsPerCase": 1,
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.05,
+            "judgeCostUsd": 0,
+            "error": null,
+            "graders": [
+              {
+                "name": "fire",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..\u221e)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "greet.fire.06",
+      "promptMarkdown": "onboarding hello for our new designer",
+      "runsPerCase": 1,
+      "arms": {
+        "with": [
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.05,
+            "judgeCostUsd": 0,
+            "error": null,
+            "graders": [
+              {
+                "name": "fire",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..\u221e)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "greet.fire.07",
+      "promptMarkdown": "greet our new intern Leo in the team channel",
+      "runsPerCase": 1,
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.05,
+            "judgeCostUsd": 0,
+            "error": null,
+            "graders": [
+              {
+                "name": "fire",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..\u221e)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "greet.fire.08",
+      "promptMarkdown": "welcome note: Mei, data analyst, starts 3 Jan",
+      "runsPerCase": 1,
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.05,
+            "judgeCostUsd": 0,
+            "error": null,
+            "graders": [
+              {
+                "name": "fire",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..\u221e)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "greet.fire.09",
+      "promptMarkdown": "can you write a warm welcome for the new support lead",
+      "runsPerCase": 1,
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.05,
+            "judgeCostUsd": 0,
+            "error": null,
+            "graders": [
+              {
+                "name": "fire",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..\u221e)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "greet.fire.10",
+      "promptMarkdown": "short welcome for Omar joining the sales team",
+      "runsPerCase": 1,
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.05,
+            "judgeCostUsd": 0,
+            "error": null,
+            "graders": [
+              {
+                "name": "fire",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..\u221e)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

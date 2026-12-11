@@ -4,7 +4,7 @@ description: Traces every lot back to supplier lots and forward to customers thr
 license: MIT
 metadata:
   pack: supply
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

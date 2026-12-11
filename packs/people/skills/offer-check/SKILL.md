@@ -4,7 +4,7 @@ description: Checks offer letters (.md, .json) against your salary bands and equ
 license: MIT
 metadata:
   pack: people
-  version: 0.6.1
+  version: 0.7.0
   needs: python3, the user's own salary bands file
 ---
 

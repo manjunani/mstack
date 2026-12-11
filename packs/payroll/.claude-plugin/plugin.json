@@ -1,7 +1,7 @@
 {
   "name": "mstack-payroll",
   "description": "Payroll and HR data checks: gross-to-net maths and deductions, leave balances that roll forward, and headcount reconciled between HR, payroll and finance. Not tax or employment advice.",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "author": {
     "name": "manjunani"
   },

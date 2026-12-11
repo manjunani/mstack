@@ -1,0 +1,3 @@
+{"type": "user", "message": {"role": "user", "content": "vendor statement from acme came in, reconcile it with the purchase orders and email ravi.fake@example.com the mismatches"}, "sessionId": "c3", "uuid": "c3-1", "timestamp": "2026-11-27T09:01:00Z", "isSidechain": false}
+{"type": "user", "message": {"role": "user", "content": "runway and burn from the new bank csv please"}, "sessionId": "c3", "uuid": "c3-2", "timestamp": "2026-11-27T09:02:00Z", "isSidechain": false}
+{"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "x", "content": "ok"}]}, "sessionId": "c3", "uuid": "c3-t3", "timestamp": "2026-11-27T09:03:40Z", "toolUseResult": {}}

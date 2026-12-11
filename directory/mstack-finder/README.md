@@ -1,7 +1,7 @@
 # mstack finder
 
-A small, script-free plugin that helps Claude pick the right skill from [mstack](https://github.com/manjunani/mstack), a library of 223 agent
-skills in 45 packs. Each mstack skill runs a Python check on your own files and ends in pass, fail, not verified
+A small, script-free plugin that helps Claude pick the right skill from [mstack](https://github.com/manjunani/mstack), a library of 227 agent
+skills in 46 packs. Each mstack skill runs a Python check on your own files and ends in pass, fail, not verified
 or blocked, so the verdict comes from a script rather than the model.
 
 This plugin only recommends. The skills themselves, with their scripts, are installed from the mstack marketplace;

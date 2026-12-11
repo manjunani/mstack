@@ -4,7 +4,7 @@ description: Checks ESG report data against a disclosure checklist: each metric 
 license: MIT
 metadata:
   pack: esg
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

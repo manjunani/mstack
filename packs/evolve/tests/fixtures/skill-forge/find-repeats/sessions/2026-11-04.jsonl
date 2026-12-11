@@ -1,0 +1,5 @@
+{"type": "user", "message": {"role": "user", "content": "reconcile the vendor statement pdf against our purchase orders and list mismatches"}, "sessionId": "a1", "uuid": "a1-1", "timestamp": "2026-11-04T09:01:00Z", "isSidechain": false}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "Sure, reading the statement."}]}, "sessionId": "a1", "uuid": "a1-a1", "timestamp": "2026-11-04T09:01:30Z"}
+{"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "x", "content": "ok"}]}, "sessionId": "a1", "uuid": "a1-t2", "timestamp": "2026-11-04T09:02:40Z", "toolUseResult": {}}
+{"type": "user", "message": {"role": "user", "content": "whats our runway and monthly burn from bank.csv"}, "sessionId": "a1", "uuid": "a1-3", "timestamp": "2026-11-04T09:03:00Z", "isSidechain": false}
+{"type": "user", "message": {"role": "user", "content": "ok thanks"}, "sessionId": "a1", "uuid": "a1-4", "timestamp": "2026-11-04T09:04:00Z", "isSidechain": false}

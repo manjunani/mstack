@@ -4,7 +4,7 @@ description: Pulls action items out of Markdown meeting notes and lists the open
 license: MIT
 metadata:
   pack: company
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

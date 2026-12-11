@@ -4,7 +4,7 @@ description: Checks interval meter data (kWh or register reads) for gaps, duplic
 license: MIT
 metadata:
   pack: energy
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

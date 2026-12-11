@@ -4,7 +4,7 @@ description: Checks ISBN-10, ISBN-13 and ISSN check digits, ISRC structure, dupl
 license: MIT
 metadata:
   pack: publishing
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

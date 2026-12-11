@@ -4,7 +4,7 @@ description: Checks a new hire's onboarding checklist against a role template an
 license: MIT
 metadata:
   pack: people
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

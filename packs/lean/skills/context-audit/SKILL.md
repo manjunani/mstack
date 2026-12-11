@@ -4,7 +4,7 @@ description: Measures what Claude Code loads before the first message, ranks the
 license: MIT
 metadata:
   pack: lean
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

@@ -4,7 +4,7 @@ description: Checks SDTM domain CSVs (dm.csv, ae.csv) for required variables, co
 license: MIT
 metadata:
   pack: pharma
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

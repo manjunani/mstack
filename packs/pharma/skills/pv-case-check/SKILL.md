@@ -4,7 +4,7 @@ description: Checks a pharmacovigilance case export for the four minimum element
 license: MIT
 metadata:
   pack: pharma
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

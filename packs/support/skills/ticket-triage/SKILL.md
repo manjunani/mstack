@@ -4,7 +4,7 @@ description: Tags tickets from a CSV or JSON export by type and urgency with key
 license: MIT
 metadata:
   pack: support
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

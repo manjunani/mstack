@@ -4,7 +4,7 @@ description: Checks currency conversions against the user's rates file: the rate
 license: MIT
 metadata:
   pack: finance
-  version: 0.6.1
+  version: 0.7.0
   needs: python3, a CSV of conversions, the user's rates file (CSV or JSON)
 ---
 

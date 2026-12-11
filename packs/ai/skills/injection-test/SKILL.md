@@ -4,7 +4,7 @@ description: Tests whether planted instructions in documents can steer an agent,
 license: MIT
 metadata:
   pack: ai
-  version: 0.6.1
+  version: 0.7.0
   needs: python3, the user's own agent
 ---
 

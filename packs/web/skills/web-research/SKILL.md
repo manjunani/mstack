@@ -4,7 +4,7 @@ description: Answers a question from the web with a notes file where every claim
 license: MIT
 metadata:
   pack: web
-  version: 0.6.1
+  version: 0.7.0
   needs: python3, the host's web search and fetch tools
 ---
 

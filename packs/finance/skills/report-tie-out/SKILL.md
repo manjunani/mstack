@@ -4,7 +4,7 @@ description: Ties every line of a financial report (CSV or Markdown table) back 
 license: MIT
 metadata:
   pack: finance
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

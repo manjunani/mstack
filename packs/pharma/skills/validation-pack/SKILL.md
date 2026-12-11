@@ -4,7 +4,7 @@ description: Checks computer system validation evidence in CSV files as a tracea
 license: MIT
 metadata:
   pack: pharma
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

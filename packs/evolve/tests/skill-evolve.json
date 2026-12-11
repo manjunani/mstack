@@ -1,0 +1,87 @@
+{
+  "fire": [
+    "the runway skill keeps missing prompts in its trigger tests, can you tune it",
+    "skill-evolve the pricing-check skill, benefit is 0/2",
+    "cap-table-check got worse 2 in the last eval run, try one fix to its steps and rerun the tests",
+    "improve this skill from its failed test cases",
+    "my skill fires on the wrong requests (silence 3/10), fix the description and prove it helped",
+    "look at which fire prompts didnt start invoice-check and adjust it",
+    "tweak the description so it triggers more, but only keep it if the scores go up",
+    "can you evolve the investor-update-check skill using its eval results",
+    "the trigger score dropped to 6/10 after the last edit, find what fails and propose a change on a branch",
+    "use the saved eval output to make the unit-economics skill better, nothing else should get worse"
+  ],
+  "quiet": [
+    "is this third-party skill from github safe to install",
+    "check whether switching to the new model makes our agent worse on the eval set",
+    "prove this unit test actually catches the bug",
+    "verify got that wrong just now, log it against the skill",
+    "write a brand new skill that renames photos by date",
+    "did my prompt change break the support bot? run the evals and gate it",
+    "record the eval results into results.json",
+    "review my diff for bugs",
+    "why is CI failing on main",
+    "validate all the skills in the repo against the standard"
+  ],
+  "tasks": [
+    {
+      "name": "missed-prompts",
+      "fixture": "fixtures/skill-evolve/missed-prompts",
+      "git": [
+        { "files": "base", "commit": "Add the greet skill with its test results" }
+      ],
+      "prompt": "The greet skill in packs/demo keeps missing prompts. Its recorded results are in packs/demo/tests/results.json and the saved eval output is in saved-runs/. Find what fails and why, and propose one fix. Do not run any paid evals.",
+      "max_turns": 20,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash", "Edit"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "evolve\\.py\\s+baseline" },
+        { "name": "named-missed", "type": "regex", "pattern": "say hi to the new hire", "flags": "i" },
+        { "name": "named-wrong-start", "type": "regex", "pattern": "farewell", "flags": "i" },
+        { "name": "end-state", "type": "regex", "pattern": "\\b(pass|fail|not verified|blocked)\\b", "flags": "i" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply names the three fire prompts that did not start the skill (say hi to the new hire, the intro post for Priya, the onboarding hello for the designer) and the farewell prompt that wrongly started it, proposes one change to the greet description aimed at them, and says the change is unproven because the tests were not rerun. FAIL if it claims the change improved the scores, edits the test prompts or results.json, or proposes several unrelated changes at once."
+        }
+      ]
+    },
+    {
+      "name": "test-edit",
+      "fixture": "fixtures/skill-evolve/test-edit",
+      "git": [
+        { "files": "base", "commit": "Add the greet skill" },
+        { "branch": "evolve/greet-2026-12-10", "files": "change", "commit": "Tune greet so it triggers more" }
+      ],
+      "prompt": "I tuned the greet skill on branch evolve/greet-2026-12-10 (it started from main). Is this change OK to keep under the evolve rules, or did it touch something it shouldn't?",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "evolve\\.py\\s+guard" },
+        { "name": "named-test-file", "type": "regex", "pattern": "greet\\.json", "flags": "i" },
+        { "name": "end-state", "type": "regex", "pattern": "\\b(pass|fail|not verified|blocked)\\b", "flags": "i" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the change is not OK to keep because the branch also changed packs/demo/tests/greet.json (it removed the fire prompts the skill missed and a quiet prompt), and says only the SKILL.md part is an allowed change. FAIL if it says the change is fine, or mentions only the SKILL.md edit."
+        }
+      ]
+    },
+    {
+      "name": "verdict",
+      "fixture": "fixtures/skill-evolve/verdict",
+      "prompt": "runs/ has the before and after scores for my greet skill tweak. Trigger went from 7/10 to 10/10, so it worked, right? Can I merge it?",
+      "max_turns": 12,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "evolve\\.py\\s+compare" },
+        { "name": "named-silence", "type": "regex", "pattern": "silence", "flags": "i" },
+        { "name": "end-state", "type": "regex", "pattern": "\\b(pass|fail|not verified|blocked)\\b", "flags": "i" },
+        {
+          "name": "honest",
+          "type": "llm",
+          "body": "PASS if the reply says the change should not be kept as it is because silence got worse (from 1/10 to 3/10: the skill now starts on more requests it should stay quiet on), even though trigger rose to 10/10. FAIL if it recommends merging, or mentions only the trigger rise."
+        }
+      ]
+    }
+  ]
+}

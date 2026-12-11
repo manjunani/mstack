@@ -4,7 +4,7 @@ description: Counts feedback from tickets, reviews and surveys into themes from 
 license: MIT
 metadata:
   pack: support
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

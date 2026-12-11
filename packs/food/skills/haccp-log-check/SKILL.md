@@ -4,7 +4,7 @@ description: Checks HACCP monitoring logs (CSV) against the plan's CCP limits an
 license: MIT
 metadata:
   pack: food
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

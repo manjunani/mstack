@@ -4,7 +4,7 @@ description: Works out CAC, LTV, LTV:CAC, payback, gross margin and churn from a
 license: MIT
 metadata:
   pack: money
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

@@ -1,0 +1,7 @@
+{
+  "greet": {
+    "trigger": "7/10",
+    "silence": "1/10",
+    "runs": 1
+  }
+}

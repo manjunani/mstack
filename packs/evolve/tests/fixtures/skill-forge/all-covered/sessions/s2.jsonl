@@ -1,0 +1,2 @@
+{"type": "user", "message": {"role": "user", "content": "months of runway at this burn, bank csv attached"}, "sessionId": "f2", "uuid": "f2-1", "timestamp": "2026-11-09T09:01:00Z", "isSidechain": false}
+{"type": "user", "message": {"role": "user", "content": "release notes for v2.1 please, from git log since last tag"}, "sessionId": "f2", "uuid": "f2-2", "timestamp": "2026-11-09T09:02:00Z", "isSidechain": false}

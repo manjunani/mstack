@@ -4,7 +4,7 @@ description: Checks a sales quote or proposal against your price list: every SKU
 license: MIT
 metadata:
   pack: sales
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

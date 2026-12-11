@@ -4,7 +4,7 @@ description: Settles what the user wants before anything is built. Asks one ques
 license: MIT
 metadata:
   pack: product
-  version: 0.6.1
+  version: 0.7.0
   needs: python3, a user who can answer
 ---
 

@@ -4,7 +4,7 @@ description: Upgrades one dependency with a record that proves it: the old versi
 license: MIT
 metadata:
   pack: ops
-  version: 0.6.1
+  version: 0.7.0
   needs: python3, the project's package manager
 ---
 

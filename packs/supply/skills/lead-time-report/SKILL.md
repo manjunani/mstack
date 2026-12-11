@@ -4,7 +4,7 @@ description: Works out supplier lead times from a CSV of purchase order lines (o
 license: MIT
 metadata:
   pack: supply
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

@@ -1,0 +1,16 @@
+{
+  "skill": "greet",
+  "kind": "baseline",
+  "scores": {
+    "trigger": "7/10",
+    "silence": "1/10",
+    "benefit": "2/2",
+    "worse": 0
+  },
+  "runs": {
+    "trigger": 1,
+    "benefit": 3
+  },
+  "partial": [],
+  "smoke": false
+}

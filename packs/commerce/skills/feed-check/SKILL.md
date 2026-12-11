@@ -4,7 +4,7 @@ description: Checks a product feed (CSV or XML) for Google Merchant, Meta or a m
 license: MIT
 metadata:
   pack: commerce
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

@@ -4,7 +4,7 @@ description: Writes a plan before fetching many pages: robots.txt verdict per ad
 license: MIT
 metadata:
   pack: web
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

@@ -4,7 +4,7 @@ description: Finds overlapping or gapped year ranges, unknown vehicles and confl
 license: MIT
 metadata:
   pack: auto
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

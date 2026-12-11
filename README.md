@@ -6,7 +6,7 @@ A stack for coding agents: the way I plan, build, check and ship code with Claud
 plan → build → verify → review → commit → land
 ```
 
-**The stack** is two packs, `core` and `dev` (19 skills): the daily flow above, plus debug, secure, handoff, remember and safe delete. **Add-on packs** (43 more, 223 skills in all) bring the same rule to other work when you need it: design, data, ops, web, apps, testing, writing, media, product, growth, 3D, XR, AI agents and token use. **Company packs** cover running the business: money, sales, support, legal, people and company. **Industry packs** check the files each field lives on: pharma, consumer goods, finance, payments, healthcare, e-commerce, insurance, supply chain, manufacturing, security compliance, public sector, education, energy, telecom, real estate, publishing, travel, payroll, ad tech, automotive, food safety, ESG and nonprofit.
+**The stack** is two packs, `core` and `dev` (19 skills): the daily flow above, plus debug, secure, handoff, remember and safe delete. **Add-on packs** (44 more, 227 skills in all) bring the same rule to other work when you need it: design, data, ops, web, apps, testing, writing, media, product, growth, 3D, XR, AI agents and token use. **Self-improving skills** (`mstack-evolve`, experimental): `skill-evolve` tunes a skill from its own failed tests and keeps a change only if no score drops; `skill-forge` finds work you repeat that no skill covers and drafts one; `goal-loop` runs a goal as plan-do-check rounds against locked done-checks; `lesson-log` keeps what went wrong per skill. Every change is a branch with a test report; nothing merges itself. **Company packs** cover running the business: money, sales, support, legal, people and company. **Industry packs** check the files each field lives on: pharma, consumer goods, finance, payments, healthcare, e-commerce, insurance, supply chain, manufacturing, security compliance, public sector, education, energy, telecom, real estate, publishing, travel, payroll, ad tech, automotive, food safety, ESG and nonprofit.
 
 **For agents:** [`llms.txt`](llms.txt), [`llms-full.txt`](llms-full.txt) (every skill in one file) and [`skills.json`](skills.json) describe every skill; the same map is browsable at [manjunani.github.io/mstack](https://manjunani.github.io/mstack/).
 
@@ -373,6 +373,21 @@ Experimental: ESG and sustainability checks: scope 1 to 3 emissions maths from a
 |---|---|---|---|
 | `emissions-calc` | Recomputes scope 1, 2 and 3 emissions from activity data and the user's own factor file, converting units, with totals per scope and category and rows with missing or wrong-unit factors listed. | python3, an activity data CSV, the user's emission factor file | not tested |
 | `esg-data-completeness` | Checks ESG report data against a disclosure checklist: each metric present per period and site with unit, source and owner, and unexplained year-on-year jumps. | python3 | not tested |
+
+### mstack-evolve
+
+Experimental: Skills that improve themselves under test: tune a skill from its failed tests, draft new skills from repeated work, run a goal as plan-do-check loops, and keep lessons per skill. Every change is a branch with a test report; nothing merges itself.
+
+```
+/plugin install mstack-evolve@mstack
+```
+
+| Skill | What it does | Needs | Tests |
+|---|---|---|---|
+| `goal-loop` | Carries one goal through plan, do, check and replan rounds until fixed done-checks pass or a round or replan limit stops it, with a ledger that records every step, failure and check result. | python3, the commands that prove the goal is done | not tested |
+| `lesson-log` | Records what went wrong in an mstack skill run as one short lesson per failure (kind, what, why, evidence) in .mstack/lessons.jsonl, counting repeats, so skill-evolve can improve that skill. | python3 | not tested |
+| `skill-evolve` | Improves one mstack skill from its own failed tests under a ratchet. | python3, git, claude CLI (for the reruns) | not tested |
+| `skill-forge` | Finds tasks the user keeps asking for in saved Claude Code sessions that no installed skill covers, then drafts a new mstack skill for one on its own branch and runs the validator on it. | python3, git | not tested |
 
 ### mstack-finance
 
@@ -832,7 +847,7 @@ The same information is in `skills.json`, the skill map. The `mstack` skill read
 
 ## Status
 
-Version 0.6.1. Honest state of things:
+Version 0.7.0. Honest state of things:
 
 - Every script was run on throwaway projects, including the failure cases. Those script tests are in each pack's `tests/scripts/`, with notes on what could not be tested in `tests/NOTES.md`.
 - 179 of the 223 skills have the full trigger test: ten fitting and ten near-miss requests. Together they started on 1,699 of 1,790 fitting requests (95%) and on 3 of 1,790 near misses. All 179 reach the mark of 8 of 10. The other 44 skills (17 industry packs added in 0.6.0, and `phi-scan` in health) are marked "not tested" in the table; their tests run in the 0.6.x updates. For three skills (`page-extract`, `fetch-plan`, `ios-a11y-check`) some fitting requests named no page or platform, so the model asked which one before any skill could start; those requests now say it, as a real request would (see each pack's `tests/NOTES.md`).

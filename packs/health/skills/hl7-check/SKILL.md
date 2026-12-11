@@ -4,7 +4,7 @@ description: Checks HL7 v2 messages (.hl7 files, ADT, ORU, ORM feeds) for a read
 license: MIT
 metadata:
   pack: health
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

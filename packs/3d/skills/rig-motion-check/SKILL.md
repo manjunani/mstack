@@ -4,7 +4,7 @@ description: Checks a rigged or animated .glb by numbers: lists bones and clips,
 license: MIT
 metadata:
   pack: 3d
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

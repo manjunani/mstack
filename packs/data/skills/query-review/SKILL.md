@@ -4,7 +4,7 @@ description: Reviews one SQL query without running it: SELECT *, a join missing 
 license: MIT
 metadata:
   pack: data
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

@@ -4,7 +4,7 @@ description: Lists records kept past their retention period and not on legal hol
 license: MIT
 metadata:
   pack: public
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

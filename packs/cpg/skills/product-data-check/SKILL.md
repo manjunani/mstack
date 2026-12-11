@@ -4,7 +4,7 @@ description: Checks a product feed for GTINs with a wrong check digit or length,
 license: MIT
 metadata:
   pack: cpg
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

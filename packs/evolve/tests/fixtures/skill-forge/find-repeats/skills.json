@@ -1,0 +1,16 @@
+{
+  "skills": [
+    {
+      "name": "runway",
+      "description": "Works out months of runway and monthly burn from a bank or ledger csv export. Use when someone asks how many months of runway or what the burn is. Not for invoices (use invoice-check)."
+    },
+    {
+      "name": "release-notes",
+      "description": "Writes release notes from the git log between two tags. Use when someone asks for a changelog or release notes for a version. Not for commit messages (use commit)."
+    },
+    {
+      "name": "verify",
+      "description": "Proves a done claim by running its check and quoting the output. Use when someone says it is done or asks to prove it works. Not for code review (use review)."
+    }
+  ]
+}

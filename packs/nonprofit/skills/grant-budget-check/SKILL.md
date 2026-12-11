@@ -4,7 +4,7 @@ description: Checks grant spend against its budget: over-spend past the allowed 
 license: MIT
 metadata:
   pack: nonprofit
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

@@ -4,7 +4,7 @@ description: Checks a product catalog (.csv, .json) for missing title, price, im
 license: MIT
 metadata:
   pack: commerce
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

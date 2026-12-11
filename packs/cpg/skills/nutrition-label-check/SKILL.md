@@ -4,7 +4,7 @@ description: Checks a nutrition panel's maths: calories from fat, carbs and prot
 license: MIT
 metadata:
   pack: cpg
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

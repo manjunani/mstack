@@ -4,7 +4,7 @@ description: Turns a CSV of filing, tax, licence and renewal deadlines into conc
 license: MIT
 metadata:
   pack: legal
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

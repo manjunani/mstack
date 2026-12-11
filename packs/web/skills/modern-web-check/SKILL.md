@@ -4,7 +4,7 @@ description: Scans HTML, CSS and JavaScript source for outdated web patterns wit
 license: MIT
 metadata:
   pack: web
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

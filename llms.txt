@@ -1,6 +1,6 @@
 # mstack
 
-> mstack is a library of agent skills for Claude Code, Codex and other agents that read the Agent Skills format. Each skill is a folder with a SKILL.md and a script that runs a real check, and every skill ends in one of four states: pass, fail, not verified, or blocked. Skills come in 45 small packs, one per domain, so an agent installs only the pack for the work at hand. The machine-readable map of every skill (name, pack, description, needs, path, test results) is skills.json. In Claude Code, packs install as plugins; for other agents, tools/install_skills.py copies skill folders into the agent's skills folder.
+> mstack is a library of agent skills for Claude Code, Codex and other agents that read the Agent Skills format. Each skill is a folder with a SKILL.md and a script that runs a real check, and every skill ends in one of four states: pass, fail, not verified, or blocked. Skills come in 46 small packs, one per domain, so an agent installs only the pack for the work at hand. The machine-readable map of every skill (name, pack, description, needs, path, test results) is skills.json. In Claude Code, packs install as plugins; for other agents, tools/install_skills.py copies skill folders into the agent's skills folder.
 
 ## Start here
 
@@ -66,6 +66,7 @@
 - [mstack-food](https://github.com/manjunani/mstack/tree/main/packs/food): food safety checks: HACCP critical-limit logs with corrective actions, and cold-chain temperature logs with time out of range. Not regulatory advice
 - [mstack-esg](https://github.com/manjunani/mstack/tree/main/packs/esg): ESG and sustainability checks: scope 1 to 3 emissions maths from activity data and emission factors, and report data completeness against a disclosure checklist
 - [mstack-nonprofit](https://github.com/manjunani/mstack/tree/main/packs/nonprofit): nonprofit checks: donations reconciled between the donor database, payment processor and bank, and grant budgets against actual spend with restricted funds respected
+- [mstack-evolve](https://github.com/manjunani/mstack/tree/main/packs/evolve): skills that improve under test: tune a skill from its failed tests, draft new skills from repeated work, plan-do-check goal loops, per-skill lessons
 
 ## Optional
 

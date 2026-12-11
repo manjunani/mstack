@@ -4,7 +4,7 @@ description: Reconciles captured payments against a processor settlement report 
 license: MIT
 metadata:
   pack: payments
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

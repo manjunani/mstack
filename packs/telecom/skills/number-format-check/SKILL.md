@@ -4,7 +4,7 @@ description: Checks phone numbers in a CSV are valid E.164 (plus, country code, 
 license: MIT
 metadata:
   pack: telecom
-  version: 0.6.1
+  version: 0.7.0
   needs: python3
 ---
 

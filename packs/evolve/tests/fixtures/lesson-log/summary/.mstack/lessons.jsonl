@@ -1,0 +1,6 @@
+{"id": "L-0001", "date": "2026-12-01", "skill": "verify", "kind": "missed-trigger", "what": "I asked is it done and verify did not start", "why": "the description has no phrase like is it done", "evidence": "session 2026-12-01"}
+{"id": "L-0002", "date": "2026-12-03", "skill": "verify", "kind": "wrong-verdict", "what": "verify said pass though the test command printed no tests collected", "why": "an empty test run is read as a pass", "evidence": "pytest output: collected 0 items"}
+{"id": "L-0003", "date": "2026-12-04", "skill": "runway", "kind": "unclear-step", "what": "the step on one-off rows was read as drop them yourself", "why": "step 3 does not say who tags the rows"}
+{"repeat": "L-0001", "date": "2026-12-06", "evidence": "session 2026-12-06"}
+{"repeat": "L-0003", "date": "2026-12-07"}
+{"repeat": "L-0001", "date": "2026-12-09", "evidence": "session 2026-12-09"}

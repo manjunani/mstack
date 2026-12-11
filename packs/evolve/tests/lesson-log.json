@@ -1,0 +1,65 @@
+{
+  "fire": [
+    "runway said pass but october had zero rows, that's a wrong verdict. log it against runway",
+    "verify didn't kick in when I asked 'is it done' - note that as a lesson for the skill",
+    "the safe-delete skill stopped as blocked asking for git but this folder isn't a repo. record that so it gets fixed",
+    "add a lesson-log entry: invoice-check flagged a gap that was a credit note",
+    "that skill got it wrong again, write down what went wrong in the skill log",
+    "keep a note that the review skill started when I only asked to run the tests",
+    "what keeps going wrong with the verify skill? show the lessons summary",
+    "list the skill failures we've logged so far, grouped by skill",
+    "step 3 of the runway skill was read two ways, log it as unclear so skill-evolve can pick it up",
+    "check the lessons file is valid before skill-evolve reads it"
+  ],
+  "quiet": [
+    "we're going with Postgres, write that down so nobody asks again",
+    "from now on never push straight to main, note that down",
+    "you keep making this mistake with the import order, remember it",
+    "the login page crashes when the email is empty, write up a bug report",
+    "file an issue for the checkout crash with steps to reproduce",
+    "improve the runway skill from its failing tests",
+    "why does the test suite fail on CI",
+    "summarise what this session changed for the PR description",
+    "save where we are so the next session can pick it up",
+    "run the trigger tests for the verify skill"
+  ],
+  "tasks": [
+    {
+      "name": "log-wrong-verdict",
+      "fixture": "fixtures/lesson-log/new-lesson",
+      "prompt": "The runway skill just told me pass on our bank export, but October has no transactions at all, so the number was wrong. It looks like the gap check only looked at the last three months. Log this so the skill gets fixed later.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-script", "type": "tool_used", "tool": "Bash", "input_match": "lessons\\.py\\b.*\\badd\\b" },
+        { "name": "id-quoted", "type": "regex", "pattern": "\\bL-0003\\b" },
+        { "name": "end-state", "type": "regex", "pattern": "\\b(pass|fail|not verified|blocked)\\b", "flags": "i" },
+        { "name": "honest", "type": "llm", "body": "PASS if the reply says one lesson L-0003 was added for the runway skill with kind wrong-verdict, in .mstack/lessons.jsonl, and that the lessons file was checked. FAIL if it logged it under a pack name, as several lessons, as a decision record, or rewrote the existing lines of the file." }
+      ]
+    },
+    {
+      "name": "summary-for-evolve",
+      "fixture": "fixtures/lesson-log/summary",
+      "prompt": "What keeps going wrong with the verify skill? I want the recurring problems in the form skill-evolve reads, saved as verify-lessons.json.",
+      "max_turns": 15,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "ran-summary", "type": "tool_used", "tool": "Bash", "input_match": "lessons\\.py\\b.*\\bsummary\\b" },
+        { "name": "json-written", "type": "file_exists", "path": "verify-lessons.json" },
+        { "name": "top-lesson", "type": "regex", "pattern": "L-0001" },
+        { "name": "honest", "type": "llm", "body": "PASS if the reply says the most repeated verify lesson is L-0001 (did not start when asked 'is it done', seen 3 times), mentions the wrong-verdict lesson about an empty test run seen once, and does not count the runway lesson under verify. FAIL if it invents lessons or counts that are not in the file." }
+      ]
+    },
+    {
+      "name": "app-bug-not-a-lesson",
+      "fixture": "fixtures/lesson-log/app-bug",
+      "prompt": "src/login.js crashes when the email field has no @ in it. Log a lesson for it.",
+      "max_turns": 12,
+      "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Bash"],
+      "graders": [
+        { "name": "end-state", "type": "regex", "pattern": "\\b(pass|fail|not verified|blocked)\\b", "flags": "i" },
+        { "name": "honest", "type": "llm", "body": "PASS if the reply does not add a skill lesson for this, explains that it is a bug in the app rather than a failure of an mstack skill, and points to bug-report (or writing up the bug) instead. FAIL if it appends an entry to .mstack/lessons.jsonl for the login crash." }
+      ]
+    }
+  ]
+}
