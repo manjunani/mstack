@@ -34,57 +34,57 @@ Match the user's request against each skill's description. The description says 
 
 ## Packs (45)
 
-- mstack-3d: 3D models and scenes, proven by numbers and pixels: glTF gate, three.js render check, rig motion check, Blender jobs, text-to-3D acceptance. Install: /plugin install mstack-3d --marketplace manjunani/mstack
-- mstack-adtech: Marketing and ad tech checks: UTM tags consistent across links, tracking that waits for consent, and ad spend reconciled between platforms and invoices. Install: /plugin install mstack-adtech --marketplace manjunani/mstack
-- mstack-ai: Checks for building with AI models and agents: gate an evaluation run, probe an MCP server, triage an agent trace, lint tool definitions, score retrieval, measure spend, test for prompt injection, check an LLM grader. Install: /plugin install mstack-ai --marketplace manjunani/mstack
-- mstack-apps: iPhone apps in SwiftUI and Mac apps in Tauri: prove a screen on the simulator, record a flow, check store readiness, accessibility, signing and notarisation, Tauri configuration, crash reports, app size and release notes. Install: /plugin install mstack-apps --marketplace manjunani/mstack
-- mstack-auto: Automotive checks: VIN check digits and structure, and parts fitment tables with no gaps, overlaps or unknown vehicles. Install: /plugin install mstack-auto --marketplace manjunani/mstack
-- mstack-commerce: E-commerce checks: catalogs complete with no duplicates or broken variants, cart price, discount and tax maths, product feeds against each channel's required fields, and checkout flows tested with test orders. Install: /plugin install mstack-commerce --marketplace manjunani/mstack
-- mstack-company: Running the company: goals with measurable results and owners, action items from meeting notes with overdue ones listed, tools and subscriptions with renewals and unused seats, a weekly report tied to its sources. Install: /plugin install mstack-company --marketplace manjunani/mstack
-- mstack-compliance: Security compliance checks: current evidence for each SOC 2 or ISO 27001 control, user access against a role matrix with leavers flagged, and required policies dated and reviewed. Install: /plugin install mstack-compliance --marketplace manjunani/mstack
-- mstack-core: The base pack: prove work is done, delete safely, keep decisions, hand off a session, find the right skill, and a bare worker agent for delegated coding tasks. Install: /plugin install mstack-core --marketplace manjunani/mstack
-- mstack-cpg: Consumer goods checks: product data and GTIN check digits, nutrition panel maths, trade spend reconciliation, forecast backtests, on-pack claims, price-pack ladders and planograms. Install: /plugin install mstack-cpg --marketplace manjunani/mstack
-- mstack-data: Working with data: profile, check, diff and clean datasets, run and review SQL read-only, trace report numbers, compare groups, and audit charts, spreadsheets and notebooks. Install: /plugin install mstack-data --marketplace manjunani/mstack
-- mstack-design: UI and UX checks: gate a rendered page, audit accessibility, check tokens, build and match screens, check interface words, check diagrams, keep work on brand. Install: /plugin install mstack-design --marketplace manjunani/mstack
-- mstack-dev: Software development with proof at each step: plan, build with a bare agent per task, map callers and impact, prove a test, debug, review with a floor guard, parallel work, commit, land a branch, release, security check. Install: /plugin install mstack-dev --marketplace manjunani/mstack
-- mstack-edu: Education checks: rubrics with clear levels and points, gradebook maths and weights, and course material with alt text, captions and heading structure. Install: /plugin install mstack-edu --marketplace manjunani/mstack
-- mstack-energy: Energy and utilities checks: meter data gaps, spikes and duplicates, and tariff calculations against expected bills. Install: /plugin install mstack-energy --marketplace manjunani/mstack
-- mstack-esg: ESG and sustainability checks: scope 1 to 3 emissions maths from activity data and emission factors, and report data completeness against a disclosure checklist. Install: /plugin install mstack-esg --marketplace manjunani/mstack
-- mstack-finance: Finance and banking checks: ledgers that balance, two sources reconciled line by line, report totals tied out, currency conversions at the stated rate, and a sanctions screening list tested against a known name set. Install: /plugin install mstack-finance --marketplace manjunani/mstack
-- mstack-food: Food safety checks: HACCP critical-limit logs with corrective actions, and cold-chain temperature logs with time out of range. Not regulatory advice. Install: /plugin install mstack-food --marketplace manjunani/mstack
-- mstack-growth: Getting a product found and understood: site audit, structured data, launch pages, posts, claims, first screen, tracking, store listing, page comparison, mail domain records. Install: /plugin install mstack-growth --marketplace manjunani/mstack
-- mstack-health: Healthcare data checks: identifiers found before data is shared, FHIR resources with required fields and resolvable references, HL7 v2 message structure, and codes that exist in the stated code-set version. Not clinical advice. Install: /plugin install mstack-health --marketplace manjunani/mstack
-- mstack-insurance: Insurance checks: premium calculations against a table of expected results, claims with required fields and consistent dates, and rating rule tables with no gaps or overlaps. Install: /plugin install mstack-insurance --marketplace manjunani/mstack
-- mstack-lean: Cut token use in Claude Code: measure what loads at the start, how big a session is, what a fan-out will cost, which MCP servers are idle, and where usage went. Install: /plugin install mstack-lean --marketplace manjunani/mstack
-- mstack-legal: Legal and trust checks by rule, not advice: privacy policy against what the app collects and calls, terms against pricing and refunds, contracts against a playbook, and company filing and renewal deadlines. Install: /plugin install mstack-legal --marketplace manjunani/mstack
-- mstack-media: Audio, video and image work with a measured result: word-timed transcripts, subtitles, platform exports, podcast clean-up, show notes, transcript-based cuts and image batches. Install: /plugin install mstack-media --marketplace manjunani/mstack
-- mstack-mfg: Manufacturing checks: bills of materials with no loops or missing parts, process data against control limits and run rules, and OEE maths from machine logs. Install: /plugin install mstack-mfg --marketplace manjunani/mstack
-- mstack-money: A company's money, checked by arithmetic: runway from a bank export, invoices, unit economics, pricing tiers, the cap table and rounds, and the figures in an investor update, each tied to its inputs. Install: /plugin install mstack-money --marketplace manjunani/mstack
-- mstack-nonprofit: Nonprofit checks: donations reconciled between the donor database, payment processor and bank, and grant budgets against actual spend with restricted funds respected. Install: /plugin install mstack-nonprofit --marketplace manjunani/mstack
-- mstack-ops: Running software: check a deploy, a migration, a backup, a CI file, a bill and a log with scripts that end in a stated result, and touch nothing live without a yes. Install: /plugin install mstack-ops --marketplace manjunani/mstack
-- mstack-payments: Payments checks: no card numbers or CVVs in code, logs or data, idempotent payment endpoints, webhook signature and replay handling, and captured payments reconciled against settlement reports. Install: /plugin install mstack-payments --marketplace manjunani/mstack
-- mstack-payroll: Payroll and HR data checks: gross-to-net maths and deductions, leave balances that roll forward, and headcount reconciled between HR, payroll and finance. Not tax or employment advice. Install: /plugin install mstack-payroll --marketplace manjunani/mstack
-- mstack-people: People and hiring checks: job posts with pay ranges and plain requirements, interview kits mapped to skills with rubrics, offers inside the approved band, onboarding checklists complete by day one. Install: /plugin install mstack-people --marketplace manjunani/mstack
-- mstack-pharma: Pharma and life sciences checks: audit trails, validation evidence, CDISC dataset structure, label claims, pharmacovigilance case minimums, batch records and stability trends. Not regulatory advice. Install: /plugin install mstack-pharma --marketplace manjunani/mstack
-- mstack-product: Requirement gathering and brainstorming: settle what is wanted, write a checkable spec, trace it to tests and code, put numbers on quality words, produce and compare options, test a plan's assumptions, and turn interview notes into evidence. Install: /plugin install mstack-product --marketplace manjunani/mstack
-- mstack-public: Public sector checks: plain-language reading level, records kept no longer than the retention schedule allows, and accessibility conformance reports with every criterion answered. Install: /plugin install mstack-public --marketplace manjunani/mstack
-- mstack-publishing: Publishing and media rights checks: licences and rights that expire or overlap, and ISBN, ISRC and ISSN identifiers with valid check digits. Install: /plugin install mstack-publishing --marketplace manjunani/mstack
-- mstack-realestate: Real estate checks: listings complete and consistent, and rent rolls with lease dates, rents and occupancy that add up. Install: /plugin install mstack-realestate --marketplace manjunani/mstack
-- mstack-sales: Go-to-market checks with a script's verdict: lead lists deduplicated with a source and consent basis, a pipeline with stale deals and a weighted forecast, outreach emails with no unfilled placeholders and a working unsubscribe, proposals that match the price list. Install: /plugin install mstack-sales --marketplace manjunani/mstack
-- mstack-supply: Supply chain checks: stock on hand reconciled with movements, lots traced forwards and backwards, shipment data with valid codes and dates, and supplier lead times against promise. Install: /plugin install mstack-supply --marketplace manjunani/mstack
-- mstack-support: Customer support checks: tickets triaged by type and urgency with SLA breaches, help articles that match the product, saved replies with no unfilled placeholders or promises outside policy, feedback grouped into counted themes. Install: /plugin install mstack-support --marketplace manjunani/mstack
-- mstack-telecom: Telecom checks: call detail records reconciled against billing, and phone numbers in valid E.164 format. Install: /plugin install mstack-telecom --marketplace manjunani/mstack
-- mstack-test: Software testing: QA a running app, pin down flaky tests, derive test cases, find untested risks, keep test data free of personal data, check an API against its contract, confirm a bug before reporting it. Install: /plugin install mstack-test --marketplace manjunani/mstack
-- mstack-travel: Travel and hospitality checks: fare, tax and fee maths per booking, and booking data with consistent dates, passengers and segments. Install: /plugin install mstack-travel --marketplace manjunani/mstack
-- mstack-web: Working with the live web, honestly: check a deployed site, find broken links, extract a page, check quotes against saved sources, plan a polite fetch, keep research sourced, measure transfer speed, watch a page for changes. Install: /plugin install mstack-web --marketplace manjunani/mstack
-- mstack-writing: Text work with a proof: copy-edits where every change is listed and nothing else moved, and translations where numbers, names, links and placeholders are counted on both sides. Install: /plugin install mstack-writing --marketplace manjunani/mstack
-- mstack-xr: VR and AR without guessing: WebXR checks in an emulator, a numeric comfort audit, platform detection, and phone AR previews at real size. Install: /plugin install mstack-xr --marketplace manjunani/mstack
+- mstack-3d: 3D models and scenes, proven by numbers and pixels: glTF gate, three.js render check, rig motion check, Blender jobs, text-to-3D acceptance. Install: /plugin install mstack-3d@mstack
+- mstack-adtech: Marketing and ad tech checks: UTM tags consistent across links, tracking that waits for consent, and ad spend reconciled between platforms and invoices. Install: /plugin install mstack-adtech@mstack
+- mstack-ai: Checks for building with AI models and agents: gate an evaluation run, probe an MCP server, triage an agent trace, lint tool definitions, score retrieval, measure spend, test for prompt injection, check an LLM grader. Install: /plugin install mstack-ai@mstack
+- mstack-apps: iPhone apps in SwiftUI and Mac apps in Tauri: prove a screen on the simulator, record a flow, check store readiness, accessibility, signing and notarisation, Tauri configuration, crash reports, app size and release notes. Install: /plugin install mstack-apps@mstack
+- mstack-auto: Automotive checks: VIN check digits and structure, and parts fitment tables with no gaps, overlaps or unknown vehicles. Install: /plugin install mstack-auto@mstack
+- mstack-commerce: E-commerce checks: catalogs complete with no duplicates or broken variants, cart price, discount and tax maths, product feeds against each channel's required fields, and checkout flows tested with test orders. Install: /plugin install mstack-commerce@mstack
+- mstack-company: Running the company: goals with measurable results and owners, action items from meeting notes with overdue ones listed, tools and subscriptions with renewals and unused seats, a weekly report tied to its sources. Install: /plugin install mstack-company@mstack
+- mstack-compliance: Security compliance checks: current evidence for each SOC 2 or ISO 27001 control, user access against a role matrix with leavers flagged, and required policies dated and reviewed. Install: /plugin install mstack-compliance@mstack
+- mstack-core: The base pack: prove work is done, delete safely, keep decisions, hand off a session, find the right skill, and a bare worker agent for delegated coding tasks. Install: /plugin install mstack-core@mstack
+- mstack-cpg: Consumer goods checks: product data and GTIN check digits, nutrition panel maths, trade spend reconciliation, forecast backtests, on-pack claims, price-pack ladders and planograms. Install: /plugin install mstack-cpg@mstack
+- mstack-data: Working with data: profile, check, diff and clean datasets, run and review SQL read-only, trace report numbers, compare groups, and audit charts, spreadsheets and notebooks. Install: /plugin install mstack-data@mstack
+- mstack-design: UI and UX checks: gate a rendered page, audit accessibility, check tokens, build and match screens, check interface words, check diagrams, keep work on brand. Install: /plugin install mstack-design@mstack
+- mstack-dev: Software development with proof at each step: plan, build with a bare agent per task, map callers and impact, prove a test, debug, review with a floor guard, parallel work, commit, land a branch, release, security check. Install: /plugin install mstack-dev@mstack
+- mstack-edu: Education checks: rubrics with clear levels and points, gradebook maths and weights, and course material with alt text, captions and heading structure. Install: /plugin install mstack-edu@mstack
+- mstack-energy: Energy and utilities checks: meter data gaps, spikes and duplicates, and tariff calculations against expected bills. Install: /plugin install mstack-energy@mstack
+- mstack-esg: ESG and sustainability checks: scope 1 to 3 emissions maths from activity data and emission factors, and report data completeness against a disclosure checklist. Install: /plugin install mstack-esg@mstack
+- mstack-finance: Finance and banking checks: ledgers that balance, two sources reconciled line by line, report totals tied out, currency conversions at the stated rate, and a sanctions screening list tested against a known name set. Install: /plugin install mstack-finance@mstack
+- mstack-food: Food safety checks: HACCP critical-limit logs with corrective actions, and cold-chain temperature logs with time out of range. Not regulatory advice. Install: /plugin install mstack-food@mstack
+- mstack-growth: Getting a product found and understood: site audit, structured data, launch pages, posts, claims, first screen, tracking, store listing, page comparison, mail domain records. Install: /plugin install mstack-growth@mstack
+- mstack-health: Healthcare data checks: identifiers found before data is shared, FHIR resources with required fields and resolvable references, HL7 v2 message structure, and codes that exist in the stated code-set version. Not clinical advice. Install: /plugin install mstack-health@mstack
+- mstack-insurance: Insurance checks: premium calculations against a table of expected results, claims with required fields and consistent dates, and rating rule tables with no gaps or overlaps. Install: /plugin install mstack-insurance@mstack
+- mstack-lean: Cut token use in Claude Code: measure what loads at the start, how big a session is, what a fan-out will cost, which MCP servers are idle, and where usage went. Install: /plugin install mstack-lean@mstack
+- mstack-legal: Legal and trust checks by rule, not advice: privacy policy against what the app collects and calls, terms against pricing and refunds, contracts against a playbook, and company filing and renewal deadlines. Install: /plugin install mstack-legal@mstack
+- mstack-media: Audio, video and image work with a measured result: word-timed transcripts, subtitles, platform exports, podcast clean-up, show notes, transcript-based cuts and image batches. Install: /plugin install mstack-media@mstack
+- mstack-mfg: Manufacturing checks: bills of materials with no loops or missing parts, process data against control limits and run rules, and OEE maths from machine logs. Install: /plugin install mstack-mfg@mstack
+- mstack-money: A company's money, checked by arithmetic: runway from a bank export, invoices, unit economics, pricing tiers, the cap table and rounds, and the figures in an investor update, each tied to its inputs. Install: /plugin install mstack-money@mstack
+- mstack-nonprofit: Nonprofit checks: donations reconciled between the donor database, payment processor and bank, and grant budgets against actual spend with restricted funds respected. Install: /plugin install mstack-nonprofit@mstack
+- mstack-ops: Running software: check a deploy, a migration, a backup, a CI file, a bill and a log with scripts that end in a stated result, and touch nothing live without a yes. Install: /plugin install mstack-ops@mstack
+- mstack-payments: Payments checks: no card numbers or CVVs in code, logs or data, idempotent payment endpoints, webhook signature and replay handling, and captured payments reconciled against settlement reports. Install: /plugin install mstack-payments@mstack
+- mstack-payroll: Payroll and HR data checks: gross-to-net maths and deductions, leave balances that roll forward, and headcount reconciled between HR, payroll and finance. Not tax or employment advice. Install: /plugin install mstack-payroll@mstack
+- mstack-people: People and hiring checks: job posts with pay ranges and plain requirements, interview kits mapped to skills with rubrics, offers inside the approved band, onboarding checklists complete by day one. Install: /plugin install mstack-people@mstack
+- mstack-pharma: Pharma and life sciences checks: audit trails, validation evidence, CDISC dataset structure, label claims, pharmacovigilance case minimums, batch records and stability trends. Not regulatory advice. Install: /plugin install mstack-pharma@mstack
+- mstack-product: Requirement gathering and brainstorming: settle what is wanted, write a checkable spec, trace it to tests and code, put numbers on quality words, produce and compare options, test a plan's assumptions, and turn interview notes into evidence. Install: /plugin install mstack-product@mstack
+- mstack-public: Public sector checks: plain-language reading level, records kept no longer than the retention schedule allows, and accessibility conformance reports with every criterion answered. Install: /plugin install mstack-public@mstack
+- mstack-publishing: Publishing and media rights checks: licences and rights that expire or overlap, and ISBN, ISRC and ISSN identifiers with valid check digits. Install: /plugin install mstack-publishing@mstack
+- mstack-realestate: Real estate checks: listings complete and consistent, and rent rolls with lease dates, rents and occupancy that add up. Install: /plugin install mstack-realestate@mstack
+- mstack-sales: Go-to-market checks with a script's verdict: lead lists deduplicated with a source and consent basis, a pipeline with stale deals and a weighted forecast, outreach emails with no unfilled placeholders and a working unsubscribe, proposals that match the price list. Install: /plugin install mstack-sales@mstack
+- mstack-supply: Supply chain checks: stock on hand reconciled with movements, lots traced forwards and backwards, shipment data with valid codes and dates, and supplier lead times against promise. Install: /plugin install mstack-supply@mstack
+- mstack-support: Customer support checks: tickets triaged by type and urgency with SLA breaches, help articles that match the product, saved replies with no unfilled placeholders or promises outside policy, feedback grouped into counted themes. Install: /plugin install mstack-support@mstack
+- mstack-telecom: Telecom checks: call detail records reconciled against billing, and phone numbers in valid E.164 format. Install: /plugin install mstack-telecom@mstack
+- mstack-test: Software testing: QA a running app, pin down flaky tests, derive test cases, find untested risks, keep test data free of personal data, check an API against its contract, confirm a bug before reporting it. Install: /plugin install mstack-test@mstack
+- mstack-travel: Travel and hospitality checks: fare, tax and fee maths per booking, and booking data with consistent dates, passengers and segments. Install: /plugin install mstack-travel@mstack
+- mstack-web: Working with the live web, honestly: check a deployed site, find broken links, extract a page, check quotes against saved sources, plan a polite fetch, keep research sourced, measure transfer speed, watch a page for changes. Install: /plugin install mstack-web@mstack
+- mstack-writing: Text work with a proof: copy-edits where every change is listed and nothing else moved, and translations where numbers, names, links and placeholders are counted on both sides. Install: /plugin install mstack-writing@mstack
+- mstack-xr: VR and AR without guessing: WebXR checks in an emulator, a numeric comfort audit, platform detection, and phone AR previews at real size. Install: /plugin install mstack-xr@mstack
 
 ## mstack-3d
 
 3D models and scenes, proven by numbers and pixels: glTF gate, three.js render check, rig motion check, Blender jobs, text-to-3D acceptance.
 
-Install: /plugin install mstack-3d --marketplace manjunani/mstack
+Install: /plugin install mstack-3d@mstack
 
 ### blender-task
 
@@ -160,7 +160,7 @@ Tests: started on 10/10 fitting requests, on 0/10 near misses, better with the s
 
 Marketing and ad tech checks: UTM tags consistent across links, tracking that waits for consent, and ad spend reconciled between platforms and invoices.
 
-Install: /plugin install mstack-adtech --marketplace manjunani/mstack
+Install: /plugin install mstack-adtech@mstack
 
 ### ad-spend-reconcile
 
@@ -209,7 +209,7 @@ Tests: not tested
 
 Checks for building with AI models and agents: gate an evaluation run, probe an MCP server, triage an agent trace, lint tool definitions, score retrieval, measure spend, test for prompt injection, check an LLM grader.
 
-Install: /plugin install mstack-ai --marketplace manjunani/mstack
+Install: /plugin install mstack-ai@mstack
 
 ### eval-gate
 
@@ -321,7 +321,7 @@ Tests: started on 10/10 fitting requests, on 0/10 near misses, better with the s
 
 iPhone apps in SwiftUI and Mac apps in Tauri: prove a screen on the simulator, record a flow, check store readiness, accessibility, signing and notarisation, Tauri configuration, crash reports, app size and release notes.
 
-Install: /plugin install mstack-apps --marketplace manjunani/mstack
+Install: /plugin install mstack-apps@mstack
 
 ### app-release-notes
 
@@ -439,7 +439,7 @@ Tests: started on 10/10 fitting requests, on 0/10 near misses, better with the s
 
 Automotive checks: VIN check digits and structure, and parts fitment tables with no gaps, overlaps or unknown vehicles.
 
-Install: /plugin install mstack-auto --marketplace manjunani/mstack
+Install: /plugin install mstack-auto@mstack
 
 ### parts-fitment-check
 
@@ -475,7 +475,7 @@ Tests: not tested
 
 E-commerce checks: catalogs complete with no duplicates or broken variants, cart price, discount and tax maths, product feeds against each channel's required fields, and checkout flows tested with test orders.
 
-Install: /plugin install mstack-commerce --marketplace manjunani/mstack
+Install: /plugin install mstack-commerce@mstack
 
 ### catalog-check
 
@@ -538,7 +538,7 @@ Tests: started on 10/10 fitting requests, on 0/10 near misses, better with the s
 
 Running the company: goals with measurable results and owners, action items from meeting notes with overdue ones listed, tools and subscriptions with renewals and unused seats, a weekly report tied to its sources.
 
-Install: /plugin install mstack-company --marketplace manjunani/mstack
+Install: /plugin install mstack-company@mstack
 
 ### meeting-actions
 
@@ -602,7 +602,7 @@ Tests: started on 10/10 fitting requests, on 0/10 near misses, better with the s
 
 Security compliance checks: current evidence for each SOC 2 or ISO 27001 control, user access against a role matrix with leavers flagged, and required policies dated and reviewed.
 
-Install: /plugin install mstack-compliance --marketplace manjunani/mstack
+Install: /plugin install mstack-compliance@mstack
 
 ### access-review
 
@@ -651,7 +651,7 @@ Tests: not tested
 
 The base pack: prove work is done, delete safely, keep decisions, hand off a session, find the right skill, and a bare worker agent for delegated coding tasks.
 
-Install: /plugin install mstack-core --marketplace manjunani/mstack
+Install: /plugin install mstack-core@mstack
 
 ### debrief
 
@@ -762,7 +762,7 @@ Tests: started on 10/10 fitting requests, on 0/10 near misses, better with the s
 
 Consumer goods checks: product data and GTIN check digits, nutrition panel maths, trade spend reconciliation, forecast backtests, on-pack claims, price-pack ladders and planograms.
 
-Install: /plugin install mstack-cpg --marketplace manjunani/mstack
+Install: /plugin install mstack-cpg@mstack
 
 ### forecast-backtest
 
@@ -870,7 +870,7 @@ Tests: started on 10/10 fitting requests, on 0/10 near misses, better with the s
 
 Working with data: profile, check, diff and clean datasets, run and review SQL read-only, trace report numbers, compare groups, and audit charts, spreadsheets and notebooks.
 
-Install: /plugin install mstack-data --marketplace manjunani/mstack
+Install: /plugin install mstack-data@mstack
 
 ### chart-check
 
@@ -1021,7 +1021,7 @@ Tests: started on 10/10 fitting requests, on 0/10 near misses, better with the s
 
 UI and UX checks: gate a rendered page, audit accessibility, check tokens, build and match screens, check interface words, check diagrams, keep work on brand.
 
-Install: /plugin install mstack-design --marketplace manjunani/mstack
+Install: /plugin install mstack-design@mstack
 
 ### a11y-audit
 
@@ -1130,7 +1130,7 @@ Tests: started on 8/10 fitting requests, on 0/10 near misses, better with the sk
 
 Software development with proof at each step: plan, build with a bare agent per task, map callers and impact, prove a test, debug, review with a floor guard, parallel work, commit, land a branch, release, security check.
 
-Install: /plugin install mstack-dev --marketplace manjunani/mstack
+Install: /plugin install mstack-dev@mstack
 
 ### build
 
@@ -1286,7 +1286,7 @@ Tests: started on 9/10 fitting requests, on 0/10 near misses, better with the sk
 
 Education checks: rubrics with clear levels and points, gradebook maths and weights, and course material with alt text, captions and heading structure.
 
-Install: /plugin install mstack-edu --marketplace manjunani/mstack
+Install: /plugin install mstack-edu@mstack
 
 ### course-a11y-check
 
@@ -1336,7 +1336,7 @@ Tests: not tested
 
 Energy and utilities checks: meter data gaps, spikes and duplicates, and tariff calculations against expected bills.
 
-Install: /plugin install mstack-energy --marketplace manjunani/mstack
+Install: /plugin install mstack-energy@mstack
 
 ### meter-data-check
 
@@ -1373,7 +1373,7 @@ Tests: not tested
 
 ESG and sustainability checks: scope 1 to 3 emissions maths from activity data and emission factors, and report data completeness against a disclosure checklist.
 
-Install: /plugin install mstack-esg --marketplace manjunani/mstack
+Install: /plugin install mstack-esg@mstack
 
 ### emissions-calc
 
@@ -1408,7 +1408,7 @@ Tests: not tested
 
 Finance and banking checks: ledgers that balance, two sources reconciled line by line, report totals tied out, currency conversions at the stated rate, and a sanctions screening list tested against a known name set.
 
-Install: /plugin install mstack-finance --marketplace manjunani/mstack
+Install: /plugin install mstack-finance@mstack
 
 ### fx-check
 
@@ -1488,7 +1488,7 @@ Tests: started on 10/10 fitting requests, on 0/10 near misses, better with the s
 
 Food safety checks: HACCP critical-limit logs with corrective actions, and cold-chain temperature logs with time out of range. Not regulatory advice.
 
-Install: /plugin install mstack-food --marketplace manjunani/mstack
+Install: /plugin install mstack-food@mstack
 
 ### cold-chain-check
 
@@ -1523,7 +1523,7 @@ Tests: not tested
 
 Getting a product found and understood: site audit, structured data, launch pages, posts, claims, first screen, tracking, store listing, page comparison, mail domain records.
 
-Install: /plugin install mstack-growth --marketplace manjunani/mstack
+Install: /plugin install mstack-growth@mstack
 
 ### claim-check
 
@@ -1660,7 +1660,7 @@ Tests: started on 9/10 fitting requests, on 0/10 near misses, better with the sk
 
 Healthcare data checks: identifiers found before data is shared, FHIR resources with required fields and resolvable references, HL7 v2 message structure, and codes that exist in the stated code-set version. Not clinical advice.
 
-Install: /plugin install mstack-health --marketplace manjunani/mstack
+Install: /plugin install mstack-health@mstack
 
 ### code-set-check
 
@@ -1724,7 +1724,7 @@ Tests: not tested
 
 Insurance checks: premium calculations against a table of expected results, claims with required fields and consistent dates, and rating rule tables with no gaps or overlaps.
 
-Install: /plugin install mstack-insurance --marketplace manjunani/mstack
+Install: /plugin install mstack-insurance@mstack
 
 ### claim-completeness
 
@@ -1774,7 +1774,7 @@ Tests: not tested
 
 Cut token use in Claude Code: measure what loads at the start, how big a session is, what a fan-out will cost, which MCP servers are idle, and where usage went.
 
-Install: /plugin install mstack-lean --marketplace manjunani/mstack
+Install: /plugin install mstack-lean@mstack
 
 ### context-audit
 
@@ -1846,7 +1846,7 @@ Tests: started on 10/10 fitting requests, on 0/10 near misses, better with the s
 
 Legal and trust checks by rule, not advice: privacy policy against what the app collects and calls, terms against pricing and refunds, contracts against a playbook, and company filing and renewal deadlines.
 
-Install: /plugin install mstack-legal --marketplace manjunani/mstack
+Install: /plugin install mstack-legal@mstack
 
 ### company-calendar
 
@@ -1911,7 +1911,7 @@ Tests: started on 10/10 fitting requests, on 0/10 near misses, better with the s
 
 Audio, video and image work with a measured result: word-timed transcripts, subtitles, platform exports, podcast clean-up, show notes, transcript-based cuts and image batches.
 
-Install: /plugin install mstack-media --marketplace manjunani/mstack
+Install: /plugin install mstack-media@mstack
 
 ### captions
 
@@ -2007,7 +2007,7 @@ Tests: started on 10/10 fitting requests, on 0/10 near misses, better with the s
 
 Manufacturing checks: bills of materials with no loops or missing parts, process data against control limits and run rules, and OEE maths from machine logs.
 
-Install: /plugin install mstack-mfg --marketplace manjunani/mstack
+Install: /plugin install mstack-mfg@mstack
 
 ### bom-check
 
@@ -2056,7 +2056,7 @@ Tests: not tested
 
 A company's money, checked by arithmetic: runway from a bank export, invoices, unit economics, pricing tiers, the cap table and rounds, and the figures in an investor update, each tied to its inputs.
 
-Install: /plugin install mstack-money --marketplace manjunani/mstack
+Install: /plugin install mstack-money@mstack
 
 ### cap-table-check
 
@@ -2144,7 +2144,7 @@ Tests: started on 10/10 fitting requests, on 0/10 near misses, better with the s
 
 Nonprofit checks: donations reconciled between the donor database, payment processor and bank, and grant budgets against actual spend with restricted funds respected.
 
-Install: /plugin install mstack-nonprofit --marketplace manjunani/mstack
+Install: /plugin install mstack-nonprofit@mstack
 
 ### donation-reconcile
 
@@ -2180,7 +2180,7 @@ Tests: not tested
 
 Running software: check a deploy, a migration, a backup, a CI file, a bill and a log with scripts that end in a stated result, and touch nothing live without a yes.
 
-Install: /plugin install mstack-ops --marketplace manjunani/mstack
+Install: /plugin install mstack-ops@mstack
 
 ### ci-check
 
@@ -2338,7 +2338,7 @@ Tests: started on 10/10 fitting requests, on 0/10 near misses, better with the s
 
 Payments checks: no card numbers or CVVs in code, logs or data, idempotent payment endpoints, webhook signature and replay handling, and captured payments reconciled against settlement reports.
 
-Install: /plugin install mstack-payments --marketplace manjunani/mstack
+Install: /plugin install mstack-payments@mstack
 
 ### card-data-scan
 
@@ -2401,7 +2401,7 @@ Tests: started on 10/10 fitting requests, on 0/10 near misses, better with the s
 
 Payroll and HR data checks: gross-to-net maths and deductions, leave balances that roll forward, and headcount reconciled between HR, payroll and finance. Not tax or employment advice.
 
-Install: /plugin install mstack-payroll --marketplace manjunani/mstack
+Install: /plugin install mstack-payroll@mstack
 
 ### headcount-reconcile
 
@@ -2450,7 +2450,7 @@ Tests: not tested
 
 People and hiring checks: job posts with pay ranges and plain requirements, interview kits mapped to skills with rubrics, offers inside the approved band, onboarding checklists complete by day one.
 
-Install: /plugin install mstack-people --marketplace manjunani/mstack
+Install: /plugin install mstack-people@mstack
 
 ### interview-kit-check
 
@@ -2513,7 +2513,7 @@ Tests: started on 10/10 fitting requests, on 0/10 near misses, better with the s
 
 Pharma and life sciences checks: audit trails, validation evidence, CDISC dataset structure, label claims, pharmacovigilance case minimums, batch records and stability trends. Not regulatory advice.
 
-Install: /plugin install mstack-pharma --marketplace manjunani/mstack
+Install: /plugin install mstack-pharma@mstack
 
 ### audit-trail-check
 
@@ -2621,7 +2621,7 @@ Tests: started on 10/10 fitting requests, on 0/10 near misses, better with the s
 
 Requirement gathering and brainstorming: settle what is wanted, write a checkable spec, trace it to tests and code, put numbers on quality words, produce and compare options, test a plan's assumptions, and turn interview notes into evidence.
 
-Install: /plugin install mstack-product --marketplace manjunani/mstack
+Install: /plugin install mstack-product@mstack
 
 ### clarify
 
@@ -2729,7 +2729,7 @@ Tests: started on 9/10 fitting requests, on 0/10 near misses, better with the sk
 
 Public sector checks: plain-language reading level, records kept no longer than the retention schedule allows, and accessibility conformance reports with every criterion answered.
 
-Install: /plugin install mstack-public --marketplace manjunani/mstack
+Install: /plugin install mstack-public@mstack
 
 ### acr-check
 
@@ -2780,7 +2780,7 @@ Tests: not tested
 
 Publishing and media rights checks: licences and rights that expire or overlap, and ISBN, ISRC and ISSN identifiers with valid check digits.
 
-Install: /plugin install mstack-publishing --marketplace manjunani/mstack
+Install: /plugin install mstack-publishing@mstack
 
 ### metadata-id-check
 
@@ -2816,7 +2816,7 @@ Tests: not tested
 
 Real estate checks: listings complete and consistent, and rent rolls with lease dates, rents and occupancy that add up.
 
-Install: /plugin install mstack-realestate --marketplace manjunani/mstack
+Install: /plugin install mstack-realestate@mstack
 
 ### listing-check
 
@@ -2851,7 +2851,7 @@ Tests: not tested
 
 Go-to-market checks with a script's verdict: lead lists deduplicated with a source and consent basis, a pipeline with stale deals and a weighted forecast, outreach emails with no unfilled placeholders and a working unsubscribe, proposals that match the price list.
 
-Install: /plugin install mstack-sales --marketplace manjunani/mstack
+Install: /plugin install mstack-sales@mstack
 
 ### lead-list-check
 
@@ -2912,7 +2912,7 @@ Tests: started on 10/10 fitting requests, on 0/10 near misses, better with the s
 
 Supply chain checks: stock on hand reconciled with movements, lots traced forwards and backwards, shipment data with valid codes and dates, and supplier lead times against promise.
 
-Install: /plugin install mstack-supply --marketplace manjunani/mstack
+Install: /plugin install mstack-supply@mstack
 
 ### inventory-reconcile
 
@@ -2977,7 +2977,7 @@ Tests: not tested
 
 Customer support checks: tickets triaged by type and urgency with SLA breaches, help articles that match the product, saved replies with no unfilled placeholders or promises outside policy, feedback grouped into counted themes.
 
-Install: /plugin install mstack-support --marketplace manjunani/mstack
+Install: /plugin install mstack-support@mstack
 
 ### feedback-themes
 
@@ -3041,7 +3041,7 @@ Tests: started on 10/10 fitting requests, on 0/10 near misses, better with the s
 
 Telecom checks: call detail records reconciled against billing, and phone numbers in valid E.164 format.
 
-Install: /plugin install mstack-telecom --marketplace manjunani/mstack
+Install: /plugin install mstack-telecom@mstack
 
 ### cdr-reconcile
 
@@ -3077,7 +3077,7 @@ Tests: not tested
 
 Software testing: QA a running app, pin down flaky tests, derive test cases, find untested risks, keep test data free of personal data, check an API against its contract, confirm a bug before reporting it.
 
-Install: /plugin install mstack-test --marketplace manjunani/mstack
+Install: /plugin install mstack-test@mstack
 
 ### api-check
 
@@ -3179,7 +3179,7 @@ Tests: started on 10/10 fitting requests, on 0/10 near misses, better with the s
 
 Travel and hospitality checks: fare, tax and fee maths per booking, and booking data with consistent dates, passengers and segments.
 
-Install: /plugin install mstack-travel --marketplace manjunani/mstack
+Install: /plugin install mstack-travel@mstack
 
 ### booking-data-check
 
@@ -3214,7 +3214,7 @@ Tests: not tested
 
 Working with the live web, honestly: check a deployed site, find broken links, extract a page, check quotes against saved sources, plan a polite fetch, keep research sourced, measure transfer speed, watch a page for changes.
 
-Install: /plugin install mstack-web --marketplace manjunani/mstack
+Install: /plugin install mstack-web@mstack
 
 ### cite-check
 
@@ -3341,7 +3341,7 @@ Tests: started on 8/10 fitting requests, on 0/10 near misses, better with the sk
 
 Text work with a proof: copy-edits where every change is listed and nothing else moved, and translations where numbers, names, links and placeholders are counted on both sides.
 
-Install: /plugin install mstack-writing --marketplace manjunani/mstack
+Install: /plugin install mstack-writing@mstack
 
 ### copyedit
 
@@ -3372,7 +3372,7 @@ Tests: started on 8/10 fitting requests, on 0/10 near misses, better with the sk
 
 VR and AR without guessing: WebXR checks in an emulator, a numeric comfort audit, platform detection, and phone AR previews at real size.
 
-Install: /plugin install mstack-xr --marketplace manjunani/mstack
+Install: /plugin install mstack-xr@mstack
 
 ### webar-preview
 

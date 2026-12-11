@@ -155,6 +155,8 @@ def main():
     case("six-month window", script, [str(f["steady"]), "--months", "6"], 0, has=["2026-06, 2026-07"])
     case("as-of month end counts that month", script, [str(f["steady"]), "--as-of", "2026-11-30", "--cash-now", "300000"], 0,
          has=["2026-09, 2026-10, 2026-11", "runway: 10.0 months", "after --as-of"])
+    case("as-of earlier: cash is the balance on that date", script, [str(f["steady"]), "--as-of", "2026-11-30"], 0,
+         has=["last balance on or before --as-of", "after --as-of"])
     case("profitable: no run-out date", script, [str(f["profitable"])], 0, has=["no run-out date"], lacks=["runway: "])
     case("gap month: not verified, figure shown", script, [str(f["gap"])], 2,
          has=["UNVERIFIED", "2026-10", "no rows inside the window"])

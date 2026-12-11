@@ -311,6 +311,13 @@ def main():
         later = [r for r in ordered if r["date"] > as_of]
         if later:
             notes.append(f"{len(later)} row(s) after --as-of {as_of} left out")
+            if src.startswith("last balance"):
+                # Cash is the balance on the as-of date, not the last row of the file.
+                upto = [r for r in ordered if r["date"] <= as_of and r["balance"] is not None]
+                if not upto:
+                    return blocked(f"no balance on or before --as-of {as_of}; pass --cash-now")
+                cash = upto[-1]["balance"]
+                src = f"last balance on or before --as-of ({upto[-1]['date']}, line {upto[-1]['line']})"
     else:
         as_of = last_date
     first_date = ordered[0]["date"]

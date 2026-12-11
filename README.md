@@ -113,7 +113,7 @@ The table is generated from the skills themselves by `tools/build_map.py`. "Test
 3D models and scenes, proven by numbers and pixels: glTF gate, three.js render check, rig motion check, Blender jobs, text-to-3D acceptance.
 
 ```
-/plugin install mstack-3d --marketplace manjunani/mstack
+/plugin install mstack-3d@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -129,7 +129,7 @@ The table is generated from the skills themselves by `tools/build_map.py`. "Test
 Marketing and ad tech checks: UTM tags consistent across links, tracking that waits for consent, and ad spend reconciled between platforms and invoices.
 
 ```
-/plugin install mstack-adtech --marketplace manjunani/mstack
+/plugin install mstack-adtech@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -143,7 +143,7 @@ Marketing and ad tech checks: UTM tags consistent across links, tracking that wa
 Checks for building with AI models and agents: gate an evaluation run, probe an MCP server, triage an agent trace, lint tool definitions, score retrieval, measure spend, test for prompt injection, check an LLM grader.
 
 ```
-/plugin install mstack-ai --marketplace manjunani/mstack
+/plugin install mstack-ai@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -162,7 +162,7 @@ Checks for building with AI models and agents: gate an evaluation run, probe an 
 iPhone apps in SwiftUI and Mac apps in Tauri: prove a screen on the simulator, record a flow, check store readiness, accessibility, signing and notarisation, Tauri configuration, crash reports, app size and release notes.
 
 ```
-/plugin install mstack-apps --marketplace manjunani/mstack
+/plugin install mstack-apps@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -182,7 +182,7 @@ iPhone apps in SwiftUI and Mac apps in Tauri: prove a screen on the simulator, r
 Automotive checks: VIN check digits and structure, and parts fitment tables with no gaps, overlaps or unknown vehicles.
 
 ```
-/plugin install mstack-auto --marketplace manjunani/mstack
+/plugin install mstack-auto@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -195,7 +195,7 @@ Automotive checks: VIN check digits and structure, and parts fitment tables with
 E-commerce checks: catalogs complete with no duplicates or broken variants, cart price, discount and tax maths, product feeds against each channel's required fields, and checkout flows tested with test orders.
 
 ```
-/plugin install mstack-commerce --marketplace manjunani/mstack
+/plugin install mstack-commerce@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -210,7 +210,7 @@ E-commerce checks: catalogs complete with no duplicates or broken variants, cart
 Running the company: goals with measurable results and owners, action items from meeting notes with overdue ones listed, tools and subscriptions with renewals and unused seats, a weekly report tied to its sources.
 
 ```
-/plugin install mstack-company --marketplace manjunani/mstack
+/plugin install mstack-company@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -225,7 +225,7 @@ Running the company: goals with measurable results and owners, action items from
 Security compliance checks: current evidence for each SOC 2 or ISO 27001 control, user access against a role matrix with leavers flagged, and required policies dated and reviewed.
 
 ```
-/plugin install mstack-compliance --marketplace manjunani/mstack
+/plugin install mstack-compliance@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -239,7 +239,7 @@ Security compliance checks: current evidence for each SOC 2 or ISO 27001 control
 The base pack: prove work is done, delete safely, keep decisions, hand off a session, find the right skill, and a bare worker agent for delegated coding tasks.
 
 ```
-/plugin install mstack-core --marketplace manjunani/mstack
+/plugin install mstack-core@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -258,7 +258,7 @@ The base pack: prove work is done, delete safely, keep decisions, hand off a ses
 Consumer goods checks: product data and GTIN check digits, nutrition panel maths, trade spend reconciliation, forecast backtests, on-pack claims, price-pack ladders and planograms.
 
 ```
-/plugin install mstack-cpg --marketplace manjunani/mstack
+/plugin install mstack-cpg@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -276,7 +276,7 @@ Consumer goods checks: product data and GTIN check digits, nutrition panel maths
 Working with data: profile, check, diff and clean datasets, run and review SQL read-only, trace report numbers, compare groups, and audit charts, spreadsheets and notebooks.
 
 ```
-/plugin install mstack-data --marketplace manjunani/mstack
+/plugin install mstack-data@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -298,7 +298,7 @@ Working with data: profile, check, diff and clean datasets, run and review SQL r
 UI and UX checks: gate a rendered page, audit accessibility, check tokens, build and match screens, check interface words, check diagrams, keep work on brand.
 
 ```
-/plugin install mstack-design --marketplace manjunani/mstack
+/plugin install mstack-design@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -317,7 +317,7 @@ UI and UX checks: gate a rendered page, audit accessibility, check tokens, build
 Software development with proof at each step: plan, build with a bare agent per task, map callers and impact, prove a test, debug, review with a floor guard, parallel work, commit, land a branch, release, security check.
 
 ```
-/plugin install mstack-dev --marketplace manjunani/mstack
+/plugin install mstack-dev@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -339,7 +339,7 @@ Software development with proof at each step: plan, build with a bare agent per 
 Education checks: rubrics with clear levels and points, gradebook maths and weights, and course material with alt text, captions and heading structure.
 
 ```
-/plugin install mstack-edu --marketplace manjunani/mstack
+/plugin install mstack-edu@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -353,7 +353,7 @@ Education checks: rubrics with clear levels and points, gradebook maths and weig
 Energy and utilities checks: meter data gaps, spikes and duplicates, and tariff calculations against expected bills.
 
 ```
-/plugin install mstack-energy --marketplace manjunani/mstack
+/plugin install mstack-energy@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -366,7 +366,7 @@ Energy and utilities checks: meter data gaps, spikes and duplicates, and tariff 
 ESG and sustainability checks: scope 1 to 3 emissions maths from activity data and emission factors, and report data completeness against a disclosure checklist.
 
 ```
-/plugin install mstack-esg --marketplace manjunani/mstack
+/plugin install mstack-esg@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -379,7 +379,7 @@ ESG and sustainability checks: scope 1 to 3 emissions maths from activity data a
 Finance and banking checks: ledgers that balance, two sources reconciled line by line, report totals tied out, currency conversions at the stated rate, and a sanctions screening list tested against a known name set.
 
 ```
-/plugin install mstack-finance --marketplace manjunani/mstack
+/plugin install mstack-finance@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -395,7 +395,7 @@ Finance and banking checks: ledgers that balance, two sources reconciled line by
 Food safety checks: HACCP critical-limit logs with corrective actions, and cold-chain temperature logs with time out of range. Not regulatory advice.
 
 ```
-/plugin install mstack-food --marketplace manjunani/mstack
+/plugin install mstack-food@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -408,7 +408,7 @@ Food safety checks: HACCP critical-limit logs with corrective actions, and cold-
 Getting a product found and understood: site audit, structured data, launch pages, posts, claims, first screen, tracking, store listing, page comparison, mail domain records.
 
 ```
-/plugin install mstack-growth --marketplace manjunani/mstack
+/plugin install mstack-growth@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -429,7 +429,7 @@ Getting a product found and understood: site audit, structured data, launch page
 Healthcare data checks: identifiers found before data is shared, FHIR resources with required fields and resolvable references, HL7 v2 message structure, and codes that exist in the stated code-set version. Not clinical advice.
 
 ```
-/plugin install mstack-health --marketplace manjunani/mstack
+/plugin install mstack-health@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -444,7 +444,7 @@ Healthcare data checks: identifiers found before data is shared, FHIR resources 
 Insurance checks: premium calculations against a table of expected results, claims with required fields and consistent dates, and rating rule tables with no gaps or overlaps.
 
 ```
-/plugin install mstack-insurance --marketplace manjunani/mstack
+/plugin install mstack-insurance@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -458,7 +458,7 @@ Insurance checks: premium calculations against a table of expected results, clai
 Cut token use in Claude Code: measure what loads at the start, how big a session is, what a fan-out will cost, which MCP servers are idle, and where usage went.
 
 ```
-/plugin install mstack-lean --marketplace manjunani/mstack
+/plugin install mstack-lean@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -474,7 +474,7 @@ Cut token use in Claude Code: measure what loads at the start, how big a session
 Legal and trust checks by rule, not advice: privacy policy against what the app collects and calls, terms against pricing and refunds, contracts against a playbook, and company filing and renewal deadlines.
 
 ```
-/plugin install mstack-legal --marketplace manjunani/mstack
+/plugin install mstack-legal@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -489,7 +489,7 @@ Legal and trust checks by rule, not advice: privacy policy against what the app 
 Audio, video and image work with a measured result: word-timed transcripts, subtitles, platform exports, podcast clean-up, show notes, transcript-based cuts and image batches.
 
 ```
-/plugin install mstack-media --marketplace manjunani/mstack
+/plugin install mstack-media@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -507,7 +507,7 @@ Audio, video and image work with a measured result: word-timed transcripts, subt
 Manufacturing checks: bills of materials with no loops or missing parts, process data against control limits and run rules, and OEE maths from machine logs.
 
 ```
-/plugin install mstack-mfg --marketplace manjunani/mstack
+/plugin install mstack-mfg@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -521,7 +521,7 @@ Manufacturing checks: bills of materials with no loops or missing parts, process
 A company's money, checked by arithmetic: runway from a bank export, invoices, unit economics, pricing tiers, the cap table and rounds, and the figures in an investor update, each tied to its inputs.
 
 ```
-/plugin install mstack-money --marketplace manjunani/mstack
+/plugin install mstack-money@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -538,7 +538,7 @@ A company's money, checked by arithmetic: runway from a bank export, invoices, u
 Nonprofit checks: donations reconciled between the donor database, payment processor and bank, and grant budgets against actual spend with restricted funds respected.
 
 ```
-/plugin install mstack-nonprofit --marketplace manjunani/mstack
+/plugin install mstack-nonprofit@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -551,7 +551,7 @@ Nonprofit checks: donations reconciled between the donor database, payment proce
 Running software: check a deploy, a migration, a backup, a CI file, a bill and a log with scripts that end in a stated result, and touch nothing live without a yes.
 
 ```
-/plugin install mstack-ops --marketplace manjunani/mstack
+/plugin install mstack-ops@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -573,7 +573,7 @@ Running software: check a deploy, a migration, a backup, a CI file, a bill and a
 Payments checks: no card numbers or CVVs in code, logs or data, idempotent payment endpoints, webhook signature and replay handling, and captured payments reconciled against settlement reports.
 
 ```
-/plugin install mstack-payments --marketplace manjunani/mstack
+/plugin install mstack-payments@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -588,7 +588,7 @@ Payments checks: no card numbers or CVVs in code, logs or data, idempotent payme
 Payroll and HR data checks: gross-to-net maths and deductions, leave balances that roll forward, and headcount reconciled between HR, payroll and finance. Not tax or employment advice.
 
 ```
-/plugin install mstack-payroll --marketplace manjunani/mstack
+/plugin install mstack-payroll@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -602,7 +602,7 @@ Payroll and HR data checks: gross-to-net maths and deductions, leave balances th
 People and hiring checks: job posts with pay ranges and plain requirements, interview kits mapped to skills with rubrics, offers inside the approved band, onboarding checklists complete by day one.
 
 ```
-/plugin install mstack-people --marketplace manjunani/mstack
+/plugin install mstack-people@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -617,7 +617,7 @@ People and hiring checks: job posts with pay ranges and plain requirements, inte
 Pharma and life sciences checks: audit trails, validation evidence, CDISC dataset structure, label claims, pharmacovigilance case minimums, batch records and stability trends. Not regulatory advice.
 
 ```
-/plugin install mstack-pharma --marketplace manjunani/mstack
+/plugin install mstack-pharma@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -635,7 +635,7 @@ Pharma and life sciences checks: audit trails, validation evidence, CDISC datase
 Requirement gathering and brainstorming: settle what is wanted, write a checkable spec, trace it to tests and code, put numbers on quality words, produce and compare options, test a plan's assumptions, and turn interview notes into evidence.
 
 ```
-/plugin install mstack-product --marketplace manjunani/mstack
+/plugin install mstack-product@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -654,7 +654,7 @@ Requirement gathering and brainstorming: settle what is wanted, write a checkabl
 Public sector checks: plain-language reading level, records kept no longer than the retention schedule allows, and accessibility conformance reports with every criterion answered.
 
 ```
-/plugin install mstack-public --marketplace manjunani/mstack
+/plugin install mstack-public@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -668,7 +668,7 @@ Public sector checks: plain-language reading level, records kept no longer than 
 Publishing and media rights checks: licences and rights that expire or overlap, and ISBN, ISRC and ISSN identifiers with valid check digits.
 
 ```
-/plugin install mstack-publishing --marketplace manjunani/mstack
+/plugin install mstack-publishing@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -681,7 +681,7 @@ Publishing and media rights checks: licences and rights that expire or overlap, 
 Real estate checks: listings complete and consistent, and rent rolls with lease dates, rents and occupancy that add up.
 
 ```
-/plugin install mstack-realestate --marketplace manjunani/mstack
+/plugin install mstack-realestate@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -694,7 +694,7 @@ Real estate checks: listings complete and consistent, and rent rolls with lease 
 Go-to-market checks with a script's verdict: lead lists deduplicated with a source and consent basis, a pipeline with stale deals and a weighted forecast, outreach emails with no unfilled placeholders and a working unsubscribe, proposals that match the price list.
 
 ```
-/plugin install mstack-sales --marketplace manjunani/mstack
+/plugin install mstack-sales@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -709,7 +709,7 @@ Go-to-market checks with a script's verdict: lead lists deduplicated with a sour
 Supply chain checks: stock on hand reconciled with movements, lots traced forwards and backwards, shipment data with valid codes and dates, and supplier lead times against promise.
 
 ```
-/plugin install mstack-supply --marketplace manjunani/mstack
+/plugin install mstack-supply@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -724,7 +724,7 @@ Supply chain checks: stock on hand reconciled with movements, lots traced forwar
 Customer support checks: tickets triaged by type and urgency with SLA breaches, help articles that match the product, saved replies with no unfilled placeholders or promises outside policy, feedback grouped into counted themes.
 
 ```
-/plugin install mstack-support --marketplace manjunani/mstack
+/plugin install mstack-support@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -739,7 +739,7 @@ Customer support checks: tickets triaged by type and urgency with SLA breaches, 
 Telecom checks: call detail records reconciled against billing, and phone numbers in valid E.164 format.
 
 ```
-/plugin install mstack-telecom --marketplace manjunani/mstack
+/plugin install mstack-telecom@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -752,7 +752,7 @@ Telecom checks: call detail records reconciled against billing, and phone number
 Software testing: QA a running app, pin down flaky tests, derive test cases, find untested risks, keep test data free of personal data, check an API against its contract, confirm a bug before reporting it.
 
 ```
-/plugin install mstack-test --marketplace manjunani/mstack
+/plugin install mstack-test@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -770,7 +770,7 @@ Software testing: QA a running app, pin down flaky tests, derive test cases, fin
 Travel and hospitality checks: fare, tax and fee maths per booking, and booking data with consistent dates, passengers and segments.
 
 ```
-/plugin install mstack-travel --marketplace manjunani/mstack
+/plugin install mstack-travel@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -783,7 +783,7 @@ Travel and hospitality checks: fare, tax and fee maths per booking, and booking 
 Working with the live web, honestly: check a deployed site, find broken links, extract a page, check quotes against saved sources, plan a polite fetch, keep research sourced, measure transfer speed, watch a page for changes.
 
 ```
-/plugin install mstack-web --marketplace manjunani/mstack
+/plugin install mstack-web@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -803,7 +803,7 @@ Working with the live web, honestly: check a deployed site, find broken links, e
 Text work with a proof: copy-edits where every change is listed and nothing else moved, and translations where numbers, names, links and placeholders are counted on both sides.
 
 ```
-/plugin install mstack-writing --marketplace manjunani/mstack
+/plugin install mstack-writing@mstack
 ```
 
 | Skill | What it does | Needs | Tests |
@@ -816,7 +816,7 @@ Text work with a proof: copy-edits where every change is listed and nothing else
 VR and AR without guessing: WebXR checks in an emulator, a numeric comfort audit, platform detection, and phone AR previews at real size.
 
 ```
-/plugin install mstack-xr --marketplace manjunani/mstack
+/plugin install mstack-xr@mstack
 ```
 
 | Skill | What it does | Needs | Tests |

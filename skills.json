@@ -16,7 +16,7 @@
         "text-to-3d",
         "three-verify"
       ],
-      "install": "/plugin install mstack-3d --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-3d@mstack"
     },
     {
       "name": "mstack-adtech",
@@ -28,7 +28,7 @@
         "consent-tracking-check",
         "utm-check"
       ],
-      "install": "/plugin install mstack-adtech --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-adtech@mstack"
     },
     {
       "name": "mstack-ai",
@@ -45,7 +45,7 @@
         "tool-lint",
         "trace-triage"
       ],
-      "install": "/plugin install mstack-ai --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-ai@mstack"
     },
     {
       "name": "mstack-apps",
@@ -63,7 +63,7 @@
         "sim-proof",
         "tauri-preflight"
       ],
-      "install": "/plugin install mstack-apps --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-apps@mstack"
     },
     {
       "name": "mstack-auto",
@@ -74,7 +74,7 @@
         "parts-fitment-check",
         "vin-check"
       ],
-      "install": "/plugin install mstack-auto --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-auto@mstack"
     },
     {
       "name": "mstack-commerce",
@@ -87,7 +87,7 @@
         "order-flow-test",
         "price-tax-check"
       ],
-      "install": "/plugin install mstack-commerce --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-commerce@mstack"
     },
     {
       "name": "mstack-company",
@@ -100,7 +100,7 @@
         "vendor-check",
         "weekly-report"
       ],
-      "install": "/plugin install mstack-company --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-company@mstack"
     },
     {
       "name": "mstack-compliance",
@@ -112,7 +112,7 @@
         "control-evidence",
         "policy-coverage"
       ],
-      "install": "/plugin install mstack-compliance --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-compliance@mstack"
     },
     {
       "name": "mstack-core",
@@ -129,7 +129,7 @@
         "skill-check",
         "verify"
       ],
-      "install": "/plugin install mstack-core --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-core@mstack"
     },
     {
       "name": "mstack-cpg",
@@ -145,7 +145,7 @@
         "retail-claim-check",
         "trade-spend-reconcile"
       ],
-      "install": "/plugin install mstack-cpg --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-cpg@mstack"
     },
     {
       "name": "mstack-data",
@@ -165,7 +165,7 @@
         "sql-run",
         "stat-compare"
       ],
-      "install": "/plugin install mstack-data --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-data@mstack"
     },
     {
       "name": "mstack-design",
@@ -182,7 +182,7 @@
         "ui-copy",
         "ui-match"
       ],
-      "install": "/plugin install mstack-design --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-design@mstack"
     },
     {
       "name": "mstack-dev",
@@ -202,7 +202,7 @@
         "review",
         "secure"
       ],
-      "install": "/plugin install mstack-dev --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-dev@mstack"
     },
     {
       "name": "mstack-edu",
@@ -214,7 +214,7 @@
         "gradebook-check",
         "rubric-check"
       ],
-      "install": "/plugin install mstack-edu --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-edu@mstack"
     },
     {
       "name": "mstack-energy",
@@ -225,7 +225,7 @@
         "meter-data-check",
         "tariff-test"
       ],
-      "install": "/plugin install mstack-energy --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-energy@mstack"
     },
     {
       "name": "mstack-esg",
@@ -236,7 +236,7 @@
         "emissions-calc",
         "esg-data-completeness"
       ],
-      "install": "/plugin install mstack-esg --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-esg@mstack"
     },
     {
       "name": "mstack-finance",
@@ -250,7 +250,7 @@
         "report-tie-out",
         "sanctions-screen-test"
       ],
-      "install": "/plugin install mstack-finance --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-finance@mstack"
     },
     {
       "name": "mstack-food",
@@ -261,7 +261,7 @@
         "cold-chain-check",
         "haccp-log-check"
       ],
-      "install": "/plugin install mstack-food --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-food@mstack"
     },
     {
       "name": "mstack-growth",
@@ -280,7 +280,7 @@
         "structured-data-check",
         "tracking-check"
       ],
-      "install": "/plugin install mstack-growth --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-growth@mstack"
     },
     {
       "name": "mstack-health",
@@ -293,7 +293,7 @@
         "hl7-check",
         "phi-scan"
       ],
-      "install": "/plugin install mstack-health --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-health@mstack"
     },
     {
       "name": "mstack-insurance",
@@ -305,7 +305,7 @@
         "policy-rule-check",
         "rating-test"
       ],
-      "install": "/plugin install mstack-insurance --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-insurance@mstack"
     },
     {
       "name": "mstack-lean",
@@ -319,7 +319,7 @@
         "session-check",
         "usage-report"
       ],
-      "install": "/plugin install mstack-lean --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-lean@mstack"
     },
     {
       "name": "mstack-legal",
@@ -332,7 +332,7 @@
         "privacy-match",
         "terms-check"
       ],
-      "install": "/plugin install mstack-legal --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-legal@mstack"
     },
     {
       "name": "mstack-media",
@@ -348,7 +348,7 @@
         "transcribe",
         "video-edit"
       ],
-      "install": "/plugin install mstack-media --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-media@mstack"
     },
     {
       "name": "mstack-mfg",
@@ -360,7 +360,7 @@
         "oee-report",
         "spc-check"
       ],
-      "install": "/plugin install mstack-mfg --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-mfg@mstack"
     },
     {
       "name": "mstack-money",
@@ -375,7 +375,7 @@
         "runway",
         "unit-economics"
       ],
-      "install": "/plugin install mstack-money --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-money@mstack"
     },
     {
       "name": "mstack-nonprofit",
@@ -386,7 +386,7 @@
         "donation-reconcile",
         "grant-budget-check"
       ],
-      "install": "/plugin install mstack-nonprofit --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-nonprofit@mstack"
     },
     {
       "name": "mstack-ops",
@@ -406,7 +406,7 @@
         "restore-test",
         "rollback"
       ],
-      "install": "/plugin install mstack-ops --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-ops@mstack"
     },
     {
       "name": "mstack-payments",
@@ -419,7 +419,7 @@
         "settlement-reconcile",
         "webhook-replay"
       ],
-      "install": "/plugin install mstack-payments --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-payments@mstack"
     },
     {
       "name": "mstack-payroll",
@@ -431,7 +431,7 @@
         "leave-balance-check",
         "payroll-check"
       ],
-      "install": "/plugin install mstack-payroll --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-payroll@mstack"
     },
     {
       "name": "mstack-people",
@@ -444,7 +444,7 @@
         "offer-check",
         "onboarding-check"
       ],
-      "install": "/plugin install mstack-people --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-people@mstack"
     },
     {
       "name": "mstack-pharma",
@@ -460,7 +460,7 @@
         "stability-trend",
         "validation-pack"
       ],
-      "install": "/plugin install mstack-pharma --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-pharma@mstack"
     },
     {
       "name": "mstack-product",
@@ -477,7 +477,7 @@
         "spec",
         "trace"
       ],
-      "install": "/plugin install mstack-product --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-product@mstack"
     },
     {
       "name": "mstack-public",
@@ -489,7 +489,7 @@
         "reading-level",
         "retention-check"
       ],
-      "install": "/plugin install mstack-public --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-public@mstack"
     },
     {
       "name": "mstack-publishing",
@@ -500,7 +500,7 @@
         "metadata-id-check",
         "rights-expiry-check"
       ],
-      "install": "/plugin install mstack-publishing --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-publishing@mstack"
     },
     {
       "name": "mstack-realestate",
@@ -511,7 +511,7 @@
         "listing-check",
         "rent-roll-check"
       ],
-      "install": "/plugin install mstack-realestate --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-realestate@mstack"
     },
     {
       "name": "mstack-sales",
@@ -524,7 +524,7 @@
         "pipeline-check",
         "proposal-check"
       ],
-      "install": "/plugin install mstack-sales --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-sales@mstack"
     },
     {
       "name": "mstack-supply",
@@ -537,7 +537,7 @@
         "lot-trace",
         "shipment-data-check"
       ],
-      "install": "/plugin install mstack-supply --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-supply@mstack"
     },
     {
       "name": "mstack-support",
@@ -550,7 +550,7 @@
         "reply-check",
         "ticket-triage"
       ],
-      "install": "/plugin install mstack-support --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-support@mstack"
     },
     {
       "name": "mstack-telecom",
@@ -561,7 +561,7 @@
         "cdr-reconcile",
         "number-format-check"
       ],
-      "install": "/plugin install mstack-telecom --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-telecom@mstack"
     },
     {
       "name": "mstack-test",
@@ -577,7 +577,7 @@
         "test-data",
         "test-gaps"
       ],
-      "install": "/plugin install mstack-test --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-test@mstack"
     },
     {
       "name": "mstack-travel",
@@ -588,7 +588,7 @@
         "booking-data-check",
         "fare-tax-check"
       ],
-      "install": "/plugin install mstack-travel --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-travel@mstack"
     },
     {
       "name": "mstack-web",
@@ -606,7 +606,7 @@
         "site-check",
         "web-research"
       ],
-      "install": "/plugin install mstack-web --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-web@mstack"
     },
     {
       "name": "mstack-writing",
@@ -617,7 +617,7 @@
         "copyedit",
         "translate-check"
       ],
-      "install": "/plugin install mstack-writing --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-writing@mstack"
     },
     {
       "name": "mstack-xr",
@@ -630,7 +630,7 @@
         "xr-comfort-review",
         "xr-target"
       ],
-      "install": "/plugin install mstack-xr --marketplace manjunani/mstack"
+      "install": "/plugin install mstack-xr@mstack"
     }
   ],
   "skills": [

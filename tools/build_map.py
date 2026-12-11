@@ -66,7 +66,7 @@ def collect(root):
             "version": manifest.get("version", version),
             "source": "./" + str(pack.relative_to(root)),
             "skills": names,
-            "install": f"/plugin install {manifest['name']} --marketplace {common.REPO_OWNER}/{common.MARKETPLACE}",
+            "install": f"/plugin install {manifest['name']}@{common.MARKETPLACE}",
         })
     return version, out_packs, out_skills
 
