@@ -32,6 +32,9 @@ jobs:
       - name: llms-full.txt matches the skill map
         run: python3 tools/build_site.py --check
 
+      - name: Directory edition matches the skill map
+        run: python3 tools/build_directory_plugin.py --check
+
       - name: Every script compiles
         run: python3 -m compileall -q packs tools
 
