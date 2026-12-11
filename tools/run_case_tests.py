@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run every pack's script tests (packs/*/tests/scripts/*_cases.py), each into a new folder.
 
-  run_case_tests.py <new folder> [PACK ...]
+  run_case_tests.py <new folder> [--skip PACK/FILE ...] [PACK ...]
 
 Case files take their arguments in a few shapes; the shape is read from each file's usage line:
   <path to packs/X> <parent>     newer packs
@@ -44,17 +44,24 @@ def main():
     if len(sys.argv) < 2:
         print(__doc__)
         return 2
+    args = sys.argv[2:]
+    skip = set(SKIP)
+    while "--skip" in args:
+        i = args.index("--skip")
+        skip.add(args[i + 1])
+        del args[i:i + 2]
     out = pathlib.Path(sys.argv[1]).resolve()
     if out.exists():
         print(f"blocked: {out} exists; give a new folder")
         return 2
     out.mkdir(parents=True)
-    packs = sys.argv[2:] or sorted(p.name for p in (ROOT / "packs").iterdir() if (p / "tests" / "scripts").is_dir())
+    packs = args or sorted(p.name for p in (ROOT / "packs").iterdir() if (p / "tests" / "scripts").is_dir())
     bad, n = [], 0
     for pack in packs:
         for case in sorted((ROOT / "packs" / pack / "tests" / "scripts").glob("*_cases.py")):
             key = f"{pack}/{case.stem}"
-            if key in SKIP:
+            if key in skip:
+                print(f"skip {key}")
                 continue
             argv = argv_for(case, pack, out / f"{pack}-{case.stem}")
             if argv is None:

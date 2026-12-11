@@ -53,7 +53,8 @@ jobs:
           python3 packs/core/tests/scripts/scan_cases.py "$PWD/packs/core/skills/skill-check/scripts/scan.py" "$PWD/.testrun/scan"
 
       - name: Tools the media and XR tests use
-        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg imagemagick
 
       - name: Every pack's script tests
-        run: python3 tools/run_case_tests.py .testrun/all-cases
+        # xr/run_cases checks USDZ files with a macOS-only tool; it runs on macOS before each release.
+        run: python3 tools/run_case_tests.py .testrun/all-cases --skip xr/run_cases
