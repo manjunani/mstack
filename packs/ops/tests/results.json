@@ -6,7 +6,8 @@
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
     "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "ci-fix": {
     "trigger": "10/10",
@@ -15,7 +16,8 @@
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
     "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "cost-watch": {
     "trigger": "10/10",
@@ -23,8 +25,9 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit": "0/1",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "dep-upgrade": {
     "trigger": "9/10",
@@ -33,7 +36,8 @@
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "deploy-check": {
     "trigger": "10/10",
@@ -42,7 +46,8 @@
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
     "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "env-check": {
     "trigger": "10/10",
@@ -50,8 +55,9 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "0/2",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "log-triage": {
     "trigger": "9/10",
@@ -59,8 +65,9 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit": "0/2",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "migration-check": {
     "trigger": "9/10",
@@ -68,8 +75,9 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "perf-check": {
     "trigger": "10/10",
@@ -78,7 +86,8 @@
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
     "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "restore-test": {
     "trigger": "9/10",
@@ -86,8 +95,9 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/1",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "rollback": {
     "trigger": "10/10",
@@ -95,7 +105,8 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 0
   }
 }

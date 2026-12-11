@@ -5,8 +5,9 @@
     "runs": 1,
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.333",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 1
   },
   "ledger-balance": {
     "trigger": "10/10",
@@ -14,8 +15,9 @@
     "runs": 1,
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.345",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 1
   },
   "reconcile": {
     "trigger": "10/10",
@@ -24,7 +26,8 @@
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.333",
     "benefit": "1/1",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "report-tie-out": {
     "trigger": "10/10",
@@ -32,8 +35,9 @@
     "runs": 1,
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.333",
-    "benefit": "1/1",
-    "benefit_runs": 3
+    "benefit": "0/1",
+    "benefit_runs": 3,
+    "worse": 1
   },
   "sanctions-screen-test": {
     "trigger": "10/10",
@@ -42,6 +46,7 @@
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.333",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   }
 }

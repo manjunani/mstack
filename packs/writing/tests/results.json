@@ -6,7 +6,8 @@
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "translate-check": {
     "trigger": "8/10",
@@ -14,7 +15,8 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 0
   }
 }

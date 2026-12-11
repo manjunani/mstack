@@ -4,7 +4,7 @@ description: Checks a booking export (CSV or JSON) for segments out of time orde
 license: MIT
 metadata:
   pack: travel
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

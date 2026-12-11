@@ -5,8 +5,9 @@
     "runs": 1,
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.345",
-    "benefit": "3/3",
-    "benefit_runs": 3
+    "benefit": "2/3",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "fhir-validate": {
     "trigger": "10/10",
@@ -15,7 +16,8 @@
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.345",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "hl7-check": {
     "trigger": "9/10",
@@ -24,6 +26,7 @@
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.345",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   }
 }

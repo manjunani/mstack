@@ -5,8 +5,9 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "0/2",
+    "benefit_runs": 3,
+    "worse": 1
   },
   "brand-kit": {
     "trigger": "10/10",
@@ -15,7 +16,8 @@
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
     "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "design-review": {
     "trigger": "10/10",
@@ -23,8 +25,9 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "token-check": {
     "trigger": "10/10",
@@ -33,7 +36,8 @@
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "ui-build": {
     "trigger": "9/10",
@@ -41,8 +45,9 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit": "0/2",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "ui-copy": {
     "trigger": "10/10",
@@ -50,8 +55,9 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "ui-match": {
     "trigger": "8/10",
@@ -59,8 +65,9 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "0/2",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "diagram-check": {
     "trigger": "10/10",
@@ -68,7 +75,8 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 0
   }
 }

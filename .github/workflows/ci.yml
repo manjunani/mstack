@@ -16,7 +16,7 @@ concurrency:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       # Pinned to an exact commit (v7.0.1). Dependabot proposes updates.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -51,3 +51,6 @@ jobs:
           python3 packs/core/tests/scripts/guard_cases.py packs/core/hooks/guard.py "$PWD"
           sh packs/core/tests/scripts/remember_cases.sh "$PWD/packs/core/skills/remember/scripts/record.py" "$PWD/.testrun/remember"
           python3 packs/core/tests/scripts/scan_cases.py "$PWD/packs/core/skills/skill-check/scripts/scan.py" "$PWD/.testrun/scan"
+
+      - name: Every pack's script tests
+        run: python3 tools/run_case_tests.py .testrun/all-cases

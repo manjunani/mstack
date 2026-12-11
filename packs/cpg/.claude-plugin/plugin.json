@@ -1,7 +1,7 @@
 {
   "name": "mstack-cpg",
   "description": "Consumer goods checks: product data and GTIN check digits, nutrition panel maths, trade spend reconciliation, forecast backtests, on-pack claims, price-pack ladders and planograms.",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "author": {
     "name": "manjunani"
   },

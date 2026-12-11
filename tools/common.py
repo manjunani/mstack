@@ -6,6 +6,8 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPO_OWNER = "manjunani"
 MARKETPLACE = "mstack"
+# Packs whose checks touch regulated work stay "experimental" until their rule files are verified at the source.
+REGULATED = {"pharma", "finance", "health", "payments"}
 
 
 def parse_frontmatter(text):

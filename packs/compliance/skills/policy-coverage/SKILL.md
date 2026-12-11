@@ -4,7 +4,7 @@ description: Checks policy documents against a required-policy checklist: lists 
 license: MIT
 metadata:
   pack: compliance
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

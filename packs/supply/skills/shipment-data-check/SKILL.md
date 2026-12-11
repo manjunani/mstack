@@ -4,7 +4,7 @@ description: Checks a shipment CSV or JSON for incomplete addresses, wrong count
 license: MIT
 metadata:
   pack: supply
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

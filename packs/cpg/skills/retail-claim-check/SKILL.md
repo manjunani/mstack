@@ -4,7 +4,7 @@ description: Checks each on-pack claim (low fat, sugar free, natural, organic, r
 license: MIT
 metadata:
   pack: cpg
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

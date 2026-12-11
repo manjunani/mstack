@@ -1,7 +1,7 @@
 {
   "name": "mstack-energy",
   "description": "Energy and utilities checks: meter data gaps, spikes and duplicates, and tariff calculations against expected bills.",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "author": {
     "name": "manjunani"
   },

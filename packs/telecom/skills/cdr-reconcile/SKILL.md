@@ -4,7 +4,7 @@ description: Reconciles call detail records (CDRs) with billed usage per account
 license: MIT
 metadata:
   pack: telecom
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

@@ -4,7 +4,7 @@ description: Tests a billing engine's tariff maths against a table of expected b
 license: MIT
 metadata:
   pack: energy
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

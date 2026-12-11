@@ -4,7 +4,7 @@ description: Checks UTM tags on campaign links in a CSV or documents: source, me
 license: MIT
 metadata:
   pack: adtech
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

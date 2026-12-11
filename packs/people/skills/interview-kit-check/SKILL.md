@@ -4,7 +4,7 @@ description: Checks an interview kit so each question maps to a role skill and h
 license: MIT
 metadata:
   pack: people
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

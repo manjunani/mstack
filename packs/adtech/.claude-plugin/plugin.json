@@ -1,7 +1,7 @@
 {
   "name": "mstack-adtech",
   "description": "Marketing and ad tech checks: UTM tags consistent across links, tracking that waits for consent, and ad spend reconciled between platforms and invoices.",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "author": {
     "name": "manjunani"
   },

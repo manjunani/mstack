@@ -6,7 +6,8 @@
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.333",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "nutrition-label-check": {
     "trigger": "10/10",
@@ -14,8 +15,9 @@
     "runs": 1,
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.333",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 1
   },
   "planogram-check": {
     "trigger": "10/10",
@@ -23,8 +25,9 @@
     "runs": 1,
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.345",
-    "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit": "0/2",
+    "benefit_runs": 3,
+    "worse": 2
   },
   "price-pack-check": {
     "trigger": "9/10",
@@ -33,7 +36,8 @@
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.345",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "product-data-check": {
     "trigger": "8/10",
@@ -41,8 +45,9 @@
     "runs": 1,
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.345",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 1
   },
   "retail-claim-check": {
     "trigger": "9/10",
@@ -50,8 +55,9 @@
     "runs": 1,
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.345",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "trade-spend-reconcile": {
     "trigger": "10/10",
@@ -60,6 +66,7 @@
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.345",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   }
 }

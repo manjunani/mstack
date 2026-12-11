@@ -24,7 +24,10 @@ USAGE = (
     "(the steps) and scripts/ (the checks it runs). 'needs' lists the tools the skill checks for first; empty means "
     "python3 only or nothing. 'tests' is measured: 'trigger' = fitting requests out of 10 that started the skill, "
     "'silence' = unfitting requests out of 10 that started it (lower is better), 'kind: smoke' = a short 2-request run; "
-    "'not tested' means exactly that. "
+    "'benefit' = tasks scored better with the skill than without, counting only graders a run without the skill "
+    "can also pass; 'worse' = tasks scored lower. 'not tested' means exactly that. A pack's 'status' is "
+    "'experimental' when some of its skills are not tested yet or it works in a regulated field whose rule files "
+    "are not yet verified at the source; otherwise 'stable'. "
     "Install: in Claude Code use the pack's 'install' command after '/plugin marketplace add manjunani/mstack'; "
     "for Codex and other agents run 'python3 tools/install_skills.py --agent codex --packs <pack>'."
 )
@@ -60,9 +63,14 @@ def collect(root):
                 "path": str(folder.relative_to(root)),
                 "tests": results.get(name, "not tested"),
             })
+        short = pack.name
+        untested = [n for n in names if not isinstance(results.get(n), dict) or "trigger" not in results[n]]
+        experimental = short in common.REGULATED or bool(untested)
+        desc = manifest.get("description", "")
         out_packs.append({
             "name": manifest["name"],
-            "description": manifest.get("description", ""),
+            "description": ("Experimental: " + desc) if experimental else desc,
+            "status": "experimental" if experimental else "stable",
             "version": manifest.get("version", version),
             "source": "./" + str(pack.relative_to(root)),
             "skills": names,
@@ -96,7 +104,7 @@ def render(root):
         for skill in (s for s in skills if s["pack"] == pack["name"]):
             first = skill["description"].split(". ")[0].rstrip(".") + "."
             tests = skill["tests"] if isinstance(skill["tests"], str) else ("smoke: " if skill["tests"].get("kind") == "smoke" else "") + ", ".join(
-                f"{k} {skill['tests'][k]}" for k in ("trigger", "silence", "benefit") if k in skill["tests"])
+                f"{k} {skill['tests'][k]}" for k in ("trigger", "silence", "benefit", "worse") if k in skill["tests"])
             lines.append(f"| `{skill['name']}` | {first} | {', '.join(skill['needs']) or 'none'} | {tests} |")
         lines.append("")
     lines.append(END)

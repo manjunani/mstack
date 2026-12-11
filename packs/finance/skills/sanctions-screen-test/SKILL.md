@@ -4,7 +4,7 @@ description: Tests sanctions screening: the list file is current, has its column
 license: MIT
 metadata:
   pack: finance
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

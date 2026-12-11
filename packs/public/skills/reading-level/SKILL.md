@@ -4,7 +4,7 @@ description: Scores public-facing text in Markdown, HTML or .txt for Flesch-Kinc
 license: MIT
 metadata:
   pack: public
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

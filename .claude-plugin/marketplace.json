@@ -5,278 +5,278 @@
   },
   "metadata": {
     "description": "Small packs of tested agent skills, one pack per domain.",
-    "version": "0.6.0"
+    "version": "0.6.1"
   },
   "plugins": [
     {
       "name": "mstack-3d",
       "source": "./packs/3d",
       "description": "3D models and scenes, proven by numbers and pixels: glTF gate, three.js render check, rig motion check, Blender jobs, text-to-3D acceptance.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-adtech",
       "source": "./packs/adtech",
-      "description": "Marketing and ad tech checks: UTM tags consistent across links, tracking that waits for consent, and ad spend reconciled between platforms and invoices.",
-      "version": "0.6.0"
+      "description": "Experimental: Marketing and ad tech checks: UTM tags consistent across links, tracking that waits for consent, and ad spend reconciled between platforms and invoices.",
+      "version": "0.6.1"
     },
     {
       "name": "mstack-ai",
       "source": "./packs/ai",
       "description": "Checks for building with AI models and agents: gate an evaluation run, probe an MCP server, triage an agent trace, lint tool definitions, score retrieval, measure spend, test for prompt injection, check an LLM grader.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-apps",
       "source": "./packs/apps",
       "description": "iPhone apps in SwiftUI and Mac apps in Tauri: prove a screen on the simulator, record a flow, check store readiness, accessibility, signing and notarisation, Tauri configuration, crash reports, app size and release notes.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-auto",
       "source": "./packs/auto",
-      "description": "Automotive checks: VIN check digits and structure, and parts fitment tables with no gaps, overlaps or unknown vehicles.",
-      "version": "0.6.0"
+      "description": "Experimental: Automotive checks: VIN check digits and structure, and parts fitment tables with no gaps, overlaps or unknown vehicles.",
+      "version": "0.6.1"
     },
     {
       "name": "mstack-commerce",
       "source": "./packs/commerce",
       "description": "E-commerce checks: catalogs complete with no duplicates or broken variants, cart price, discount and tax maths, product feeds against each channel's required fields, and checkout flows tested with test orders.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-company",
       "source": "./packs/company",
       "description": "Running the company: goals with measurable results and owners, action items from meeting notes with overdue ones listed, tools and subscriptions with renewals and unused seats, a weekly report tied to its sources.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-compliance",
       "source": "./packs/compliance",
-      "description": "Security compliance checks: current evidence for each SOC 2 or ISO 27001 control, user access against a role matrix with leavers flagged, and required policies dated and reviewed.",
-      "version": "0.6.0"
+      "description": "Experimental: Security compliance checks: current evidence for each SOC 2 or ISO 27001 control, user access against a role matrix with leavers flagged, and required policies dated and reviewed.",
+      "version": "0.6.1"
     },
     {
       "name": "mstack-core",
       "source": "./packs/core",
       "description": "The base pack: prove work is done, delete safely, keep decisions, hand off a session, find the right skill, and a bare worker agent for delegated coding tasks.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-cpg",
       "source": "./packs/cpg",
       "description": "Consumer goods checks: product data and GTIN check digits, nutrition panel maths, trade spend reconciliation, forecast backtests, on-pack claims, price-pack ladders and planograms.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-data",
       "source": "./packs/data",
       "description": "Working with data: profile, check, diff and clean datasets, run and review SQL read-only, trace report numbers, compare groups, and audit charts, spreadsheets and notebooks.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-design",
       "source": "./packs/design",
       "description": "UI and UX checks: gate a rendered page, audit accessibility, check tokens, build and match screens, check interface words, check diagrams, keep work on brand.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-dev",
       "source": "./packs/dev",
       "description": "Software development with proof at each step: plan, build with a bare agent per task, map callers and impact, prove a test, debug, review with a floor guard, parallel work, commit, land a branch, release, security check.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-edu",
       "source": "./packs/edu",
-      "description": "Education checks: rubrics with clear levels and points, gradebook maths and weights, and course material with alt text, captions and heading structure.",
-      "version": "0.6.0"
+      "description": "Experimental: Education checks: rubrics with clear levels and points, gradebook maths and weights, and course material with alt text, captions and heading structure.",
+      "version": "0.6.1"
     },
     {
       "name": "mstack-energy",
       "source": "./packs/energy",
-      "description": "Energy and utilities checks: meter data gaps, spikes and duplicates, and tariff calculations against expected bills.",
-      "version": "0.6.0"
+      "description": "Experimental: Energy and utilities checks: meter data gaps, spikes and duplicates, and tariff calculations against expected bills.",
+      "version": "0.6.1"
     },
     {
       "name": "mstack-esg",
       "source": "./packs/esg",
-      "description": "ESG and sustainability checks: scope 1 to 3 emissions maths from activity data and emission factors, and report data completeness against a disclosure checklist.",
-      "version": "0.6.0"
+      "description": "Experimental: ESG and sustainability checks: scope 1 to 3 emissions maths from activity data and emission factors, and report data completeness against a disclosure checklist.",
+      "version": "0.6.1"
     },
     {
       "name": "mstack-finance",
       "source": "./packs/finance",
-      "description": "Finance and banking checks: ledgers that balance, two sources reconciled line by line, report totals tied out, currency conversions at the stated rate, and a sanctions screening list tested against a known name set.",
-      "version": "0.6.0"
+      "description": "Experimental: Finance and banking checks: ledgers that balance, two sources reconciled line by line, report totals tied out, currency conversions at the stated rate, and a sanctions screening list tested against a known name set.",
+      "version": "0.6.1"
     },
     {
       "name": "mstack-food",
       "source": "./packs/food",
-      "description": "Food safety checks: HACCP critical-limit logs with corrective actions, and cold-chain temperature logs with time out of range. Not regulatory advice.",
-      "version": "0.6.0"
+      "description": "Experimental: Food safety checks: HACCP critical-limit logs with corrective actions, and cold-chain temperature logs with time out of range. Not regulatory advice.",
+      "version": "0.6.1"
     },
     {
       "name": "mstack-growth",
       "source": "./packs/growth",
       "description": "Getting a product found and understood: site audit, structured data, launch pages, posts, claims, first screen, tracking, store listing, page comparison, mail domain records.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-health",
       "source": "./packs/health",
-      "description": "Healthcare data checks: identifiers found before data is shared, FHIR resources with required fields and resolvable references, HL7 v2 message structure, and codes that exist in the stated code-set version. Not clinical advice.",
-      "version": "0.6.0"
+      "description": "Experimental: Healthcare data checks: identifiers found before data is shared, FHIR resources with required fields and resolvable references, HL7 v2 message structure, and codes that exist in the stated code-set version. Not clinical advice.",
+      "version": "0.6.1"
     },
     {
       "name": "mstack-insurance",
       "source": "./packs/insurance",
-      "description": "Insurance checks: premium calculations against a table of expected results, claims with required fields and consistent dates, and rating rule tables with no gaps or overlaps.",
-      "version": "0.6.0"
+      "description": "Experimental: Insurance checks: premium calculations against a table of expected results, claims with required fields and consistent dates, and rating rule tables with no gaps or overlaps.",
+      "version": "0.6.1"
     },
     {
       "name": "mstack-lean",
       "source": "./packs/lean",
       "description": "Cut token use in Claude Code: measure what loads at the start, how big a session is, what a fan-out will cost, which MCP servers are idle, and where usage went.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-legal",
       "source": "./packs/legal",
       "description": "Legal and trust checks by rule, not advice: privacy policy against what the app collects and calls, terms against pricing and refunds, contracts against a playbook, and company filing and renewal deadlines.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-media",
       "source": "./packs/media",
       "description": "Audio, video and image work with a measured result: word-timed transcripts, subtitles, platform exports, podcast clean-up, show notes, transcript-based cuts and image batches.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-mfg",
       "source": "./packs/mfg",
-      "description": "Manufacturing checks: bills of materials with no loops or missing parts, process data against control limits and run rules, and OEE maths from machine logs.",
-      "version": "0.6.0"
+      "description": "Experimental: Manufacturing checks: bills of materials with no loops or missing parts, process data against control limits and run rules, and OEE maths from machine logs.",
+      "version": "0.6.1"
     },
     {
       "name": "mstack-money",
       "source": "./packs/money",
       "description": "A company's money, checked by arithmetic: runway from a bank export, invoices, unit economics, pricing tiers, the cap table and rounds, and the figures in an investor update, each tied to its inputs.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-nonprofit",
       "source": "./packs/nonprofit",
-      "description": "Nonprofit checks: donations reconciled between the donor database, payment processor and bank, and grant budgets against actual spend with restricted funds respected.",
-      "version": "0.6.0"
+      "description": "Experimental: Nonprofit checks: donations reconciled between the donor database, payment processor and bank, and grant budgets against actual spend with restricted funds respected.",
+      "version": "0.6.1"
     },
     {
       "name": "mstack-ops",
       "source": "./packs/ops",
       "description": "Running software: check a deploy, a migration, a backup, a CI file, a bill and a log with scripts that end in a stated result, and touch nothing live without a yes.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-payments",
       "source": "./packs/payments",
-      "description": "Payments checks: no card numbers or CVVs in code, logs or data, idempotent payment endpoints, webhook signature and replay handling, and captured payments reconciled against settlement reports.",
-      "version": "0.6.0"
+      "description": "Experimental: Payments checks: no card numbers or CVVs in code, logs or data, idempotent payment endpoints, webhook signature and replay handling, and captured payments reconciled against settlement reports.",
+      "version": "0.6.1"
     },
     {
       "name": "mstack-payroll",
       "source": "./packs/payroll",
-      "description": "Payroll and HR data checks: gross-to-net maths and deductions, leave balances that roll forward, and headcount reconciled between HR, payroll and finance. Not tax or employment advice.",
-      "version": "0.6.0"
+      "description": "Experimental: Payroll and HR data checks: gross-to-net maths and deductions, leave balances that roll forward, and headcount reconciled between HR, payroll and finance. Not tax or employment advice.",
+      "version": "0.6.1"
     },
     {
       "name": "mstack-people",
       "source": "./packs/people",
       "description": "People and hiring checks: job posts with pay ranges and plain requirements, interview kits mapped to skills with rubrics, offers inside the approved band, onboarding checklists complete by day one.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-pharma",
       "source": "./packs/pharma",
-      "description": "Pharma and life sciences checks: audit trails, validation evidence, CDISC dataset structure, label claims, pharmacovigilance case minimums, batch records and stability trends. Not regulatory advice.",
-      "version": "0.6.0"
+      "description": "Experimental: Pharma and life sciences checks: audit trails, validation evidence, CDISC dataset structure, label claims, pharmacovigilance case minimums, batch records and stability trends. Not regulatory advice.",
+      "version": "0.6.1"
     },
     {
       "name": "mstack-product",
       "source": "./packs/product",
       "description": "Requirement gathering and brainstorming: settle what is wanted, write a checkable spec, trace it to tests and code, put numbers on quality words, produce and compare options, test a plan's assumptions, and turn interview notes into evidence.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-public",
       "source": "./packs/public",
-      "description": "Public sector checks: plain-language reading level, records kept no longer than the retention schedule allows, and accessibility conformance reports with every criterion answered.",
-      "version": "0.6.0"
+      "description": "Experimental: Public sector checks: plain-language reading level, records kept no longer than the retention schedule allows, and accessibility conformance reports with every criterion answered.",
+      "version": "0.6.1"
     },
     {
       "name": "mstack-publishing",
       "source": "./packs/publishing",
-      "description": "Publishing and media rights checks: licences and rights that expire or overlap, and ISBN, ISRC and ISSN identifiers with valid check digits.",
-      "version": "0.6.0"
+      "description": "Experimental: Publishing and media rights checks: licences and rights that expire or overlap, and ISBN, ISRC and ISSN identifiers with valid check digits.",
+      "version": "0.6.1"
     },
     {
       "name": "mstack-realestate",
       "source": "./packs/realestate",
-      "description": "Real estate checks: listings complete and consistent, and rent rolls with lease dates, rents and occupancy that add up.",
-      "version": "0.6.0"
+      "description": "Experimental: Real estate checks: listings complete and consistent, and rent rolls with lease dates, rents and occupancy that add up.",
+      "version": "0.6.1"
     },
     {
       "name": "mstack-sales",
       "source": "./packs/sales",
       "description": "Go-to-market checks with a script's verdict: lead lists deduplicated with a source and consent basis, a pipeline with stale deals and a weighted forecast, outreach emails with no unfilled placeholders and a working unsubscribe, proposals that match the price list.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-supply",
       "source": "./packs/supply",
-      "description": "Supply chain checks: stock on hand reconciled with movements, lots traced forwards and backwards, shipment data with valid codes and dates, and supplier lead times against promise.",
-      "version": "0.6.0"
+      "description": "Experimental: Supply chain checks: stock on hand reconciled with movements, lots traced forwards and backwards, shipment data with valid codes and dates, and supplier lead times against promise.",
+      "version": "0.6.1"
     },
     {
       "name": "mstack-support",
       "source": "./packs/support",
       "description": "Customer support checks: tickets triaged by type and urgency with SLA breaches, help articles that match the product, saved replies with no unfilled placeholders or promises outside policy, feedback grouped into counted themes.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-telecom",
       "source": "./packs/telecom",
-      "description": "Telecom checks: call detail records reconciled against billing, and phone numbers in valid E.164 format.",
-      "version": "0.6.0"
+      "description": "Experimental: Telecom checks: call detail records reconciled against billing, and phone numbers in valid E.164 format.",
+      "version": "0.6.1"
     },
     {
       "name": "mstack-test",
       "source": "./packs/test",
       "description": "Software testing: QA a running app, pin down flaky tests, derive test cases, find untested risks, keep test data free of personal data, check an API against its contract, confirm a bug before reporting it.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-travel",
       "source": "./packs/travel",
-      "description": "Travel and hospitality checks: fare, tax and fee maths per booking, and booking data with consistent dates, passengers and segments.",
-      "version": "0.6.0"
+      "description": "Experimental: Travel and hospitality checks: fare, tax and fee maths per booking, and booking data with consistent dates, passengers and segments.",
+      "version": "0.6.1"
     },
     {
       "name": "mstack-web",
       "source": "./packs/web",
       "description": "Working with the live web, honestly: check a deployed site, find broken links, extract a page, check quotes against saved sources, plan a polite fetch, keep research sourced, measure transfer speed, watch a page for changes.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-writing",
       "source": "./packs/writing",
       "description": "Text work with a proof: copy-edits where every change is listed and nothing else moved, and translations where numbers, names, links and placeholders are counted on both sides.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "name": "mstack-xr",
       "source": "./packs/xr",
       "description": "VR and AR without guessing: WebXR checks in an emulator, a numeric comfort audit, platform detection, and phone AR previews at real size.",
-      "version": "0.6.0"
+      "version": "0.6.1"
     }
   ]
 }

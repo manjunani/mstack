@@ -4,7 +4,7 @@ description: Checks that a privacy policy names every SDK, third-party host and 
 license: MIT
 metadata:
   pack: legal
-  version: 0.6.0
+  version: 0.6.1
   needs: python3, the policy as .md, .txt or .html, the app's source folder
 ---
 

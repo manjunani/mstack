@@ -1,7 +1,7 @@
 {
   "name": "mstack-sales",
   "description": "Go-to-market checks with a script's verdict: lead lists deduplicated with a source and consent basis, a pipeline with stale deals and a weighted forecast, outreach emails with no unfilled placeholders and a working unsubscribe, proposals that match the price list.",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "author": { "name": "manjunani" },
   "license": "MIT",
   "repository": "https://github.com/manjunani/mstack",

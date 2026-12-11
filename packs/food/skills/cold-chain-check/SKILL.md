@@ -4,7 +4,7 @@ description: Measures how long each shipment or storage unit's logger readings s
 license: MIT
 metadata:
   pack: food
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

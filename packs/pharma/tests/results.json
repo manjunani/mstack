@@ -5,8 +5,9 @@
     "runs": 1,
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.333",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 1
   },
   "batch-record-check": {
     "trigger": "10/10",
@@ -15,7 +16,8 @@
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.333",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "cdisc-check": {
     "trigger": "10/10",
@@ -24,7 +26,8 @@
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.345",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "label-claim-check": {
     "trigger": "9/10",
@@ -32,8 +35,9 @@
     "runs": 1,
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.345",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "pv-case-check": {
     "trigger": "9/10",
@@ -42,7 +46,8 @@
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.345",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "stability-trend": {
     "trigger": "10/10",
@@ -50,8 +55,9 @@
     "runs": 1,
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.345",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 1
   },
   "validation-pack": {
     "trigger": "10/10",
@@ -59,7 +65,8 @@
     "runs": 1,
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.345",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "0/2",
+    "benefit_runs": 3,
+    "worse": 0
   }
 }

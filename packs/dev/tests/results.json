@@ -6,7 +6,8 @@
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
     "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "commit": {
     "trigger": "10/10",
@@ -15,7 +16,8 @@
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "debug": {
     "trigger": "10/10",
@@ -24,7 +26,8 @@
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
     "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "land": {
     "trigger": "10/10",
@@ -33,7 +36,8 @@
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "parallel": {
     "trigger": "9/10",
@@ -42,7 +46,8 @@
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "plan": {
     "trigger": "10/10",
@@ -51,7 +56,8 @@
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
     "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "prove-test": {
     "trigger": "10/10",
@@ -60,7 +66,8 @@
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
     "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "release": {
     "trigger": "10/10",
@@ -69,7 +76,8 @@
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "review": {
     "trigger": "8/10",
@@ -78,7 +86,8 @@
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
     "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "secure": {
     "trigger": "9/10",
@@ -87,7 +96,8 @@
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
     "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "code-map": {
     "trigger": "9/10",
@@ -96,6 +106,7 @@
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   }
 }

@@ -4,7 +4,7 @@ description: Checks help articles (Markdown or HTML) against the product. Use wh
 license: MIT
 metadata:
   pack: support
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

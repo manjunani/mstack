@@ -4,7 +4,7 @@ description: Checks course pages (HTML, Markdown) and video folders for missing 
 license: MIT
 metadata:
   pack: edu
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

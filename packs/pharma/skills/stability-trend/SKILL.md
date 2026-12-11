@@ -4,7 +4,7 @@ description: Checks stability results against specification, trends each attribu
 license: MIT
 metadata:
   pack: pharma
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

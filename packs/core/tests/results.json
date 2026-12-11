@@ -5,8 +5,9 @@
     "runs": 1,
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
-    "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit": "0/1",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "debrief": {
     "trigger": "9/10",
@@ -15,7 +16,8 @@
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
     "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "handoff": {
     "trigger": "10/10",
@@ -24,7 +26,8 @@
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "mstack": {
     "trigger": "10/10",
@@ -33,7 +36,8 @@
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
     "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "remember": {
     "trigger": "10/10",
@@ -42,7 +46,8 @@
     "tested": "2026-11-23",
     "with": "Claude Code 2.1.330",
     "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "safe-delete": {
     "trigger": "10/10",
@@ -51,7 +56,8 @@
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "scope-lock": {
     "trigger": "10/10",
@@ -60,7 +66,8 @@
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
     "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "skill-check": {
     "trigger": "10/10",
@@ -69,6 +76,7 @@
     "tested": "2026-11-23",
     "with": "Claude Code 2.1.330",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   }
 }

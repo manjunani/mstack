@@ -4,7 +4,7 @@ description: Compares the premiums a rating engine calculated with a table of ex
 license: MIT
 metadata:
   pack: insurance
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

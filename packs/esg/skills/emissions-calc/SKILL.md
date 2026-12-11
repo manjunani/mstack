@@ -4,7 +4,7 @@ description: Recomputes scope 1, 2 and 3 emissions from activity data and the us
 license: MIT
 metadata:
   pack: esg
-  version: 0.6.0
+  version: 0.6.1
   needs: python3, an activity data CSV, the user's emission factor file
 ---
 

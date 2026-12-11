@@ -1,7 +1,7 @@
 {
   "name": "mstack-health",
   "description": "Healthcare data checks: identifiers found before data is shared, FHIR resources with required fields and resolvable references, HL7 v2 message structure, and codes that exist in the stated code-set version. Not clinical advice.",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "author": {
     "name": "manjunani"
   },

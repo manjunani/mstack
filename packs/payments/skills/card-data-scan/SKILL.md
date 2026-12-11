@@ -4,7 +4,7 @@ description: Scans code, logs and data files for card numbers (Luhn-valid PANs w
 license: MIT
 metadata:
   pack: payments
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

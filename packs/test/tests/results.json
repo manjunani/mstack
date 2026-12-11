@@ -5,8 +5,9 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/1",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "bug-report": {
     "trigger": "10/10",
@@ -15,7 +16,8 @@
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
     "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "flaky-triage": {
     "trigger": "10/10",
@@ -24,7 +26,8 @@
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "qa-run": {
     "trigger": "10/10",
@@ -33,7 +36,8 @@
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "test-cases": {
     "trigger": "9/10",
@@ -42,7 +46,8 @@
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "test-data": {
     "trigger": "9/10",
@@ -51,7 +56,8 @@
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "test-gaps": {
     "trigger": "10/10",
@@ -60,6 +66,7 @@
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   }
 }

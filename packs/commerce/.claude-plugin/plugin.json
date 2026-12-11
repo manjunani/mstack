@@ -1,7 +1,7 @@
 {
   "name": "mstack-commerce",
   "description": "E-commerce checks: catalogs complete with no duplicates or broken variants, cart price, discount and tax maths, product feeds against each channel's required fields, and checkout flows tested with test orders.",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "author": {
     "name": "manjunani"
   },

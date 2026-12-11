@@ -4,7 +4,7 @@ description: Checks a bill of materials CSV against the item master for loops, p
 license: MIT
 metadata:
   pack: mfg
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

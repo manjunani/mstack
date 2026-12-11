@@ -4,7 +4,7 @@ description: Checks that leave balances in a CSV roll forward (opening + accrual
 license: MIT
 metadata:
   pack: payroll
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

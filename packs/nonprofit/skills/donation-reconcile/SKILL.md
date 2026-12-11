@@ -4,7 +4,7 @@ description: Reconciles donations between the donor database (CRM), the payment 
 license: MIT
 metadata:
   pack: nonprofit
-  version: 0.6.0
+  version: 0.6.1
   needs: python3, CSV exports of the donor database, the payment processor and the bank
 ---
 

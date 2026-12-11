@@ -4,7 +4,7 @@ description: Cuts a version from the exact range since the last tag: lists the c
 license: MIT
 metadata:
   pack: dev
-  version: 0.6.0
+  version: 0.6.1
   needs: python3, git
 ---
 

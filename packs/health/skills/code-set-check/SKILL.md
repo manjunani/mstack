@@ -4,7 +4,7 @@ description: Checks ICD-10, SNOMED CT or LOINC codes in a CSV are well formed an
 license: MIT
 metadata:
   pack: health
-  version: 0.6.0
+  version: 0.6.1
   needs: python3, a code list file of the version the data should use
 ---
 

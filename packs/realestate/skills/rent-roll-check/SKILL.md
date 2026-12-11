@@ -4,7 +4,7 @@ description: Checks a rent roll CSV for bad lease dates, overlapping leases per 
 license: MIT
 metadata:
   pack: realestate
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

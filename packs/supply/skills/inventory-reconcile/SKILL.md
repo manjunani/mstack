@@ -4,7 +4,7 @@ description: Reconciles stock on hand per SKU and location with opening stock pl
 license: MIT
 metadata:
   pack: supply
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

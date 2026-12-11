@@ -4,7 +4,7 @@ description: Replays signed payment events at a local webhook handler: checks it
 license: MIT
 metadata:
   pack: payments
-  version: 0.6.0
+  version: 0.6.1
   needs: python3, a webhook handler running on a local URL, its test webhook secret
 ---
 

@@ -4,7 +4,7 @@ description: Checks FHIR R4 JSON resources and bundles for required elements, st
 license: MIT
 metadata:
   pack: health
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

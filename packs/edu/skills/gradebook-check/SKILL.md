@@ -4,7 +4,7 @@ description: Recomputes each student's weighted total and letter grade from a gr
 license: MIT
 metadata:
   pack: edu
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

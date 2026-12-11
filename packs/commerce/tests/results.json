@@ -5,8 +5,9 @@
     "runs": 1,
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.345",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "0/2",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "feed-check": {
     "trigger": "10/10",
@@ -15,7 +16,8 @@
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.345",
     "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 0
   },
   "order-flow-test": {
     "trigger": "10/10",
@@ -24,7 +26,8 @@
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.345",
     "benefit": "0/2",
-    "benefit_runs": 3
+    "benefit_runs": 3,
+    "worse": 2
   },
   "price-tax-check": {
     "trigger": "10/10",
@@ -32,7 +35,8 @@
     "runs": 1,
     "tested": "2026-12-11",
     "with": "Claude Code 2.1.345",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "0/2",
+    "benefit_runs": 3,
+    "worse": 1
   }
 }

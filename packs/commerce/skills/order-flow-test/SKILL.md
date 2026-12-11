@@ -4,7 +4,7 @@ description: Runs a test checkout on a local or staging store, cart to confirmat
 license: MIT
 metadata:
   pack: commerce
-  version: 0.6.0
+  version: 0.6.1
   needs: python3, a running local or staging store the user names, a flow file of its API calls
 ---
 

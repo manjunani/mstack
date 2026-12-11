@@ -4,7 +4,7 @@ description: Runs written rules against a dataset like tests (not null, unique, 
 license: MIT
 metadata:
   pack: data
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

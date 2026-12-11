@@ -1,7 +1,7 @@
 {
   "name": "mstack-nonprofit",
   "description": "Nonprofit checks: donations reconciled between the donor database, payment processor and bank, and grant budgets against actual spend with restricted funds respected.",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "author": {
     "name": "manjunani"
   },

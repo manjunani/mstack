@@ -4,7 +4,7 @@ description: Checks prices across pack sizes and channels: bigger packs dearer p
 license: MIT
 metadata:
   pack: cpg
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

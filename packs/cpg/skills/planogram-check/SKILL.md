@@ -4,7 +4,7 @@ description: Checks a shelf plan against its fixture and listing: facings that o
 license: MIT
 metadata:
   pack: cpg
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

@@ -4,7 +4,7 @@ description: Checks the figures in an investor update (MRR, ARR, revenue, cash, 
 license: MIT
 metadata:
   pack: money
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

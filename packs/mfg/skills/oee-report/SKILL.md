@@ -4,7 +4,7 @@ description: Works out availability, performance, quality and OEE per machine an
 license: MIT
 metadata:
   pack: mfg
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

@@ -1,7 +1,7 @@
 {
   "name": "mstack-telecom",
   "description": "Telecom checks: call detail records reconciled against billing, and phone numbers in valid E.164 format.",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "author": {
     "name": "manjunani"
   },

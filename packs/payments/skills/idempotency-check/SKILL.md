@@ -4,7 +4,7 @@ description: Checks that payment endpoints give the same answer for a repeated i
 license: MIT
 metadata:
   pack: payments
-  version: 0.6.0
+  version: 0.6.1
   needs: python3; for replay, a payment server the user runs locally with test keys
 ---
 

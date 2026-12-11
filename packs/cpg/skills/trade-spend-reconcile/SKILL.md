@@ -4,7 +4,7 @@ description: Adds up promotion spend from a trade plan, promo invoices and custo
 license: MIT
 metadata:
   pack: cpg
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

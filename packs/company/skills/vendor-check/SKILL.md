@@ -4,7 +4,7 @@ description: Checks a tools and subscriptions CSV: cost per month from annual, q
 license: MIT
 metadata:
   pack: company
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

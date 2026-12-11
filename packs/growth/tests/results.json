@@ -5,8 +5,9 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit": "0/2",
+    "benefit_runs": 3,
+    "worse": 1
   },
   "first-screen": {
     "trigger": "9/10",
@@ -14,8 +15,9 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "launch-site-check": {
     "trigger": "10/10",
@@ -23,8 +25,9 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 1
   },
   "mail-domain-check": {
     "trigger": "8/10",
@@ -32,8 +35,9 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "0/2",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "page-compare": {
     "trigger": "10/10",
@@ -41,8 +45,9 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "post-check": {
     "trigger": "9/10",
@@ -50,8 +55,9 @@
     "runs": 1,
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "site-audit": {
     "trigger": "9/10",
@@ -59,8 +65,9 @@
     "runs": 1,
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "store-listing-check": {
     "trigger": "9/10",
@@ -68,8 +75,9 @@
     "runs": 1,
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "structured-data-check": {
     "trigger": "9/10",
@@ -77,8 +85,9 @@
     "runs": 1,
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "tracking-check": {
     "trigger": "9/10",
@@ -86,7 +95,8 @@
     "runs": 1,
     "tested": "2026-11-26",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 0
   }
 }

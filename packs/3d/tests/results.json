@@ -5,8 +5,9 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "1/1",
-    "benefit_runs": 3
+    "benefit": "0/1",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "gltf-gate": {
     "trigger": "8/10",
@@ -14,8 +15,9 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "0/2",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "rig-motion-check": {
     "trigger": "8/10",
@@ -23,8 +25,9 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "1/2",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "text-to-3d": {
     "trigger": "9/10",
@@ -32,8 +35,9 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "2/2",
-    "benefit_runs": 3
+    "benefit": "0/2",
+    "benefit_runs": 3,
+    "worse": 0
   },
   "three-verify": {
     "trigger": "10/10",
@@ -41,7 +45,8 @@
     "runs": 1,
     "tested": "2026-11-25",
     "with": "Claude Code 2.1.330",
-    "benefit": "1/2",
-    "benefit_runs": 3
+    "benefit": "0/2",
+    "benefit_runs": 3,
+    "worse": 1
   }
 }

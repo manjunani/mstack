@@ -4,7 +4,7 @@ description: Checks property listings in a CSV or JSON for missing fields or pho
 license: MIT
 metadata:
   pack: realestate
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

@@ -6,7 +6,7 @@
 Case names tell what was tested: <skill>.fire.NN, <skill>.quiet.NN, <skill>.task.NAME.
   trigger  how many fire cases started the skill
   silence  how many quiet cases started the skill (lower is better)
-  benefit  how many tasks scored higher with the pack than without it
+  benefit  how many tasks scored higher with the pack than without it, counting only graders a run without\n           the pack can also pass (not 'ran-script', 'end-state' or with-only graders); 'worse' counts lower
 Results are only ever written by this script, from eval output. Exit 0 = recorded, 2 = nothing usable found.
 """
 import argparse
@@ -31,8 +31,24 @@ def failed(run, kind=""):
     return bool(error) and "maximum number of turns" not in error
 
 
+# Graders that only a run with the skill can pass: they say the skill ran, not that the answer is better.
+SKILL_ONLY = {"ran-script", "end-state"}
+
+
+def fair_score(run):
+    """Share of graders passed, leaving out graders a run without the skill cannot pass (its own script ran,
+    its end-state word was said) and graders the eval marks with-only. None when no grader is left."""
+    graders = [g for g in run.get("graders") or []
+               if g.get("scored", True) and not g.get("withOnly") and g.get("name") not in SKILL_ONLY]
+    total = sum(g.get("weight", 1) for g in graders)
+    if not total:
+        return None
+    return sum(g.get("weight", 1) for g in graders if g.get("passed")) / total
+
+
 def mean(runs):
-    return sum(r.get("score", 0) for r in runs) / len(runs) if runs else None
+    scores = [s for s in (fair_score(r) for r in runs) if s is not None]
+    return sum(scores) / len(scores) if scores else None
 
 
 def main():
@@ -82,10 +98,11 @@ def main():
                 counts[skill]["silence"][0] += not case_passed
                 counts[skill]["silence"][1] += 1
             else:
-                without = mean(case["arms"].get("without", []))
-                if without is not None:
-                    counts[skill]["benefit"][0] += mean(with_runs) > without
+                without, with_mean = mean(case["arms"].get("without", [])), mean(with_runs)
+                if without is not None and with_mean is not None:
+                    counts[skill]["benefit"][0] += with_mean > without
                     counts[skill]["benefit"][1] += 1
+                    counts[skill]["worse"][0] += with_mean < without
     if not counts:
         print("nothing usable found in the given files")
         return 2
@@ -105,6 +122,7 @@ def main():
             entry["silence"] = f"{kinds['silence'][0]}/{kinds['silence'][1]}"
         if kinds["benefit"][1]:
             entry["benefit"] = f"{kinds['benefit'][0]}/{kinds['benefit'][1]}"
+            entry["worse"] = kinds["worse"][0]
         if args.smoke:
             entry["kind"] = "smoke"
         else:

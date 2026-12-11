@@ -4,7 +4,7 @@ description: Lists leavers still holding enabled accounts, rights beyond each ro
 license: MIT
 metadata:
   pack: compliance
-  version: 0.6.0
+  version: 0.6.1
   needs: python3, access list CSVs, an HR roster CSV, a role matrix CSV
 ---
 

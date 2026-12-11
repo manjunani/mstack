@@ -4,7 +4,7 @@ description: Checks a marking rubric (CSV or JSON) for points that do not rise l
 license: MIT
 metadata:
   pack: edu
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

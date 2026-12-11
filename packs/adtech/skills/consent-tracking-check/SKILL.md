@@ -4,7 +4,7 @@ description: Lists requests to tracking hosts that a HAR capture shows before th
 license: MIT
 metadata:
   pack: adtech
-  version: 0.6.0
+  version: 0.6.1
   needs: python3, a HAR export from browser dev tools
 ---
 

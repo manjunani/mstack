@@ -4,7 +4,7 @@ description: Checks a contract (Markdown or text) against a playbook JSON: missi
 license: MIT
 metadata:
   pack: legal
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 

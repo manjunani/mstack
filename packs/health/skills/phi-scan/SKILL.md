@@ -4,7 +4,7 @@ description: Finds names, birth dates, record numbers, phones, emails, addresses
 license: MIT
 metadata:
   pack: health
-  version: 0.6.0
+  version: 0.6.1
   needs: python3
 ---
 
